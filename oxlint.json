@@ -1,0 +1,45 @@
+{
+  "$schema": "https://oxlint.dev/schema.json",
+  "env": {
+    "browser": true,
+    "es2024": true,
+    "node": true
+  },
+  "settings": {
+    "react": {
+      "version": "19.2.0"
+    }
+  },
+  "plugins": ["react", "jsx-a11y", "tanstack-router"],
+  "rules": {
+    "correctness": "error",
+    "suspicious": "error",
+    "complexity": "warn",
+    "performance": "warn",
+    "style": "warn",
+    "a11y": "warn",
+    "react": "warn",
+    "jsx-a11y": "warn",
+    "tanstack-router": "warn",
+    "no-console": "off",
+    "no-debugger": "off"
+  },
+  "overrides": [
+    {
+      "files": ["**/*.test.ts", "**/*.test.tsx", "**/*.spec.ts", "**/*.spec.tsx"],
+      "rules": {
+        "no-console": "off"
+      }
+    }
+  ],
+  "ignorePatterns": [
+    "node_modules",
+    ".output",
+    "dist",
+    "build",
+    ".vite",
+    "*.config.ts",
+    "*.config.js",
+    "routeTree.gen.ts"
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "$schema": "https://oxc.rs/oxfmt.json",
+  "indent_style": "space",
+  "indent_width": 2,
+  "line_width": 100,
+  "line_ending": "lf",
+  "quotes": "single",
+  "semi_colons": true,
+  "trailing_commas": "es5",
+  "bracket_spacing": true,
+  "arrow_parens": "always",
+  "jsx_single_quotes": true,
+  "parser": "typescript",
+  "ignore_patterns": [
+    "node_modules",
+    ".output",
+    "dist",
+    "build",
+    ".vite",
+    ".content-collections/**",
+    "*.config.ts",
+    "*.config.js",
+    "routeTree.gen.ts"
+  ]
+}
