@@ -62,9 +62,9 @@ const activeVariants = cva("font-medium", {
 const ctaVariants = cva("", {
   variants: {
     skin: {
-      island: "",
+      island: "rounded-full",
       // primary sinks into the canvas in both modes, so shell uses sheet tokens.
-      shell: "bg-background text-foreground",
+      shell: "bg-background hover:bg-background/80 text-foreground",
     },
   },
   defaultVariants: { skin: "island" },
