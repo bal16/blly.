@@ -63,8 +63,8 @@ export default function Hero() {
             />
           </div>
           <div className="relative z-10 mx-auto w-full max-w-7xl">
-            <p className="mb-2">Hi! I'm</p>
-            <h1 className="mb-3 text-4xl font-bold text-foreground sm:text-5xl">Blly.</h1>
+            <p className="mb-2">Hi! I'm </p>
+            <h1 className="mb-3 text-4xl font-bold text-foreground sm:text-5xl">Ahmad Hamid Balya</h1>
             <p className="mb-2">Software developer · Cloud & DevOps Engineer</p>
             <p className="m-0 max-w-3xl text-base leading-8 text-muted-foreground">
               I build software, then figure out how to ship and run it reliably.

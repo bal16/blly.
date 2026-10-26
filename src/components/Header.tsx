@@ -12,7 +12,7 @@ export default function Header() {
             className="inline-flex items-center gap-2 rounded-full border border-border bg-background px-3 py-1.5 text-sm text-foreground no-underline shadow-sm sm:px-4 sm:py-2"
           >
             <span className="h-2 w-2 rounded-full bg-linear-to-r from-teal-500 to-teal-400" />
-            Blly.
+            blly.
           </Link>
         </h2>
 
@@ -22,7 +22,7 @@ export default function Header() {
             className="text-muted-foreground hover:text-foreground transition-colors"
             activeProps={{ className: "text-foreground font-medium" }}
           >
-            Home
+            Work
           </Link>
           <Link
             to="/about"
@@ -31,14 +31,28 @@ export default function Header() {
           >
             About
           </Link>
+          <Link
+            to="/about"
+            className="text-muted-foreground hover:text-foreground transition-colors"
+            activeProps={{ className: "text-foreground font-medium" }}
+          >
+            Playground
+          </Link>
           <a
+            href="/#contact"
+            className="text-muted-foreground hover:text-foreground transition-colors"
+            // activeProps={{ className: "text-foreground font-medium" }}
+          >
+            Contact
+          </a>
+          {/* <a
             href="https://tanstack.com/start/latest/docs/framework/react/overview"
             className="text-muted-foreground hover:text-foreground transition-colors"
             target="_blank"
             rel="noreferrer"
           >
             Docs
-          </a>
+          </a> */}
         </div>
 
         <div className="flex items-center gap-1.5 sm:gap-2">
