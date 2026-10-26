@@ -1,10 +1,12 @@
-export default function Footer() {
-  const year = new Date().getFullYear();
+const currentYear = new Date().getFullYear();
 
+export default function Footer() {
   return (
-    <footer className="mt-20 w-full border-t border-border px-4 pb-14 pt-10 text-muted-foreground">
+    <footer className="mt-20 w-full border-t border-border px-4 pt-10 pb-14 text-muted-foreground">
       <div className="flex flex-col items-center justify-between gap-4 text-center sm:flex-row sm:text-left">
-        <p className="m-0 text-sm">&copy; {year} Your name here. All rights reserved.</p>
+        <p className="m-0 text-sm">
+          &copy; {currentYear} Your name here. All rights reserved.
+        </p>
         <p className="m-0">Built with TanStack Start</p>
       </div>
       <div className="mt-4 flex justify-center gap-4">

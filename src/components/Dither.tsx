@@ -1,20 +1,21 @@
-"use client";
+'use client';
 
-import { useEffect, useRef, type CSSProperties } from "react";
-import "./Dither.css";
+import { type CSSProperties, useEffect, useRef } from 'react';
+
+import './Dither.css';
 
 export type DitherColor = string | [number, number, number];
-export type DitherBackground = DitherColor | "transparent";
+export type DitherBackground = DitherColor | 'transparent';
 export type DitherMode =
-  | "bayer"
-  | "bayer4"
-  | "bayer2"
-  | "halftone"
-  | "lines"
-  | "crosshatch"
-  | "noise"
-  | "none";
-export type DitherMouseEffect = "erase" | "reveal" | "ripple";
+  | 'bayer'
+  | 'bayer4'
+  | 'bayer2'
+  | 'halftone'
+  | 'lines'
+  | 'crosshatch'
+  | 'noise'
+  | 'none';
+export type DitherMouseEffect = 'erase' | 'reveal' | 'ripple';
 
 export interface DitherProps {
   waveSpeed?: number;
@@ -70,7 +71,10 @@ type TrailPoint = { x: number; y: number; weight: number };
 
 type Ripple = { x: number; y: number; age: number };
 
-type Program = { program: WebGLProgram; uniforms: Record<string, WebGLUniformLocation | null> };
+type Program = {
+  program: WebGLProgram;
+  uniforms: Record<string, WebGLUniformLocation | null>;
+};
 
 const MODES: Record<string, number> = {
   bayer: 0,
@@ -319,7 +323,8 @@ void main() {
   outColor = vec4(toSrgb(uBackground + offset), 1.0);
 }`;
 
-const clamp = (value: number, min: number, max: number) => Math.min(max, Math.max(min, value));
+const clamp = (value: number, min: number, max: number) =>
+  Math.min(max, Math.max(min, value));
 
 const compile = (gl: WebGL2RenderingContext, type: number, source: string) => {
   const shader = gl.createShader(type);
@@ -338,7 +343,7 @@ const link = (gl: WebGL2RenderingContext, fragmentSource: string): Program | nul
   if (!vertex || !fragment || !program) return null;
   gl.attachShader(program, vertex);
   gl.attachShader(program, fragment);
-  gl.bindAttribLocation(program, 0, "aPosition");
+  gl.bindAttribLocation(program, 0, 'aPosition');
   gl.linkProgram(program);
   gl.deleteShader(vertex);
   gl.deleteShader(fragment);
@@ -350,7 +355,8 @@ const link = (gl: WebGL2RenderingContext, fragmentSource: string): Program | nul
   const count = gl.getProgramParameter(program, gl.ACTIVE_UNIFORMS);
   for (let i = 0; i < count; i++) {
     const info = gl.getActiveUniform(program, i);
-    if (info) uniforms[info.name.replace("[0]", "")] = gl.getUniformLocation(program, info.name);
+    if (info)
+      uniforms[info.name.replace('[0]', '')] = gl.getUniformLocation(program, info.name);
   }
   return { program, uniforms };
 };
@@ -369,18 +375,18 @@ const Dither = ({
   disableAnimation = false,
   enableMouseInteraction = true,
   mouseRadius = 1,
-  ditherMode = "bayer",
+  ditherMode = 'bayer',
   palette,
   scale = 1,
   contrast = 1,
   brightness = 0,
-  mouseEffect = "erase",
+  mouseEffect = 'erase',
   mouseStrength = 1,
   trail = 0.5,
   clickRipple = true,
   intro = true,
   dpr,
-  className = "",
+  className = '',
   style,
 }: DitherProps) => {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -410,12 +416,15 @@ const Dither = ({
     dpr,
   };
   const settingsRef = useRef(settings);
-  settingsRef.current = settings;
+  // Keep the animation loop reading the latest props without restarting WebGL setup.
+  useEffect(() => {
+    settingsRef.current = settings;
+  });
 
   useEffect(() => {
     const container = containerRef.current;
     const canvas = canvasRef.current;
-    const gl = canvas?.getContext("webgl2", {
+    const gl = canvas?.getContext('webgl2', {
       alpha: true,
       premultipliedAlpha: true,
       antialias: false,
@@ -432,7 +441,11 @@ const Dither = ({
     const vao = gl.createVertexArray();
     gl.bindVertexArray(vao);
     gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
-    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+    gl.bufferData(
+      gl.ARRAY_BUFFER,
+      new Float32Array([-1, -1, 3, -1, -1, 3]),
+      gl.STATIC_DRAW,
+    );
     gl.enableVertexAttribArray(0);
     gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
 
@@ -444,18 +457,22 @@ const Dither = ({
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
     const framebuffer = gl.createFramebuffer();
 
-    const probe = document.createElement("canvas").getContext("2d", { willReadFrequently: true });
-    const reduce = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false;
+    const probe = document
+      .createElement('canvas')
+      .getContext('2d', { willReadFrequently: true });
+    const reduce =
+      window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
     const cache = new Map<string, number[]>();
     const toColor = (value: DitherColor): number[] => {
-      if (Array.isArray(value)) return [0, 1, 2].map((i) => clamp(Number(value[i]) || 0, 0, 1));
+      if (Array.isArray(value))
+        return [0, 1, 2].map((i) => clamp(Number(value[i]) || 0, 0, 1));
       const key = String(value);
       const cached = cache.get(key);
       if (cached) return cached;
       let rgb = [0, 0, 0];
       if (probe) {
         probe.clearRect(0, 0, 1, 1);
-        probe.fillStyle = "#000000";
+        probe.fillStyle = '#000000';
         probe.fillStyle = key;
         probe.fillRect(0, 0, 1, 1);
         const [r, g, b] = probe.getImageData(0, 0, 1, 1).data;
@@ -502,7 +519,13 @@ const Dither = ({
         null,
       );
       gl.bindFramebuffer(gl.FRAMEBUFFER, framebuffer);
-      gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, field, 0);
+      gl.framebufferTexture2D(
+        gl.FRAMEBUFFER,
+        gl.COLOR_ATTACHMENT0,
+        gl.TEXTURE_2D,
+        field,
+        0,
+      );
       gl.bindFramebuffer(gl.FRAMEBUFFER, null);
     };
 
@@ -529,7 +552,8 @@ const Dither = ({
         rippleCount++;
       }
 
-      const eased = s.intro && !reduce ? state.reveal * state.reveal * (3 - 2 * state.reveal) : 1;
+      const eased =
+        s.intro && !reduce ? state.reveal * state.reveal * (3 - 2 * state.reveal) : 1;
 
       gl.bindVertexArray(vao);
       gl.bindFramebuffer(gl.FRAMEBUFFER, framebuffer);
@@ -568,7 +592,7 @@ const Dither = ({
       gl.uniform1i(d.uMode, s.mode);
       gl.uniform1f(d.uColorNum, s.colorNum);
       gl.uniform3fv(d.uWave, toColor(s.waveColor));
-      const transparent = s.backgroundColor === "transparent";
+      const transparent = s.backgroundColor === 'transparent';
       gl.uniform3fv(d.uBackground, transparent ? [0, 0, 0] : toColor(s.backgroundColor));
       gl.uniform1f(d.uTransparent, transparent ? 1 : 0);
       s.palette.forEach((value, index) => paletteData.set(toColor(value), index * 3));
@@ -587,7 +611,8 @@ const Dither = ({
 
       const engaged = s.enableMouseInteraction && pointer.inside && !reduce;
       state.presence +=
-        ((engaged ? 1 : 0) - state.presence) * (1 - Math.exp(-dt / (engaged ? 0.12 : 0.35)));
+        ((engaged ? 1 : 0) - state.presence) *
+        (1 - Math.exp(-dt / (engaged ? 0.12 : 0.35)));
       if (pointer.set) {
         const [tx, ty] = toUv(pointer.x, pointer.y);
         const follow = 1 - Math.exp(-dt / 0.06);
@@ -599,7 +624,11 @@ const Dither = ({
           point.weight *= decay;
         });
         const head = trailPoints[0];
-        if (!head || Math.hypot(head.x - state.hx, head.y - state.hy) > 0.012 || moved > 0.012) {
+        if (
+          !head ||
+          Math.hypot(head.x - state.hx, head.y - state.hy) > 0.012 ||
+          moved > 0.012
+        ) {
           trailPoints.unshift({ x: state.hx, y: state.hy, weight: state.presence });
         } else {
           head.x = state.hx;
@@ -621,7 +650,8 @@ const Dither = ({
       }
 
       if (!s.intro || reduce) state.reveal = 1;
-      else if (state.reveal < 1) state.reveal = Math.min(1, state.reveal + dt / INTRO_SECONDS);
+      else if (state.reveal < 1)
+        state.reveal = Math.min(1, state.reveal + dt / INTRO_SECONDS);
 
       render();
       const busy =
@@ -658,7 +688,10 @@ const Dither = ({
       pointer.x = event.clientX - rect.left;
       pointer.y = event.clientY - rect.top;
       pointer.inside =
-        pointer.x >= 0 && pointer.y >= 0 && pointer.x <= rect.width && pointer.y <= rect.height;
+        pointer.x >= 0 &&
+        pointer.y >= 0 &&
+        pointer.x <= rect.width &&
+        pointer.y <= rect.height;
       if (pointer.inside && !pointer.set) {
         const [x, y] = toUv(pointer.x, pointer.y);
         state.hx = x;
@@ -683,7 +716,7 @@ const Dither = ({
     };
 
     const onPointerUp = (event: PointerEvent) => {
-      if (event.pointerType !== "mouse") pointer.inside = false;
+      if (event.pointerType !== 'mouse') pointer.inside = false;
     };
 
     const onPointerLeave = () => {
@@ -705,12 +738,12 @@ const Dither = ({
       }
     });
     intersection.observe(container);
-    window.addEventListener("pointermove", onPointerMove, { passive: true });
-    window.addEventListener("pointerdown", onPointerDown, { passive: true });
-    window.addEventListener("pointerup", onPointerUp, { passive: true });
-    window.addEventListener("pointercancel", onPointerUp, { passive: true });
-    document.documentElement.addEventListener("pointerleave", onPointerLeave);
-    document.addEventListener("visibilitychange", onVisibility);
+    window.addEventListener('pointermove', onPointerMove, { passive: true });
+    window.addEventListener('pointerdown', onPointerDown, { passive: true });
+    window.addEventListener('pointerup', onPointerUp, { passive: true });
+    window.addEventListener('pointercancel', onPointerUp, { passive: true });
+    document.documentElement.addEventListener('pointerleave', onPointerLeave);
+    document.addEventListener('visibilitychange', onVisibility);
     resize();
 
     let lastDpr = settingsRef.current.dpr;
@@ -730,12 +763,12 @@ const Dither = ({
       wakeRef.current = null;
       resizeObserver.disconnect();
       intersection.disconnect();
-      window.removeEventListener("pointermove", onPointerMove);
-      window.removeEventListener("pointerdown", onPointerDown);
-      window.removeEventListener("pointerup", onPointerUp);
-      window.removeEventListener("pointercancel", onPointerUp);
-      document.documentElement.removeEventListener("pointerleave", onPointerLeave);
-      document.removeEventListener("visibilitychange", onVisibility);
+      window.removeEventListener('pointermove', onPointerMove);
+      window.removeEventListener('pointerdown', onPointerDown);
+      window.removeEventListener('pointerup', onPointerUp);
+      window.removeEventListener('pointercancel', onPointerUp);
+      document.documentElement.removeEventListener('pointerleave', onPointerLeave);
+      document.removeEventListener('visibilitychange', onVisibility);
       gl.deleteProgram(wave.program);
       gl.deleteProgram(dither.program);
       gl.deleteBuffer(buffer);
@@ -754,7 +787,7 @@ const Dither = ({
   return (
     <div
       ref={containerRef}
-      className={`dither-container${className ? ` ${className}` : ""}`}
+      className={`dither-container${className ? ` ${className}` : ''}`}
       style={style}
     >
       <canvas ref={canvasRef} className="dither-canvas" aria-hidden="true" />
