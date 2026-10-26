@@ -1,7 +1,13 @@
-import { ScriptOnce } from "@tanstack/react-router";
-import { createContext, useCallback, useContext, useEffect, useState } from "react";
+import { ScriptOnce } from '@tanstack/react-router';
+import {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useSyncExternalStore,
+} from 'react';
 
-export type Theme = "dark" | "light" | "system";
+export type Theme = 'dark' | 'light' | 'system';
 
 type ThemeProviderProps = {
   children: React.ReactNode;
@@ -16,16 +22,41 @@ type ThemeProviderState = {
 
 const ThemeProviderContext = createContext<ThemeProviderState | null>(null);
 
+const THEME_CHANGE_EVENT = 'portfolio:theme-change';
+
+function subscribeToHydration() {
+  return () => {};
+}
+
+const getHydratedOnClient = () => true;
+const getHydratedOnServer = () => false;
+
+function subscribeToTheme(storageKey: string, onStoreChange: () => void) {
+  const handleStorage = (event: StorageEvent) => {
+    if (event.key === null || event.key === storageKey) {
+      onStoreChange();
+    }
+  };
+
+  window.addEventListener('storage', handleStorage);
+  window.addEventListener(THEME_CHANGE_EVENT, onStoreChange);
+
+  return () => {
+    window.removeEventListener('storage', handleStorage);
+    window.removeEventListener(THEME_CHANGE_EVENT, onStoreChange);
+  };
+}
+
 function isTheme(value: string | null): value is Theme {
-  return value === "light" || value === "dark" || value === "system";
+  return value === 'light' || value === 'dark' || value === 'system';
 }
 
 function readStoredTheme(storageKey: string, defaultTheme: Theme): Theme {
   const stored = window.localStorage.getItem(storageKey);
 
   // "auto" was the value used before switching to the shadcn "system" naming.
-  if (stored === "auto") {
-    return "system";
+  if (stored === 'auto') {
+    return 'system';
   }
 
   return isTheme(stored) ? stored : defaultTheme;
@@ -40,13 +71,13 @@ function getThemeScript(storageKey: string, defaultTheme: Theme) {
 
 function applyTheme(theme: Theme) {
   const root = document.documentElement;
-  root.classList.remove("light", "dark");
+  root.classList.remove('light', 'dark');
 
   const resolved =
-    theme === "system"
-      ? window.matchMedia("(prefers-color-scheme: dark)").matches
-        ? "dark"
-        : "light"
+    theme === 'system'
+      ? window.matchMedia('(prefers-color-scheme: dark)').matches
+        ? 'dark'
+        : 'light'
       : theme;
 
   root.classList.add(resolved);
@@ -55,48 +86,61 @@ function applyTheme(theme: Theme) {
 
 export function ThemeProvider({
   children,
-  defaultTheme = "system",
-  storageKey = "theme",
+  defaultTheme = 'system',
+  storageKey = 'theme',
 }: ThemeProviderProps) {
-  const [theme, setThemeState] = useState<Theme>(defaultTheme);
-  const [mounted, setMounted] = useState(false);
+  const subscribe = useCallback(
+    (onStoreChange: () => void) => subscribeToTheme(storageKey, onStoreChange),
+    [storageKey],
+  );
+
+  const theme = useSyncExternalStore(
+    subscribe,
+    () => readStoredTheme(storageKey, defaultTheme),
+    () => defaultTheme,
+  );
+
+  // `useSyncExternalStore` returns the server snapshot during hydration, then
+  // re-renders with the client snapshot. This flag keeps effects from applying
+  // the server theme before hydration has finished.
+  const hydrated = useSyncExternalStore(
+    subscribeToHydration,
+    getHydratedOnClient,
+    getHydratedOnServer,
+  );
 
   useEffect(() => {
-    const stored = window.localStorage.getItem(storageKey);
-    if (stored === "auto") {
-      window.localStorage.setItem(storageKey, "system");
+    if (window.localStorage.getItem(storageKey) === 'auto') {
+      window.localStorage.setItem(storageKey, 'system');
     }
-
-    setThemeState(readStoredTheme(storageKey, defaultTheme));
-    setMounted(true);
-  }, [defaultTheme, storageKey]);
+  }, [storageKey]);
 
   useEffect(() => {
-    if (!mounted) {
+    if (!hydrated) {
       return;
     }
 
     applyTheme(theme);
-  }, [theme, mounted]);
+  }, [theme, hydrated]);
 
   useEffect(() => {
-    if (!mounted || theme !== "system") {
+    if (!hydrated || theme !== 'system') {
       return;
     }
 
-    const media = window.matchMedia("(prefers-color-scheme: dark)");
-    const onChange = () => applyTheme("system");
+    const media = window.matchMedia('(prefers-color-scheme: dark)');
+    const onChange = () => applyTheme('system');
 
-    media.addEventListener("change", onChange);
+    media.addEventListener('change', onChange);
     return () => {
-      media.removeEventListener("change", onChange);
+      media.removeEventListener('change', onChange);
     };
-  }, [theme, mounted]);
+  }, [theme, hydrated]);
 
   const setTheme = useCallback(
     (next: Theme) => {
       window.localStorage.setItem(storageKey, next);
-      setThemeState(next);
+      window.dispatchEvent(new Event(THEME_CHANGE_EVENT));
     },
     [storageKey],
   );
@@ -113,7 +157,7 @@ export function useTheme() {
   const context = useContext(ThemeProviderContext);
 
   if (context === null) {
-    throw new Error("useTheme must be used within a ThemeProvider");
+    throw new Error('useTheme must be used within a ThemeProvider');
   }
 
   return context;
