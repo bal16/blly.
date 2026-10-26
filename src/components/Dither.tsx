@@ -1,9 +1,78 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, type CSSProperties } from "react";
 import "./Dither.css";
 
-const MODES = {
+export type DitherColor = string | [number, number, number];
+export type DitherBackground = DitherColor | "transparent";
+export type DitherMode =
+  | "bayer"
+  | "bayer4"
+  | "bayer2"
+  | "halftone"
+  | "lines"
+  | "crosshatch"
+  | "noise"
+  | "none";
+export type DitherMouseEffect = "erase" | "reveal" | "ripple";
+
+export interface DitherProps {
+  waveSpeed?: number;
+  waveFrequency?: number;
+  waveAmplitude?: number;
+  waveColor?: DitherColor;
+  backgroundColor?: DitherBackground;
+  colorNum?: number;
+  pixelSize?: number;
+  disableAnimation?: boolean;
+  enableMouseInteraction?: boolean;
+  mouseRadius?: number;
+  ditherMode?: DitherMode;
+  palette?: string[];
+  scale?: number;
+  contrast?: number;
+  brightness?: number;
+  mouseEffect?: DitherMouseEffect;
+  mouseStrength?: number;
+  trail?: number;
+  clickRipple?: boolean;
+  intro?: boolean;
+  dpr?: number;
+  className?: string;
+  style?: CSSProperties;
+}
+
+type Settings = {
+  waveSpeed: number;
+  waveFrequency: number;
+  waveAmplitude: number;
+  waveColor: DitherColor;
+  backgroundColor: DitherBackground;
+  colorNum: number;
+  pixelSize: number;
+  disableAnimation: boolean;
+  enableMouseInteraction: boolean;
+  mouseRadius: number;
+  mode: number;
+  palette: string[];
+  scale: number;
+  contrast: number;
+  brightness: number;
+  effect: number;
+  mouseStrength: number;
+  trail: number;
+  clickRipple: boolean;
+  intro: boolean;
+  dpr?: number;
+};
+
+type TrailPoint = { x: number; y: number; weight: number };
+
+type Ripple = { x: number; y: number; age: number };
+
+type Program = { program: WebGLProgram; uniforms: Record<string, WebGLUniformLocation | null> };
+
+const MODES: Record<string, number> = {
   bayer: 0,
   bayer4: 1,
   bayer2: 2,
@@ -13,7 +82,7 @@ const MODES = {
   noise: 6,
   none: 7,
 };
-const EFFECTS = { erase: 0, reveal: 1, ripple: 2 };
+const EFFECTS: Record<string, number> = { erase: 0, reveal: 1, ripple: 2 };
 const MAX_TRAIL = 16;
 const MAX_RIPPLES = 4;
 const MAX_PALETTE = 8;
@@ -250,9 +319,9 @@ void main() {
   outColor = vec4(toSrgb(uBackground + offset), 1.0);
 }`;
 
-const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
+const clamp = (value: number, min: number, max: number) => Math.min(max, Math.max(min, value));
 
-const compile = (gl, type, source) => {
+const compile = (gl: WebGL2RenderingContext, type: number, source: string) => {
   const shader = gl.createShader(type);
   if (!shader) return null;
   gl.shaderSource(shader, source);
@@ -262,7 +331,7 @@ const compile = (gl, type, source) => {
   return null;
 };
 
-const link = (gl, fragmentSource) => {
+const link = (gl: WebGL2RenderingContext, fragmentSource: string): Program | null => {
   const vertex = compile(gl, gl.VERTEX_SHADER, VERTEX);
   const fragment = compile(gl, gl.FRAGMENT_SHADER, fragmentSource);
   const program = gl.createProgram();
@@ -277,7 +346,7 @@ const link = (gl, fragmentSource) => {
     gl.deleteProgram(program);
     return null;
   }
-  const uniforms = {};
+  const uniforms: Record<string, WebGLUniformLocation | null> = {};
   const count = gl.getProgramParameter(program, gl.ACTIVE_UNIFORMS);
   for (let i = 0; i < count; i++) {
     const info = gl.getActiveUniform(program, i);
@@ -286,7 +355,7 @@ const link = (gl, fragmentSource) => {
   return { program, uniforms };
 };
 
-const toLinear = (value) =>
+const toLinear = (value: number) =>
   value <= 0.04045 ? value / 12.92 : Math.pow((value + 0.055) / 1.055, 2.4);
 
 const Dither = ({
@@ -313,11 +382,11 @@ const Dither = ({
   dpr,
   className = "",
   style,
-}) => {
-  const containerRef = useRef(null);
-  const canvasRef = useRef(null);
-  const wakeRef = useRef(null);
-  const settings = {
+}: DitherProps) => {
+  const containerRef = useRef<HTMLDivElement>(null);
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const wakeRef = useRef<(() => void) | null>(null);
+  const settings: Settings = {
     waveSpeed,
     waveFrequency,
     waveAmplitude,
@@ -377,11 +446,12 @@ const Dither = ({
 
     const probe = document.createElement("canvas").getContext("2d", { willReadFrequently: true });
     const reduce = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false;
-    const cache = new Map();
-    const toColor = (value) => {
+    const cache = new Map<string, number[]>();
+    const toColor = (value: DitherColor): number[] => {
       if (Array.isArray(value)) return [0, 1, 2].map((i) => clamp(Number(value[i]) || 0, 0, 1));
       const key = String(value);
-      if (cache.has(key)) return cache.get(key);
+      const cached = cache.get(key);
+      if (cached) return cached;
       let rgb = [0, 0, 0];
       if (probe) {
         probe.clearRect(0, 0, 1, 1);
@@ -397,8 +467,8 @@ const Dither = ({
 
     const view = { width: 1, height: 1, ratio: 1, cell: 1, cellCss: 1, cols: 1, rows: 1 };
     const pointer = { x: 0, y: 0, inside: false, set: false };
-    const trailPoints = [];
-    const ripples = [];
+    const trailPoints: TrailPoint[] = [];
+    const ripples: Ripple[] = [];
     const trailData = new Float32Array(MAX_TRAIL * 3);
     const rippleData = new Float32Array(MAX_RIPPLES * 4);
     const paletteData = new Float32Array(MAX_PALETTE * 3);
@@ -436,7 +506,7 @@ const Dither = ({
       gl.bindFramebuffer(gl.FRAMEBUFFER, null);
     };
 
-    const toUv = (x, y) => {
+    const toUv = (x: number, y: number): [number, number] => {
       const aspect = view.width / view.height;
       return [(x / view.width - 0.5) * aspect, -(y / view.height - 0.5)];
     };
@@ -507,7 +577,7 @@ const Dither = ({
       gl.drawArrays(gl.TRIANGLES, 0, 3);
     };
 
-    const frame = (now) => {
+    const frame = (now: number) => {
       raf = 0;
       if (!visible || document.hidden) return;
       const s = settingsRef.current;
@@ -583,7 +653,7 @@ const Dither = ({
       wake();
     };
 
-    const locate = (event) => {
+    const locate = (event: PointerEvent) => {
       const rect = container.getBoundingClientRect();
       pointer.x = event.clientX - rect.left;
       pointer.y = event.clientY - rect.top;
@@ -597,12 +667,12 @@ const Dither = ({
       }
     };
 
-    const onPointerMove = (event) => {
+    const onPointerMove = (event: PointerEvent) => {
       locate(event);
       wake();
     };
 
-    const onPointerDown = (event) => {
+    const onPointerDown = (event: PointerEvent) => {
       const s = settingsRef.current;
       locate(event);
       if (!pointer.inside || !s.clickRipple || reduce) return;
@@ -612,7 +682,7 @@ const Dither = ({
       wake();
     };
 
-    const onPointerUp = (event) => {
+    const onPointerUp = (event: PointerEvent) => {
       if (event.pointerType !== "mouse") pointer.inside = false;
     };
 
