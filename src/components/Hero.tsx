@@ -86,7 +86,7 @@ export default function Hero() {
               />
             </div>
           </div>
-          <div className="absolute inset-x-0 bottom-0 flex items-center justify-between border-t border-border/60 px-6 py-5 text-sm text-muted-foreground sm:px-10">
+          <div className="absolute inset-x-5 bottom-5  flex items-center justify-between border-t border-border/60 px-6 py-5 text-sm text-muted-foreground sm:px-10">
             <span className="flex items-center gap-2">
               <span aria-hidden="true" className="h-2 w-2 rounded-full bg-moss" />
               Open to work
