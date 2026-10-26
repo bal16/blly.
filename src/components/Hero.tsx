@@ -4,6 +4,7 @@ import { m, useMotionTemplate, useReducedMotion, useScroll, useTransform } from 
 import { FRAME_EXIT_SHARE, RELEASE } from "./frame-collapse";
 
 import Dither from "#/components/Dither";
+import { Button } from "#/components/ui/button";
 
 export default function Hero() {
   const heroRef = useRef<HTMLElement>(null);
@@ -61,12 +62,34 @@ export default function Hero() {
             />
           </div>
           <div className="relative z-10 mx-auto w-full max-w-7xl">
-            <p className="mb-2">Hi! I'm </p>
-            <h1 className="mb-3 text-4xl font-bold text-foreground sm:text-5xl">Ahmad Hamid Balya</h1>
-            <p className="mb-2">Software developer · Cloud & DevOps Engineer</p>
-            <p className="m-0 max-w-3xl text-base leading-8 text-muted-foreground">
+            <p className="mb-2 text-base text-muted-foreground">Hi! I'm</p>
+            <h1 className="font-display text-hero mb-4 text-foreground">Ahmad Hamid Balya</h1>
+            <p className="mb-3 text-xl font-medium">Software developer · Cloud & DevOps Engineer</p>
+            <p className="m-0 max-w-[70ch] text-base leading-relaxed text-muted-foreground">
               I build software, then figure out how to ship and run it reliably.
             </p>
+            <div className="mt-10 flex flex-wrap items-center gap-3">
+              <Button nativeButton={false} render={<a href="#work">View work</a>} />
+              <Button
+                variant="outline"
+                nativeButton={false}
+                render={<a href="/resume">Get resume</a>}
+              />
+            </div>
+          </div>
+          <div className="absolute inset-x-0 bottom-0 flex items-center justify-between border-t border-border/60 px-6 py-5 text-sm text-muted-foreground sm:px-10">
+            <span className="flex items-center gap-2">
+              <span aria-hidden="true" className="h-2 w-2 rounded-full bg-moss" />
+              Open to work
+            </span>
+            <a
+              href="https://github.com/bal16"
+              target="_blank"
+              rel="noreferrer"
+              className="transition-colors hover:text-foreground"
+            >
+              github.com/bal16
+            </a>
           </div>
         </m.div>
       </div>

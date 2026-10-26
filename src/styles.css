@@ -148,6 +148,9 @@ code {
   --text-hero--line-height: 1.02;
   --text-hero--letter-spacing: -0.02em;
   --text-hero--font-weight: 700;
+
+  /* Positive status color from the design doc (e.g. "open to work"). */
+  --color-moss: #3f7d5c;
 }
 
 @utility hero-frame {
