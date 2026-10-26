@@ -57,10 +57,14 @@ export default function Hero() {
               contrast={1}
               brightness={0}
               disableAnimation={reduce === true}
-              enableMouseInteraction={false}
+              enableMouseInteraction
+              mouseEffect="reveal"
+              mouseRadius={0.3}
+              mouseStrength={1}
+              trail={0.5}
               clickRipple={false}
               intro={false}
-              className="opacity-[0.15] dark:opacity-[0.06]"
+              className="opacity-[0.15] dark:opacity-[0.07]"
             />
           </div>
           <div className="relative z-10 mx-auto w-full max-w-7xl">
