@@ -1,10 +1,9 @@
 import { useRef } from "react";
 import { m, useMotionTemplate, useReducedMotion, useScroll, useTransform } from "motion/react";
 
-import { FRAME_EXIT_SHARE, RELEASE } from "./frame-collapse";
-
 import Dither from "#/components/Dither";
 import { Button } from "#/components/ui/button";
+import { FRAME_EXIT_SHARE, RELEASE } from "#/lib/frame-collapse";
 
 export default function Hero() {
   const heroRef = useRef<HTMLElement>(null);

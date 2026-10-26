@@ -1,7 +1,7 @@
 import { useRef } from "react";
 import { m, useMotionTemplate, useReducedMotion, useScroll, useTransform } from "motion/react";
 
-import { FRAME_EXIT_SHARE } from "./frame-collapse";
+import { FRAME_EXIT_SHARE } from "#/lib/frame-collapse";
 
 export default function SectionB() {
   const sectionRef = useRef<HTMLElement>(null);
