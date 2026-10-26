@@ -1,17 +1,35 @@
 {
-  "$schema": "https://oxc.rs/oxfmt.json",
-  "indent_style": "space",
-  "indent_width": 2,
-  "line_width": 100,
-  "line_ending": "lf",
-  "quotes": "single",
-  "semi_colons": true,
-  "trailing_commas": "es5",
-  "bracket_spacing": true,
-  "arrow_parens": "always",
-  "jsx_single_quotes": true,
-  "parser": "typescript",
-  "ignore_patterns": [
+  "$schema": "./node_modules/oxfmt/configuration_schema.json",
+  "printWidth": 90,
+  "tabWidth": 2,
+  "useTabs": false,
+  "endOfLine": "lf",
+  "singleQuote": true,
+  "semi": true,
+  "trailingComma": "all",
+  "bracketSpacing": true,
+  "arrowParens": "always",
+  "jsxSingleQuote": false,
+  "sortImports": {
+    "newlinesBetween": true,
+    "order": "asc",
+    "ignoreCase": true,
+    "groups": [
+      "builtin",
+      "external",
+      ["internal", "subpath"],
+      ["parent", "sibling", "index"],
+      "style",
+      "type",
+      "unknown"
+    ]
+  },
+  "sortTailwindcss": {
+    "stylesheet": "./src/styles.css",
+    "functions": ["cn", "cva", "clsx"],
+    "preserveWhitespace": false
+  },
+  "ignorePatterns": [
     "node_modules",
     ".output",
     "dist",
@@ -21,5 +39,13 @@
     "*.config.ts",
     "*.config.js",
     "routeTree.gen.ts"
+  ],
+  "overrides": [
+    {
+      "files": ["**/*.css"],
+      "options": {
+        "singleQuote": false
+      }
+    }
   ]
 }
