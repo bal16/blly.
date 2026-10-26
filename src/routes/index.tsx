@@ -8,6 +8,7 @@ import { Checkbox } from "#/components/ui/checkbox";
 import { Badge } from "#/components/ui/badge";
 import { Separator } from "#/components/ui/separator";
 import { HoverCard, HoverCardContent, HoverCardTrigger } from "#/components/ui/hover-card";
+import ThemeToggle from "#/components/ThemeToggle";
 
 export const Route = createFileRoute("/")({
   component: App,
@@ -65,6 +66,10 @@ function App() {
         {/* Main content */}
         <div className="flex-1 p-8 lg:p-12">
           <div className="max-w-4xl mx-auto space-y-12">
+            <div className="flex justify-end">
+              <ThemeToggle />
+            </div>
+
             <div className="text-center space-y-4">
               <h1 className="text-5xl font-bold bg-linear-to-r from-foreground via-muted-foreground to-foreground bg-clip-text text-transparent">
                 My Resume
