@@ -1,7 +1,7 @@
 import { useRef } from "react";
 import { m, useMotionTemplate, useReducedMotion, useScroll, useTransform } from "motion/react";
 
-import { FRAME_EXIT_SHARE } from "./frame-collapse";
+import { FRAME_EXIT_SHARE, RELEASE } from "./frame-collapse";
 
 import Dither from "#/components/Dither";
 
@@ -12,12 +12,10 @@ export default function Hero() {
     target: heroRef,
     offset: ["start start", "end start"],
   });
-  const SECTION_SV = 150;
-  const release = (SECTION_SV - 100) / SECTION_SV;
-  const bottom = useTransform(scrollYProgress, [0, 0.75 * release], [1, 0]);
+  const bottom = useTransform(scrollYProgress, [0, 0.75 * RELEASE], [1, 0]);
   const frame = useTransform(
     scrollYProgress,
-    [release, release + FRAME_EXIT_SHARE * (1 - release)],
+    [RELEASE, RELEASE + FRAME_EXIT_SHARE * (1 - RELEASE)],
     [1, 0],
   );
   const clipPath = useMotionTemplate`inset(
