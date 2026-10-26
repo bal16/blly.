@@ -11,8 +11,6 @@ export const Route = createFileRoute("/home")({
 function Home() {
   return (
     <main className="w-full">
-      {/* py12 */}
-      {/* HERO */}
       <LazyMotion features={domAnimation}>
         <Hero />
         <SectionB />
