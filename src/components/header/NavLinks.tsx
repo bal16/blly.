@@ -1,12 +1,13 @@
-import { Link } from "@tanstack/react-router";
-import { cn } from "#/lib/utils";
+import { Link } from '@tanstack/react-router';
 
-import { activeVariants, linkVariants, type HeaderSkin } from "./variants";
+import { cn } from '#/lib/utils';
+
+import { activeVariants, type HeaderSkin, linkVariants } from './variants';
 
 const NAV_LINKS = [
-  { to: "/", label: "Work" },
-  { to: "/about", label: "About" },
-  { to: "/about", label: "Playground" },
+  { to: '/', label: 'Work' },
+  { to: '/about', label: 'About' },
+  { to: '/about', label: 'Playground' },
 ] as const;
 
 export default function NavLinks({ skin }: { skin: HeaderSkin }) {

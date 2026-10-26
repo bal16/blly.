@@ -1,14 +1,20 @@
-import { useRef } from "react";
-import { m, useMotionTemplate, useReducedMotion, useScroll, useTransform } from "motion/react";
+import {
+  m,
+  useMotionTemplate,
+  useReducedMotion,
+  useScroll,
+  useTransform,
+} from 'motion/react';
+import { useRef } from 'react';
 
-import { FRAME_EXIT_SHARE } from "#/lib/frame-collapse";
+import { FRAME_EXIT_SHARE } from '#/lib/frame-collapse';
 
 export default function SectionB() {
   const sectionRef = useRef<HTMLElement>(null);
   const reduce = useReducedMotion();
   const { scrollYProgress } = useScroll({
     target: sectionRef,
-    offset: ["start end", "start start"],
+    offset: ['start end', 'start start'],
   });
   const exit = useTransform(scrollYProgress, [0, FRAME_EXIT_SHARE], [1, 0]);
   const clipPath = useMotionTemplate`inset(

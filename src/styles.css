@@ -140,7 +140,8 @@ code {
 }
 
 @theme {
-  --font-sans: "Instrument Sans Variable", "Instrument Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-sans:
+    "Instrument Sans Variable", "Instrument Sans", ui-sans-serif, system-ui, sans-serif;
   --font-display: "Bricolage Grotesque Variable", "Bricolage Grotesque", var(--font-sans);
 
   /* Hero display size: 44px on small screens, 72px on large ones. */

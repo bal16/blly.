@@ -1,10 +1,10 @@
-import { defineCollection, defineConfig } from "@content-collections/core";
-import { z } from "zod";
+import { defineCollection, defineConfig } from '@content-collections/core';
+import { z } from 'zod';
 
 const jobs = defineCollection({
-  name: "jobs",
-  directory: "content/jobs",
-  include: "**/*.md",
+  name: 'jobs',
+  directory: 'content/jobs',
+  include: '**/*.md',
   schema: z.object({
     jobTitle: z.string(),
     summary: z.string(),
@@ -18,9 +18,9 @@ const jobs = defineCollection({
 });
 
 const education = defineCollection({
-  name: "education",
-  directory: "content/education",
-  include: "**/*.md",
+  name: 'education',
+  directory: 'content/education',
+  include: '**/*.md',
   schema: z.object({
     school: z.string(),
     summary: z.string(),

@@ -1,16 +1,20 @@
-import { useState, useMemo } from "react";
-import { marked } from "marked";
+import { createFileRoute } from '@tanstack/react-router';
+import { allEducations, allJobs } from 'content-collections';
+import { marked } from 'marked';
+import { useMemo, useState } from 'react';
 
-import { createFileRoute } from "@tanstack/react-router";
-import { allJobs, allEducations } from "content-collections";
-import { Card, CardContent, CardHeader, CardTitle } from "#/components/ui/card";
-import { Checkbox } from "#/components/ui/checkbox";
-import { Badge } from "#/components/ui/badge";
-import { Separator } from "#/components/ui/separator";
-import { HoverCard, HoverCardContent, HoverCardTrigger } from "#/components/ui/hover-card";
-import ThemeToggle from "#/components/ThemeToggle";
+import ThemeToggle from '#/components/ThemeToggle';
+import { Badge } from '#/components/ui/badge';
+import { Card, CardContent, CardHeader, CardTitle } from '#/components/ui/card';
+import { Checkbox } from '#/components/ui/checkbox';
+import {
+  HoverCard,
+  HoverCardContent,
+  HoverCardTrigger,
+} from '#/components/ui/hover-card';
+import { Separator } from '#/components/ui/separator';
 
-export const Route = createFileRoute("/")({
+export const Route = createFileRoute('/')({
   component: App,
 });
 
@@ -36,11 +40,13 @@ function App() {
     <div className="min-h-screen bg-background">
       <div className="flex">
         {/* Sidebar with filters */}
-        <div className="w-72 min-h-screen border-r p-8 sticky top-0 bg-card">
-          <h3 className="text-lg font-semibold mb-6 text-card-foreground">Skills & Technologies</h3>
+        <div className="sticky top-0 min-h-screen w-72 border-r bg-card p-8">
+          <h3 className="mb-6 text-lg font-semibold text-card-foreground">
+            Skills & Technologies
+          </h3>
           <div className="space-y-4">
             {allTags.map((tag) => (
-              <div key={tag} className="flex items-center space-x-3 group">
+              <div key={tag} className="group flex items-center space-x-3">
                 <Checkbox
                   id={tag}
                   checked={selectedTags.includes(tag)}
@@ -54,7 +60,7 @@ function App() {
                 />
                 <label
                   htmlFor={tag}
-                  className="text-sm font-medium leading-none text-muted-foreground group-hover:text-foreground transition-colors cursor-pointer"
+                  className="cursor-pointer text-sm leading-none font-medium text-muted-foreground transition-colors group-hover:text-foreground"
                 >
                   {tag}
                 </label>
@@ -65,37 +71,41 @@ function App() {
 
         {/* Main content */}
         <div className="flex-1 p-8 lg:p-12">
-          <div className="max-w-4xl mx-auto space-y-12">
+          <div className="mx-auto max-w-4xl space-y-12">
             <div className="flex justify-end">
               <ThemeToggle />
             </div>
 
-            <div className="text-center space-y-4">
-              <h1 className="text-5xl font-bold bg-linear-to-r from-foreground via-muted-foreground to-foreground bg-clip-text text-transparent">
+            <div className="space-y-4 text-center">
+              <h1 className="bg-linear-to-r from-foreground via-muted-foreground to-foreground bg-clip-text text-5xl font-bold text-transparent">
                 My Resume
               </h1>
-              <p className="text-muted-foreground text-lg">Professional Experience & Education</p>
+              <p className="text-lg text-muted-foreground">
+                Professional Experience & Education
+              </p>
               <Separator className="mt-8" />
             </div>
 
             {/* Career Summary */}
-            <Card className="border-0 shadow-lg bg-card/50 backdrop-blur-sm">
+            <Card className="border-0 bg-card/50 shadow-lg backdrop-blur-sm">
               <CardHeader>
-                <CardTitle className="text-2xl text-card-foreground">Career Summary</CardTitle>
+                <CardTitle className="text-2xl text-card-foreground">
+                  Career Summary
+                </CardTitle>
               </CardHeader>
               <CardContent>
                 <div className="flex items-center gap-8">
-                  <p className="text-muted-foreground flex-1 leading-relaxed">
-                    I am a passionate and driven professional seeking opportunities that will
-                    leverage my extensive experience in frontend development while providing
-                    continuous growth and learning opportunities. My goal is to contribute to
-                    innovative projects that challenge me to expand my skill set and make meaningful
-                    impacts through technology.
+                  <p className="flex-1 leading-relaxed text-muted-foreground">
+                    I am a passionate and driven professional seeking opportunities that
+                    will leverage my extensive experience in frontend development while
+                    providing continuous growth and learning opportunities. My goal is to
+                    contribute to innovative projects that challenge me to expand my skill
+                    set and make meaningful impacts through technology.
                   </p>
                   <img
                     src="/headshot-on-white.jpg"
                     alt="Professional headshot"
-                    className="w-44 h-52 rounded-2xl object-cover shadow-md transition-transform hover:scale-105"
+                    className="h-52 w-44 rounded-2xl object-cover shadow-md transition-transform hover:scale-105"
                   />
                 </div>
               </CardContent>
@@ -108,32 +118,34 @@ function App() {
                 {filteredJobs.map((job) => (
                   <Card
                     key={job.jobTitle}
-                    className="border-0 shadow-md hover:shadow-lg transition-shadow"
+                    className="border-0 shadow-md transition-shadow hover:shadow-lg"
                   >
                     <CardHeader>
-                      <div className="flex justify-between items-start">
+                      <div className="flex items-start justify-between">
                         <div className="space-y-2">
                           <CardTitle className="text-xl text-card-foreground">
                             {job.jobTitle}
                           </CardTitle>
-                          <p className="text-primary font-medium">
+                          <p className="font-medium text-primary">
                             {job.company} - {job.location}
                           </p>
                         </div>
                         <Badge variant="secondary" className="text-sm">
-                          {job.startDate} - {job.endDate || "Present"}
+                          {job.startDate} - {job.endDate || 'Present'}
                         </Badge>
                       </div>
                     </CardHeader>
                     <CardContent>
-                      <p className="text-muted-foreground mb-6 leading-relaxed">{job.summary}</p>
+                      <p className="mb-6 leading-relaxed text-muted-foreground">
+                        {job.summary}
+                      </p>
                       <div className="flex flex-wrap gap-2">
                         {job.tags.map((tag) => (
                           <HoverCard key={tag}>
                             <HoverCardTrigger>
                               <Badge
                                 variant="outline"
-                                className="hover:bg-accent transition-colors cursor-pointer"
+                                className="cursor-pointer transition-colors hover:bg-accent"
                               >
                                 {tag}
                               </Badge>
@@ -148,7 +160,7 @@ function App() {
                       </div>
                       {job.content && (
                         <div
-                          className="mt-6 text-muted-foreground prose prose-sm max-w-none dark:prose-invert"
+                          className="prose prose-sm dark:prose-invert mt-6 max-w-none text-muted-foreground"
                           dangerouslySetInnerHTML={{
                             __html: marked(job.content),
                           }}
@@ -167,7 +179,7 @@ function App() {
                 {allEducations.map((education) => (
                   <Card
                     key={education.school}
-                    className="border-0 shadow-md hover:shadow-lg transition-shadow"
+                    className="border-0 shadow-md transition-shadow hover:shadow-lg"
                   >
                     <CardHeader>
                       <CardTitle className="text-xl text-card-foreground">
@@ -175,10 +187,12 @@ function App() {
                       </CardTitle>
                     </CardHeader>
                     <CardContent>
-                      <p className="text-muted-foreground leading-relaxed">{education.summary}</p>
+                      <p className="leading-relaxed text-muted-foreground">
+                        {education.summary}
+                      </p>
                       {education.content && (
                         <div
-                          className="mt-6 text-muted-foreground prose prose-sm max-w-none dark:prose-invert"
+                          className="prose prose-sm dark:prose-invert mt-6 max-w-none text-muted-foreground"
                           dangerouslySetInnerHTML={{
                             __html: marked(education.content),
                           }}

@@ -1,6 +1,6 @@
-import ThemeToggle from "../ThemeToggle";
-import { Button } from "../ui/button";
-import { ctaVariants, type HeaderSkin } from "./variants";
+import ThemeToggle from '../ThemeToggle';
+import { Button } from '../ui/button';
+import { ctaVariants, type HeaderSkin } from './variants';
 
 function GitHubIcon() {
   return (

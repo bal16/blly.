@@ -1,12 +1,12 @@
-import { RiComputerLine, RiMoonLine, RiSunLine } from "@remixicon/react";
+import { RiComputerLine, RiMoonLine, RiSunLine } from '@remixicon/react';
 
-import { useTheme, type Theme } from "./theme-provider";
-import { Button } from "./ui/button";
+import { type Theme, useTheme } from './theme-provider';
+import { Button } from './ui/button';
 
 const NEXT_THEME: Record<Theme, Theme> = {
-  light: "dark",
-  dark: "system",
-  system: "light",
+  light: 'dark',
+  dark: 'system',
+  system: 'light',
 };
 
 const ICONS: Record<Theme, React.ReactNode> = {
@@ -20,7 +20,7 @@ export default function ThemeToggle() {
   const nextTheme = NEXT_THEME[theme];
 
   const label =
-    theme === "system"
+    theme === 'system'
       ? `Theme: system (follows the OS). Click to switch to ${nextTheme} mode.`
       : `Theme: ${theme}. Click to switch to ${nextTheme} mode.`;
 

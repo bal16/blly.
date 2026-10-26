@@ -1,6 +1,6 @@
-import { Link } from "@tanstack/react-router";
+import { Link } from '@tanstack/react-router';
 
-import { chipVariants, type HeaderSkin } from "./variants";
+import { chipVariants, type HeaderSkin } from './variants';
 
 export default function LogoChip({ skin }: { skin: HeaderSkin }) {
   return (

@@ -1,16 +1,22 @@
-import { useRef } from "react";
-import { m, useMotionTemplate, useReducedMotion, useScroll, useTransform } from "motion/react";
+import {
+  m,
+  useMotionTemplate,
+  useReducedMotion,
+  useScroll,
+  useTransform,
+} from 'motion/react';
+import { useRef } from 'react';
 
-import Dither from "#/components/Dither";
-import { Button } from "#/components/ui/button";
-import { FRAME_EXIT_SHARE, RELEASE } from "#/lib/frame-collapse";
+import Dither from '#/components/Dither';
+import { Button } from '#/components/ui/button';
+import { FRAME_EXIT_SHARE, RELEASE } from '#/lib/frame-collapse';
 
 export default function Hero() {
   const heroRef = useRef<HTMLElement>(null);
   const reduce = useReducedMotion();
   const { scrollYProgress } = useScroll({
     target: heroRef,
-    offset: ["start start", "end start"],
+    offset: ['start start', 'end start'],
   });
   const bottom = useTransform(scrollYProgress, [0, 0.75 * RELEASE], [1, 0]);
   const frame = useTransform(
@@ -34,7 +40,7 @@ export default function Hero() {
       <div className="sticky top-0 h-svh overflow-clip bg-hero-canvas">
         <m.div
           style={reduce ? undefined : { clipPath }}
-          className="hero-frame relative flex h-svh w-full flex-col justify-center bg-background px-6 py-16 sm:px-10 sm:py-24"
+          className="relative flex h-svh w-full flex-col justify-center bg-background px-6 py-16 hero-frame sm:px-10 sm:py-24"
         >
           <div aria-hidden="true" className="pointer-events-none absolute inset-0">
             <Dither
@@ -62,8 +68,12 @@ export default function Hero() {
           </div>
           <div className="relative z-10 mx-auto w-full max-w-7xl">
             <p className="mb-2 text-base text-muted-foreground">Hi! I'm</p>
-            <h1 className="font-display text-hero mb-4 text-foreground">Ahmad Hamid Balya</h1>
-            <p className="mb-3 text-xl font-medium">Software developer · Cloud & DevOps Engineer</p>
+            <h1 className="mb-4 font-display text-hero text-foreground">
+              Ahmad Hamid Balya
+            </h1>
+            <p className="mb-3 text-xl font-medium">
+              Software developer · Cloud & DevOps Engineer
+            </p>
             <p className="m-0 max-w-[70ch] text-base leading-relaxed text-muted-foreground">
               I build software, then figure out how to ship and run it reliably.
             </p>

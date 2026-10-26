@@ -1,17 +1,20 @@
-"use client";
+'use client';
 
-import * as React from "react";
-import { Checkbox } from "@base-ui/react/checkbox";
-import { RiCheckLine } from "@remixicon/react";
+import { Checkbox } from '@base-ui/react/checkbox';
+import { RiCheckLine } from '@remixicon/react';
+import * as React from 'react';
 
-import { cn } from "#/lib/utils";
+import { cn } from '#/lib/utils';
 
-function CheckboxComponent({ className, ...props }: React.ComponentProps<typeof Checkbox.Root>) {
+function CheckboxComponent({
+  className,
+  ...props
+}: React.ComponentProps<typeof Checkbox.Root>) {
   return (
     <Checkbox.Root
       data-slot="checkbox"
       className={cn(
-        "peer border-input dark:bg-input/30 data-[checked]:bg-primary data-[checked]:text-primary-foreground dark:data-[checked]:bg-primary data-[checked]:border-primary focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive size-4 shrink-0 rounded-[4px] border shadow-xs transition-shadow outline-none focus-visible:ring-[3px] disabled:cursor-not-allowed disabled:opacity-50",
+        'peer size-4 shrink-0 rounded-[4px] border border-input shadow-xs transition-shadow outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-destructive/20 data-[checked]:border-primary data-[checked]:bg-primary data-[checked]:text-primary-foreground dark:bg-input/30 dark:aria-invalid:ring-destructive/40 dark:data-[checked]:bg-primary',
         className,
       )}
       {...props}
