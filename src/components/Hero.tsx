@@ -12,11 +12,6 @@ export default function Hero() {
     target: heroRef,
     offset: ["start start", "end start"],
   });
-  // Tinggi SECTION_SV menentukan kapan sticky lepas: progress = (SECTION_SV-100)/SECTION_SV.
-  // Semua range di bawah dihitung dari titik itu — ganti tinggi, choreography tetap sinkron.
-  // Fase 1 (ter-pin): celah bawah menutup + sudut bawah rata selama 75% masa pin lalu hold sesaat.
-  // Fase 2 (setelah lepas): inset atas/samping + radius larut selama 40% masa keluar
-  // (kartu masih 100% → 60% terlihat); sisanya keluar sebagai blok full-bleed nyambung ke SECTION B.
   const SECTION_SV = 150;
   const release = (SECTION_SV - 100) / SECTION_SV;
   const bottom = useTransform(scrollYProgress, [0, 0.75 * release], [1, 0]);
