@@ -2,7 +2,8 @@ import { cva, type VariantProps } from 'class-variance-authority';
 
 // "shell" skin fuses with the canvas (docked, flat top corners); "island" = floating capsule at top-4.
 // Position & shape change per skin (headerVariants); the rest is just color skinning.
-const headerVariants = cva('fixed inset-x-0 z-50 transition-all duration-300', {
+// Only `top` is animated on the shell itself, so the theme switch never drags it.
+const headerVariants = cva('fixed inset-x-0 z-50 transition-[top] duration-300', {
   variants: {
     skin: {
       island: 'top-4',
@@ -12,8 +13,10 @@ const headerVariants = cva('fixed inset-x-0 z-50 transition-all duration-300', {
   defaultVariants: { skin: 'island' },
 });
 
+// nav-morph splits the timing (see styles.css): theme colors settle at 150ms with the
+// page; radius/shadow/padding keep the 300ms skin-morph float of the original design.
 const navVariants = cva(
-  'mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-x-3 gap-y-2 border px-4 py-3 backdrop-blur-lg transition-all duration-300 sm:py-4',
+  'mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-x-3 gap-y-2 border px-4 py-3 backdrop-blur-lg nav-morph sm:py-4',
   {
     variants: {
       skin: {
@@ -26,7 +29,8 @@ const navVariants = cva(
 );
 
 const chipVariants = cva(
-  'inline-flex items-center gap-2 rounded-full border px-3 py-1.5 text-sm no-underline transition-colors duration-300 sm:px-4 sm:py-2',
+  // No duration override: theme colors finish at the page default 150ms.
+  'inline-flex items-center gap-2 rounded-full border px-3 py-1.5 text-sm no-underline transition-colors sm:px-4 sm:py-2',
   {
     variants: {
       skin: {

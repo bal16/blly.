@@ -71,6 +71,11 @@ function getThemeScript(storageKey: string, defaultTheme: Theme) {
 
 function applyTheme(theme: Theme) {
   const root = document.documentElement;
+
+  // Brings the global crossfade (styles.css) online for this flip so every
+  // surface settles together, then releases it once the 150ms has passed.
+  root.classList.add('theme-switching');
+
   root.classList.remove('light', 'dark');
 
   const resolved =
@@ -82,7 +87,12 @@ function applyTheme(theme: Theme) {
 
   root.classList.add(resolved);
   root.style.colorScheme = resolved;
+
+  window.clearTimeout(clearTimer);
+  clearTimer = window.setTimeout(() => root.classList.remove('theme-switching'), 200);
 }
+
+let clearTimer = 0;
 
 export function ThemeProvider({
   children,
