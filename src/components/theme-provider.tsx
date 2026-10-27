@@ -62,6 +62,9 @@ function readStoredTheme(storageKey: string, defaultTheme: Theme): Theme {
   return isTheme(stored) ? stored : defaultTheme;
 }
 
+// Click point the ripple expands from (viewport coordinates).
+type ThemeOrigin = { x: number; y: number };
+
 function getThemeScript(storageKey: string, defaultTheme: Theme) {
   const key = JSON.stringify(storageKey);
   const fallback = JSON.stringify(defaultTheme);
@@ -69,12 +72,16 @@ function getThemeScript(storageKey: string, defaultTheme: Theme) {
   return `(function(){try{var t=localStorage.getItem(${key});if(t==='auto'){t='system'}if(t!=='light'&&t!=='dark'&&t!=='system'){t=${fallback}}var d=matchMedia('(prefers-color-scheme: dark)').matches;var r=t==='system'?(d?'dark':'light'):t;var e=document.documentElement;e.classList.add(r);e.style.colorScheme=r}catch(e){}})();`;
 }
 
-function applyTheme(theme: Theme) {
+function applyTheme(theme: Theme, crossfade = true) {
   const root = document.documentElement;
 
-  // Brings the global crossfade (styles.css) online for this flip so every
-  // surface settles together, then releases it once the 150ms has passed.
-  root.classList.add('theme-switching');
+  // In the VT path the ripple composites the transition, so the CSS crossfade
+  // must stay off; it only accompanies the plain flip fallback.
+  if (crossfade) {
+    // Brings the global crossfade (styles.css) online for this flip so every
+    // surface settles together, then releases it once the 150ms has passed.
+    root.classList.add('theme-switching');
+  }
 
   root.classList.remove('light', 'dark');
 
@@ -88,11 +95,43 @@ function applyTheme(theme: Theme) {
   root.classList.add(resolved);
   root.style.colorScheme = resolved;
 
-  window.clearTimeout(clearTimer);
-  clearTimer = window.setTimeout(() => root.classList.remove('theme-switching'), 200);
+  if (crossfade) {
+    window.clearTimeout(clearTimer);
+    clearTimer = window.setTimeout(() => root.classList.remove('theme-switching'), 200);
+  }
 }
 
 let clearTimer = 0;
+
+const RIPPLE_MS = 500;
+
+function playRipple(
+  origin: ThemeOrigin,
+  transition: ReturnType<typeof document.startViewTransition>,
+) {
+  const radius = Math.hypot(
+    Math.max(origin.x, window.innerWidth - origin.x),
+    Math.max(origin.y, window.innerHeight - origin.y),
+  );
+
+  // Expanding circle from the click point: 0 radius at origin -> max corner.
+  void transition.ready.then(() => {
+    document.documentElement.animate(
+      {
+        clipPath: [
+          `circle(0px at ${origin.x}px ${origin.y}px)`,
+          `circle(${radius}px at ${origin.x}px ${origin.y}px)`,
+        ],
+      },
+      {
+        duration: RIPPLE_MS,
+        easing: 'ease-in-out',
+        pseudoElement: '::view-transition-new(root)',
+        fill: 'both',
+      },
+    );
+  });
+}
 
 export function ThemeProvider({
   children,
@@ -148,9 +187,26 @@ export function ThemeProvider({
   }, [theme, hydrated]);
 
   const setTheme = useCallback(
-    (next: Theme) => {
-      window.localStorage.setItem(storageKey, next);
-      window.dispatchEvent(new Event(THEME_CHANGE_EVENT));
+    // With origin: wrap the class flip in startViewTransition AND animate an
+    // expanding clip-path circle from the click point (the "ripple").
+    // Without (or when VT/reduced-motion unavailable): plain flip + crossfade.
+    (next: Theme, origin?: ThemeOrigin) => {
+      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      if (origin && !reduce && typeof document.startViewTransition === 'function') {
+        const flip = () => {
+          window.localStorage.setItem(storageKey, next);
+          window.dispatchEvent(new Event(THEME_CHANGE_EVENT));
+          applyTheme(next, false);
+        };
+
+        const transition = document.startViewTransition(flip);
+        playRipple(origin, transition);
+      } else {
+        window.localStorage.setItem(storageKey, next);
+        window.dispatchEvent(new Event(THEME_CHANGE_EVENT));
+        applyTheme(next);
+      }
     },
     [storageKey],
   );

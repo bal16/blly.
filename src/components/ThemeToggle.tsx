@@ -27,7 +27,17 @@ export default function ThemeToggle() {
   return (
     <Button
       type="button"
-      onClick={() => setTheme(nextTheme)}
+      onClick={(event) => {
+        // Ripple origin: cursor position on click; keyboard activation falls
+        // back to the button's center so the effect still has an anchor point.
+        const rect = event.currentTarget.getBoundingClientRect();
+        const fromPointer = event.clientX !== 0 || event.clientY !== 0;
+
+        setTheme(nextTheme, {
+          x: fromPointer ? event.clientX : rect.left + rect.width / 2,
+          y: fromPointer ? event.clientY : rect.top + rect.height / 2,
+        });
+      }}
       aria-label={label}
       title={label}
       variant="ghost"
