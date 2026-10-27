@@ -83,10 +83,11 @@ export default function Hero() {
                 variant="outline"
                 nativeButton={false}
                 render={<a href="/resume">Get resume</a>}
+                className="backdrop-blur-2xl transition hover:backdrop-blur-none"
               />
             </div>
           </div>
-          <div className="absolute inset-x-5 bottom-5  flex items-center justify-between border-t border-border/60 px-6 py-5 text-sm text-muted-foreground sm:px-10">
+          <div className="absolute inset-x-5 bottom-5 flex items-center justify-between border-t border-border/60 px-6 py-5 text-sm text-muted-foreground sm:px-10">
             <span className="flex items-center gap-2">
               <span aria-hidden="true" className="h-2 w-2 rounded-full bg-moss" />
               Open to work

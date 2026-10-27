@@ -16,7 +16,7 @@ const headerVariants = cva('fixed inset-x-0 z-50 transition-[top] duration-300',
 // nav-morph splits the timing (see styles.css): theme colors settle at 150ms with the
 // page; radius/shadow/padding keep the 300ms skin-morph float of the original design.
 const navVariants = cva(
-  'mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-x-3 gap-y-2 border px-4 py-3 backdrop-blur-lg nav-morph sm:py-4',
+  'mx-auto flex max-w-xs flex-wrap items-center justify-between gap-x-3 gap-y-2 border px-4 py-3 backdrop-blur-lg nav-morph sm:max-w-xl sm:py-4 md:max-w-2xl lg:max-w-4xl xl:max-w-6xl',
   {
     variants: {
       skin: {
