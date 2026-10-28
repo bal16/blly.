@@ -14,7 +14,7 @@ import {
 } from '#/components/ui/hover-card';
 import { Separator } from '#/components/ui/separator';
 
-export const Route = createFileRoute('/')({
+export const Route = createFileRoute('/old')({
   component: App,
 });
 
