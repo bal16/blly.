@@ -4,7 +4,7 @@ import { domAnimation, LazyMotion } from 'motion/react';
 import Hero from '#/components/Hero';
 import Works from '#/components/Works';
 
-export const Route = createFileRoute('/home')({
+export const Route = createFileRoute('/')({
   component: Home,
 });
 
