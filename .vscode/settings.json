@@ -1,4 +1,12 @@
 {
+  "oxc.configPath": ".oxlintrc.json",
+  "oxc.fmt.configPath": ".oxfmtrc.json",
+  "editor.defaultFormatter": "oxc.oxc-vscode",
+  "editor.formatOnSave": true,
+  "editor.formatOnSaveMode": "file",
+  "eslint.enable": false,
+  "eslint.format.enable": false,
+  "prettier.enable": false,
   "files.watcherExclude": {
     "**/routeTree.gen.ts": true
   },
