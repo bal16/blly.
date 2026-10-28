@@ -1,3 +1,5 @@
+import { cn } from '#/lib/utils';
+
 import ThemeToggle from '../ThemeToggle';
 import { Button } from '../ui/button';
 import { ctaVariants, type HeaderSkin } from './variants';
@@ -29,8 +31,12 @@ export default function HeaderActions({ skin }: { skin: HeaderSkin }) {
         }
       />
 
-      <ThemeToggle />
-      <Button className={ctaVariants({ skin })}>Let's Connect</Button>
+      <div className="hidden sm:flex">
+        <ThemeToggle />
+      </div>
+      <Button className={cn(ctaVariants({ skin }), 'hidden sm:inline-flex')}>
+        Let's Connect
+      </Button>
     </div>
   );
 }
