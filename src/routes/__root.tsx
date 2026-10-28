@@ -8,6 +8,11 @@ import { ThemeProvider } from '#/components/theme-provider';
 
 import appCss from '#/styles.css?url';
 
+const TITLE = 'Ahmad Hamid Balya — Software Developer';
+const DESCRIPTION =
+  'Portfolio of Ahmad Hamid Balya — software developer and Cloud & DevOps engineer. ' +
+  'I build software, then figure out how to ship and run it reliably.';
+
 export const Route = createRootRoute({
   head: () => ({
     meta: [
@@ -19,7 +24,35 @@ export const Route = createRootRoute({
         content: 'width=device-width, initial-scale=1',
       },
       {
-        title: 'TanStack Start Starter',
+        title: TITLE,
+      },
+      {
+        name: 'description',
+        content: DESCRIPTION,
+      },
+      {
+        property: 'og:title',
+        content: TITLE,
+      },
+      {
+        property: 'og:description',
+        content: DESCRIPTION,
+      },
+      {
+        property: 'og:type',
+        content: 'website',
+      },
+      {
+        property: 'og:image',
+        content: '/headshot-on-white.jpg',
+      },
+      {
+        property: 'og:image:alt',
+        content: 'Portrait of Ahmad Hamid Balya',
+      },
+      {
+        name: 'twitter:card',
+        content: 'summary',
       },
     ],
     links: [
