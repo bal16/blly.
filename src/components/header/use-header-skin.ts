@@ -3,17 +3,14 @@ import { useEffect, useState } from 'react';
 
 import type { HeaderSkin } from './variants';
 
-// 0.5 ≈ 50sv: scroll point where the hero frame is fully flat — island afterwards.
+// 0.5 = 50sv, where the hero frame is fully flat — island takes over.
 const ISLAND_AT = 0.5;
 
-// Shell applies only to the framed landing: it fuses with the hero canvas,
-// which other routes don't have — they stay pill (island) at all times.
+// Shell only on the framed landing: other routes have no hero canvas.
 const FRAMED_PATH = '/';
 
 export function useHeaderSkin(): HeaderSkin {
   const pathname = useRouterState({ select: (s) => s.location.pathname });
-  // Exact match, not a prefix test: home now lives at '/', so startsWith('/')
-  // would frame EVERY route — including plain pages with no canvas.
   const onFramedPage = pathname === FRAMED_PATH;
   const [scrolledPast, setScrolledPast] = useState(false);
 
