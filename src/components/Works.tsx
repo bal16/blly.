@@ -8,6 +8,7 @@ import {
 import { useRef } from 'react';
 
 import { FRAME_EXIT_SHARE } from '#/lib/frame-collapse';
+
 import { WorkCard } from './WorksCard';
 
 export default function Works() {
@@ -25,7 +26,8 @@ export default function Works() {
     calc(${exit} * var(--hero-frame-inset))
   )`;
   return (
-    <section ref={sectionRef} className="min-h-svh bg-hero-canvas">
+    // id="work": target anchor navbar per sitemap §2; scroll-mt mengimbangi island navbar
+    <section id="work" ref={sectionRef} className="min-h-svh scroll-mt-24 bg-hero-canvas">
       <m.div
         style={reduce ? undefined : { clipPath }}
         className="flex min-h-svh w-full flex-col bg-background px-6 py-16 sm:px-10 sm:py-24"
@@ -40,5 +42,3 @@ export default function Works() {
     </section>
   );
 }
-
-
