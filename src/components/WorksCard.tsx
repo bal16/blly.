@@ -28,9 +28,9 @@ export function WorkCard({ index, open, onSelect, onArrow, buttonRef }: WorkCard
       id={`work-panel-${index}`}
       className={cn(
         'relative min-h-0 min-w-0 flex-1 basis-0 overflow-hidden rounded-3xl bg-accent',
-        'transition-[flex-grow] duration-300 ease-out motion-reduce:transition-none',
+        'transition-[flex-grow] duration-700 ease-[cubic-bezier(0.32,0.72,0,1)] motion-reduce:transition-none',
         'sm:min-h-[75svh]',
-        open && 'flex-[6] sm:flex-12',
+        open && 'flex-6 sm:flex-12',
       )}
     >
       {open && (
@@ -74,7 +74,7 @@ export function WorkCard({ index, open, onSelect, onArrow, buttonRef }: WorkCard
         <RiAddLine
           aria-hidden="true"
           className={cn(
-            'size-4 shrink-0 transition-transform duration-300 motion-reduce:transition-none',
+            'size-4 shrink-0 transition-transform duration-700 ease-[cubic-bezier(0.32,0.72,0,1)] motion-reduce:transition-none',
             open && 'rotate-45',
           )}
         />
