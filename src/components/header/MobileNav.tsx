@@ -1,9 +1,13 @@
 import { RiCloseLine, RiMenuLine } from '@remixicon/react';
 import { Link } from '@tanstack/react-router';
 
+import { cn } from '#/lib/utils';
+
 import ThemeToggle from '../ThemeToggle';
 import { Button } from '../ui/button';
 import { Sheet, SheetClose, SheetContent, SheetTitle, SheetTrigger } from '../ui/sheet';
+
+import type { SectionId } from './use-active-section';
 
 // Section anchors — mirror NAV_LINKS in NavLinks.tsx
 const SHEET_LINKS = [
@@ -15,7 +19,7 @@ const SHEET_LINKS = [
 
 // Mobile-only fullscreen sheet per sitemap §2.1: nav links + theme toggle.
 // The desktop nav hides this; the trigger area is 44px (size-11).
-export default function MobileNav() {
+export default function MobileNav({ activeId }: { activeId: SectionId | null }) {
   return (
     <div className="sm:hidden">
       <Sheet>
@@ -47,20 +51,29 @@ export default function MobileNav() {
             </SheetClose>
           </div>
           <nav aria-label="Mobile" className="flex flex-col px-4 pt-2">
-            {SHEET_LINKS.map((link) => (
-              <SheetClose
-                key={link.hash}
-                render={
-                  <Link
-                    to="/"
-                    hash={link.hash}
-                    className="rounded-2xl px-4 py-3 text-2xl font-semibold text-foreground transition hover:bg-accent focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none"
-                  />
-                }
-              >
-                {link.label}
-              </SheetClose>
-            ))}
+            {SHEET_LINKS.map((link) => {
+              const isActive = activeId === link.hash;
+              return (
+                <SheetClose
+                  key={link.hash}
+                  render={
+                    <Link
+                      to="/"
+                      hash={link.hash}
+                      aria-current={isActive ? 'true' : undefined}
+                      className={cn(
+                        'rounded-2xl px-4 py-3 text-2xl font-semibold transition focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none',
+                        isActive
+                          ? 'bg-accent text-foreground'
+                          : 'text-foreground/70 hover:bg-accent hover:text-foreground',
+                      )}
+                    />
+                  }
+                >
+                  {link.label}
+                </SheetClose>
+              );
+            })}
           </nav>
           {/* TODO: email & LinkedIn — sumber data: site.json (sitemap §3); GitHub sementara */}
           <div className="mt-auto flex items-center gap-1.5 border-t border-border/60 px-3 py-3">
