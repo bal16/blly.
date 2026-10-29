@@ -1,5 +1,3 @@
-import { Link } from '@tanstack/react-router';
-
 import { cn } from '#/lib/utils';
 
 import { activeVariants, type HeaderSkin, linkVariants } from './variants';
@@ -13,6 +11,9 @@ const NAV_LINKS = [
   { hash: 'contact', label: 'Contact' },
 ] as const;
 
+// Single-page MVP: plain anchors, no router Link. "/#hash" is a fragment
+// navigation on Home (CSS smooth scroll applies) and a trip home from
+// other routes.
 export default function NavLinks({
   skin,
   activeId,
@@ -28,15 +29,14 @@ export default function NavLinks({
       {NAV_LINKS.map((link) => {
         const isActive = activeId === link.hash;
         return (
-          <Link
+          <a
             key={link.hash}
-            to="/"
-            hash={link.hash}
+            href={`/#${link.hash}`}
             className={cn(linkCls, isActive && activeCls)}
             aria-current={isActive ? 'true' : undefined}
           >
             {link.label}
-          </Link>
+          </a>
         );
       })}
     </div>

@@ -1,5 +1,4 @@
 import { RiCloseLine, RiMenuLine } from '@remixicon/react';
-import { Link } from '@tanstack/react-router';
 
 import { cn } from '#/lib/utils';
 
@@ -58,9 +57,9 @@ export default function MobileNav({ activeId }: { activeId: SectionId | null }) 
                   key={link.hash}
                   nativeButton={false}
                   render={
-                    <Link
-                      to="/"
-                      hash={link.hash}
+                    <a
+                      href={`/#${link.hash}`}
+                      aria-label={link.label}
                       aria-current={isActive ? 'true' : undefined}
                       className={cn(
                         'rounded-2xl px-4 py-3 text-2xl font-semibold transition focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none',
