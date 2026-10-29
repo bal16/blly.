@@ -31,7 +31,7 @@ export default function NavLinks({
         return (
           <a
             key={link.hash}
-            href={`/#${link.hash}`}
+            href={`#${link.hash}`}
             className={cn(linkCls, isActive && activeCls)}
             aria-current={isActive ? 'true' : undefined}
           >

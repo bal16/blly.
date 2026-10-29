@@ -58,7 +58,7 @@ export default function MobileNav({ activeId }: { activeId: SectionId | null }) 
                   nativeButton={false}
                   render={
                     <a
-                      href={`/#${link.hash}`}
+                      href={`#${link.hash}`}
                       aria-label={link.label}
                       aria-current={isActive ? 'true' : undefined}
                       className={cn(
