@@ -37,8 +37,9 @@ export function useActiveSection(): SectionId | null {
       prevRef.current = next;
       setActive(next);
       // replaceState keeps history clean; carry history.state so TanStack's
-      // internal keys survive the swap.
-      const url = next ?? window.location.pathname + window.location.search;
+      // internal keys survive the swap. The '#' prefix is required — a bare
+      // id resolves as a relative path and rewrites the pathname.
+      const url = next ? `#${next}` : window.location.pathname + window.location.search;
       window.history.replaceState(window.history.state, '', url);
     };
 
