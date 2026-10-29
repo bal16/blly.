@@ -56,6 +56,7 @@ export default function MobileNav({ activeId }: { activeId: SectionId | null }) 
               return (
                 <SheetClose
                   key={link.hash}
+                  nativeButton={false}
                   render={
                     <Link
                       to="/"
