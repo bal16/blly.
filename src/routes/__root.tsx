@@ -44,16 +44,32 @@ export const Route = createRootRoute({
         content: 'website',
       },
       {
+        property: 'og:site_name',
+        content: 'Ahmad Hamid Balya',
+      },
+      {
         property: 'og:image',
-        content: '/headshot-on-white.jpg',
+        content: '/og.png',
+      },
+      {
+        property: 'og:image:width',
+        content: '1200',
+      },
+      {
+        property: 'og:image:height',
+        content: '630',
+      },
+      {
+        property: 'og:image:type',
+        content: 'image/png',
       },
       {
         property: 'og:image:alt',
-        content: 'Portrait of Ahmad Hamid Balya',
+        content: 'Ahmad Hamid Balya — Software developer, Cloud & DevOps',
       },
       {
         name: 'twitter:card',
-        content: 'summary',
+        content: 'summary_large_image',
       },
     ],
     links: [
