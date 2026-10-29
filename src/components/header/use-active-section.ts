@@ -4,55 +4,56 @@ const SECTION_IDS = ['work', 'about', 'playground', 'contact'] as const;
 
 export type SectionId = (typeof SECTION_IDS)[number];
 
-// Active zone is a thin band around the viewport middle: a section is active
-// while it crosses that band (design.md 4.2).
-const ROOT_MARGIN = '-40% 0px -55% 0px';
+// Probe line sits at 45% of the viewport: the last section whose top has
+// passed it is active. Nothing has passed it in the hero -> null (valid state).
+const PROBE_RATIO = 0.45;
 
 export function useActiveSection(): SectionId | null {
   const [active, setActive] = useState<SectionId | null>(null);
   const prevRef = useRef<SectionId | null>(null);
 
   useEffect(() => {
-    const intersecting = new Set<SectionId>();
+    let frame = 0;
 
-    const atBottom = () =>
-      window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 1;
+    const compute = () => {
+      frame = 0;
+      const scrollY = window.scrollY;
+      const probe = scrollY + window.innerHeight * PROBE_RATIO;
 
-    const syncHash = (id: SectionId | null) => {
-      // replaceState keeps history clean; carry history.state so TanStack's
-      // internal keys survive the swap.
-      const url = id ?? window.location.pathname + window.location.search;
-      window.history.replaceState(window.history.state, '', url);
-    };
+      let next: SectionId | null = null;
+      for (const id of SECTION_IDS) {
+        const el = document.getElementById(id);
+        if (!el) continue;
+        const top = el.getBoundingClientRect().top + scrollY;
+        if (top <= probe) next = id;
+      }
 
-    const update = () => {
-      const next: SectionId | null =
-        SECTION_IDS.find((id) => intersecting.has(id)) ?? (atBottom() ? 'contact' : null);
+      // At the very bottom the probe sits in the footer: short tail sections
+      // may never reach it, so the last section takes over deterministically.
+      const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+      if (scrollY >= maxScroll - 1) next = SECTION_IDS[SECTION_IDS.length - 1];
 
       if (prevRef.current === next) return;
       prevRef.current = next;
       setActive(next);
-      syncHash(next);
+      // replaceState keeps history clean; carry history.state so TanStack's
+      // internal keys survive the swap.
+      const url = next ?? window.location.pathname + window.location.search;
+      window.history.replaceState(window.history.state, '', url);
     };
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          const id = entry.target.id as SectionId;
-          if (entry.isIntersecting) intersecting.add(id);
-          else intersecting.delete(id);
-        }
-        update();
-      },
-      { rootMargin: ROOT_MARGIN },
-    );
+    const schedule = () => {
+      if (!frame) frame = requestAnimationFrame(compute);
+    };
 
-    for (const id of SECTION_IDS) {
-      const el = document.getElementById(id);
-      if (el) observer.observe(el);
-    }
-
-    return () => observer.disconnect();
+    compute();
+    window.addEventListener('scroll', schedule, { passive: true });
+    window.addEventListener('resize', schedule);
+    return () => {
+      if (frame) cancelAnimationFrame(frame);
+      window.removeEventListener('scroll', schedule);
+      window.removeEventListener('resize', schedule);
+    };
   }, []);
 
   return active;
