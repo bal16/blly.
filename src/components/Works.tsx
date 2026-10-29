@@ -8,12 +8,13 @@ import {
 } from 'motion/react';
 import { useEffect, useRef, useState } from 'react';
 
+import { projects } from '#/data/projects';
 import { FRAME_EXIT_SHARE } from '#/lib/frame-collapse';
 import { cn } from '#/lib/utils';
 
 import { WorkCard } from './WorksCard';
 
-const WORK_COUNT = 4;
+const WORK_COUNT = projects.length;
 const SM_QUERY = '(min-width: 640px)';
 
 function useMediaQuery(query: string): boolean {
@@ -129,6 +130,8 @@ export default function Works() {
                 <WorkCard
                   key={index}
                   index={index}
+                  title={projects[index].title}
+                  thumbnail={projects[index].thumbnail}
                   open={openIndex === index}
                   onSelect={() => select(index)}
                   onArrow={(step) => move(index, step)}

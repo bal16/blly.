@@ -4,6 +4,8 @@ import { cn } from '#/lib/utils';
 
 export type WorkCardProps = {
   index: number;
+  title: string;
+  thumbnail: string;
   open: boolean;
   onSelect: () => void;
   onArrow: (step: 1 | -1) => void;
@@ -19,8 +21,17 @@ const ARROW_STEPS: Record<string, 1 | -1> = {
 
 // Collapsed: narrow strip (desktop) / short row (mobile). Open: wide panel.
 // The whole surface is the toggle for now — real case-study links will move
-// into the panel body once projects/*.mdx exist (sitemap §3).
-export function WorkCard({ index, open, onSelect, onArrow, buttonRef }: WorkCardProps) {
+// into the panel body once the entries in #/data/projects are filled
+// (sitemap §3).
+export function WorkCard({
+  index,
+  title,
+  thumbnail,
+  open,
+  onSelect,
+  onArrow,
+  buttonRef,
+}: WorkCardProps) {
   const number = String(index + 1).padStart(2, '0');
 
   return (
@@ -33,16 +44,29 @@ export function WorkCard({ index, open, onSelect, onArrow, buttonRef }: WorkCard
         open && 'flex-6 sm:flex-12',
       )}
     >
-      {open && (
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 z-0 flex flex-col gap-4 p-5 pt-16"
-        >
-          <div className="h-3 w-1/3 rounded-full bg-foreground/10" />
-          <div className="h-3 w-1/4 rounded-full bg-foreground/10" />
-          <div className="min-h-0 flex-1 rounded-2xl bg-foreground/5" />
-        </div>
-      )}
+      {open &&
+        (thumbnail ? (
+          // Backdrop photo with a scrim: text stays readable, image visible
+          // toward the top. Empty thumbnail falls back to the skeleton.
+          <div aria-hidden="true" className="absolute inset-0 z-0">
+            <img
+              src={thumbnail}
+              alt=""
+              loading="lazy"
+              className="absolute inset-0 h-full w-full object-cover"
+            />
+            <div className="absolute inset-0 bg-linear-to-t from-background via-background/60 to-background/15" />
+          </div>
+        ) : (
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 z-0 flex flex-col gap-4 p-5 pt-16"
+          >
+            <div className="h-3 w-1/3 rounded-full bg-foreground/10" />
+            <div className="h-3 w-1/4 rounded-full bg-foreground/10" />
+            <div className="min-h-0 flex-1 rounded-2xl bg-foreground/5" />
+          </div>
+        ))}
       <button
         ref={buttonRef}
         type="button"
@@ -69,7 +93,7 @@ export function WorkCard({ index, open, onSelect, onArrow, buttonRef }: WorkCard
             !open && 'sm:[writing-mode:vertical-rl]',
           )}
         >
-          Project {number}
+          {title}
         </span>
         <RiAddLine
           aria-hidden="true"
