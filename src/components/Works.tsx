@@ -9,6 +9,7 @@ import {
 import { useEffect, useRef, useState } from 'react';
 
 import { FRAME_EXIT_SHARE } from '#/lib/frame-collapse';
+import { cn } from '#/lib/utils';
 
 import { WorkCard } from './WorksCard';
 
@@ -37,6 +38,7 @@ export default function Works() {
   // Desktop + motion allowed: the section pins and scroll drives the accordion.
   const driveActive = isDesktop && !reduce;
 
+  // Entry progress drives the frame-collapse clip while the section scrolls in.
   const { scrollYProgress } = useScroll({
     target: sectionRef,
     offset: ['start end', 'start start'],
@@ -49,18 +51,26 @@ export default function Works() {
     calc(${exit} * var(--hero-frame-inset))
   )`;
 
+  // Pinned progress spans exactly the pin: 0 when the track top reaches the
+  // viewport top, 1 when its bottom leaves. Each quarter owns one open panel —
+  // the entry progress above is already saturated (1) by then and must not
+  // drive the panels.
+  const { scrollYProgress: pinProgress } = useScroll({
+    target: trackRef,
+    offset: ['start start', 'end end'],
+  });
+
   const [openIndex, setOpenIndex] = useState(0);
 
-  // Pinned scroll drives the open panel: the tall track is divided into
-  // WORK_COUNT segments; each segment owns one open panel.
-  useMotionValueEvent(scrollYProgress, 'change', (value) => {
+  useMotionValueEvent(pinProgress, 'change', (value) => {
     if (!driveActive) return;
     const next = Math.min(WORK_COUNT - 1, Math.floor(value * WORK_COUNT));
     setOpenIndex(next);
   });
 
-  // Clicks/keys stay in sync by scrolling to the segment's midpoint; the
-  // scroll listener then settles the state. Outside drive mode: direct state.
+  // Clicks/keys scroll to the segment's midpoint; the scroll listener then
+  // settles the state — scroll stays the single source of truth. Outside
+  // drive mode: direct state.
   const select = (index: number) => {
     if (!driveActive) {
       setOpenIndex(index);
@@ -89,14 +99,20 @@ export default function Works() {
   };
 
   return (
-    // id="work": target anchor navbar per sitemap §2; scroll-mt mengimbangi island navbar
-    <section id="work" ref={sectionRef} className="scroll-mt-24 bg-hero-canvas">
+    // id="work": target anchor navbar per sitemap §2. In drive mode the anchor
+    // must land exactly at the pin start: a scroll-mt gap leaves the hero
+    // canvas visible above and partially consumes the first segment.
+    <section
+      id="work"
+      ref={sectionRef}
+      className={cn('scroll-mt-24 bg-hero-canvas', driveActive && 'sm:scroll-mt-0')}
+    >
       {/* Tall track: 100svh per panel while pinned (desktop, motion-ok only) */}
       <div ref={trackRef} className="sm:h-[400svh] motion-reduce:sm:h-auto">
         <div className="sm:sticky sm:top-0 sm:flex sm:h-svh sm:flex-col sm:justify-center motion-reduce:sm:h-auto">
           <m.div
             style={reduce ? undefined : { clipPath }}
-            className="min-h-svh w-full bg-background px-6 py-16 sm:min-h-0 sm:py-0"
+            className="flex min-h-svh w-full flex-col justify-center bg-background px-6 py-16 sm:h-svh sm:py-0"
           >
             <div className="mx-auto w-full max-w-7xl">
               <h2 className="mb-6 text-xl font-semibold sm:mb-8 sm:text-2xl">
