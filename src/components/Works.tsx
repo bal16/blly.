@@ -114,24 +114,29 @@ export default function Works() {
             style={reduce ? undefined : { clipPath }}
             className="flex min-h-svh w-full flex-col justify-center bg-background px-6 py-16 sm:h-svh sm:py-0"
           >
-            <div className="mx-auto w-full max-w-7xl">
-              <h2 className="mb-6 text-xl font-semibold sm:mb-8 sm:text-2xl">
-                Selected Work
+            <div className="mx-auto flex h-[80svh] w-full max-w-7xl flex-col gap-3 sm:h-[78svh] sm:flex-row sm:gap-8 motion-reduce:sm:h-auto">
+              <h2
+                className={cn(
+                  'flex items-center rounded-3xl bg-accent',
+                  'px-5 py-4 sm:min-w-0 sm:flex-1 sm:basis-0 sm:justify-center sm:px-0 sm:py-0',
+                )}
+              >
+                <span className="text-sm font-semibold tracking-widest uppercase sm:rotate-180 sm:[writing-mode:vertical-rl]">
+                  Selected Work
+                </span>
               </h2>
-              <div className="flex h-[80svh] flex-col gap-3 sm:h-[78svh] sm:flex-row sm:gap-8 motion-reduce:sm:h-auto">
-                {Array.from({ length: WORK_COUNT }, (_, index) => (
-                  <WorkCard
-                    key={index}
-                    index={index}
-                    open={openIndex === index}
-                    onSelect={() => select(index)}
-                    onArrow={(step) => move(index, step)}
-                    buttonRef={(element) => {
-                      buttonRefs.current[index] = element;
-                    }}
-                  />
-                ))}
-              </div>
+              {Array.from({ length: WORK_COUNT }, (_, index) => (
+                <WorkCard
+                  key={index}
+                  index={index}
+                  open={openIndex === index}
+                  onSelect={() => select(index)}
+                  onArrow={(step) => move(index, step)}
+                  buttonRef={(element) => {
+                    buttonRefs.current[index] = element;
+                  }}
+                />
+              ))}
             </div>
           </m.div>
         </div>
