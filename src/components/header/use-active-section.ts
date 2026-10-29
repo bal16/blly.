@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 
 const SECTION_IDS = ['work', 'about', 'playground', 'contact'] as const;
 
@@ -6,11 +6,11 @@ export type SectionId = (typeof SECTION_IDS)[number];
 
 // Probe line sits at 45% of the viewport: the last section whose top has
 // passed it is active. Nothing has passed it in the hero -> null (valid state).
+// Highlight only — the URL is left alone; native anchor clicks own the hash.
 const PROBE_RATIO = 0.45;
 
 export function useActiveSection(): SectionId | null {
   const [active, setActive] = useState<SectionId | null>(null);
-  const prevRef = useRef<SectionId | null>(null);
 
   useEffect(() => {
     let frame = 0;
@@ -33,14 +33,7 @@ export function useActiveSection(): SectionId | null {
       const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
       if (scrollY >= maxScroll - 1) next = SECTION_IDS[SECTION_IDS.length - 1];
 
-      if (prevRef.current === next) return;
-      prevRef.current = next;
       setActive(next);
-      // replaceState keeps history clean; carry history.state so TanStack's
-      // internal keys survive the swap. The '#' prefix is required — a bare
-      // id resolves as a relative path and rewrites the pathname.
-      const url = next ? `#${next}` : window.location.pathname + window.location.search;
-      window.history.replaceState(window.history.state, '', url);
     };
 
     const schedule = () => {
