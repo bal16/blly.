@@ -39,8 +39,11 @@ export const site: Site = {
       "infrastructure as code, and CI/CD — and putting them to work on this site's own deployment.",
   },
   contact: {
-    // Email & LinkedIn belum diisi owner — elemennya otomatis muncul begitu
-    // diisi (pola data-driven, tanpa dead link).
+    // Terisi owner 2026-10-31 — tampil di section #contact (email besar +
+    // copy + chip), footer, dan baris bawah sheet mobile (pola data-driven:
+    // menghapus field = elemen ikut hilang, tanpa dead link).
+    email: 'ahmadhamidbalya@gmail.com',
     github: 'https://github.com/bal16',
+    linkedin: 'https://www.linkedin.com/in/ahmad-hamid-balya-17313b327/',
   },
 };
