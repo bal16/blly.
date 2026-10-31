@@ -75,7 +75,7 @@ export default function MobileNav({ activeId }: { activeId: SectionId | null }) 
               );
             })}
           </nav>
-          {/* TODO: email & LinkedIn — sumber data: site.json (sitemap §3); GitHub sementara */}
+          {/* TODO: email & LinkedIn — sumber data: src/data/site.ts (sitemap §3); GitHub sementara */}
           <div className="mt-auto flex items-center gap-1.5 border-t border-border/60 px-3 py-3">
             <ThemeToggle />
             <Button
