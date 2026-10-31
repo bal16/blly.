@@ -1,6 +1,50 @@
 import { RiArrowRightUpLine } from '@remixicon/react';
 
-import { playground } from '#/data/playground';
+import { playground, type PlaygroundItem } from '#/data/playground';
+
+// Baris eksperimen: seluruh baris adalah link saat href ada; repo yang belum
+// publik dirender non-klik (pola data-driven — tanpa dead link).
+function ExperimentRow({ item }: { item: PlaygroundItem }) {
+  const body = (
+    <>
+      <div className="flex items-start justify-between gap-3">
+        <h4 className="text-base font-semibold text-foreground">{item.title}</h4>
+        {item.href ? (
+          <RiArrowRightUpLine
+            aria-hidden="true"
+            className="size-4 shrink-0 text-muted-foreground transition-colors group-hover:text-foreground"
+          />
+        ) : null}
+      </div>
+      <p className="mt-0.5 text-sm text-muted-foreground">{item.description}</p>
+      {item.role ? <p className="mt-1 text-sm text-foreground/80">{item.role}</p> : null}
+      <ul className="mt-2 flex flex-wrap gap-1.5">
+        {item.tags.map((tag) => (
+          <li
+            key={tag}
+            className="rounded-full border px-2.5 py-0.5 text-xs text-muted-foreground"
+          >
+            {tag}
+          </li>
+        ))}
+      </ul>
+    </>
+  );
+
+  if (!item.href) {
+    return <div className="block rounded-xl p-3">{body}</div>;
+  }
+  return (
+    <a
+      href={item.href}
+      target="_blank"
+      rel="noreferrer"
+      className="group block rounded-xl p-3 transition-colors hover:bg-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground"
+    >
+      {body}
+    </a>
+  );
+}
 
 // CTA "Open the terminal" & "Explore the playground" data-driven: tersembunyi
 // di MVP (targetnya belum ada), muncul otomatis begitu terminalHref/pageHref
@@ -55,44 +99,22 @@ export default function PlaygroundTeaser() {
             </p>
           </div>
 
-          <ul className="flex flex-col gap-4">
-            {playground.experiments.map((experiment) => (
-              <li key={experiment.title}>
-                <a
-                  href={experiment.href}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="group block rounded-2xl border p-5 transition-colors hover:border-foreground/25 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground"
-                >
-                  <div className="flex items-start justify-between gap-4">
-                    <h3 className="text-lg font-semibold text-foreground">
-                      {experiment.title}
-                    </h3>
-                    <RiArrowRightUpLine
-                      aria-hidden="true"
-                      className="size-5 shrink-0 text-muted-foreground transition-colors group-hover:text-foreground"
-                    />
-                  </div>
-                  <p className="mt-1 text-sm text-muted-foreground">
-                    {experiment.description}
-                  </p>
-                  {experiment.role ? (
-                    <p className="mt-2 text-sm text-foreground/80">{experiment.role}</p>
-                  ) : null}
-                  <ul className="mt-3 flex flex-wrap gap-1.5">
-                    {experiment.tags.map((tag) => (
-                      <li
-                        key={tag}
-                        className="rounded-full border px-2.5 py-0.5 text-xs text-muted-foreground"
-                      >
-                        {tag}
-                      </li>
-                    ))}
-                  </ul>
-                </a>
-              </li>
+          <div className="flex flex-col gap-7">
+            {playground.groups.map((group) => (
+              <div key={group.label}>
+                <h3 className="text-xs font-semibold tracking-widest text-muted-foreground uppercase">
+                  {group.label}
+                </h3>
+                <ul className="mt-2 flex flex-col">
+                  {group.items.map((item) => (
+                    <li key={item.title}>
+                      <ExperimentRow item={item} />
+                    </li>
+                  ))}
+                </ul>
+              </div>
             ))}
-          </ul>
+          </div>
         </div>
       </div>
     </section>
