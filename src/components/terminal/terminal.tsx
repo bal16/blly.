@@ -17,7 +17,7 @@ export function Terminal({ children, className }: TerminalProps) {
   return (
     <div
       className={cn(
-        'flex flex-col overflow-hidden rounded-2xl border border-border bg-background font-mono text-sm',
+        'flex flex-col overflow-hidden rounded-2xl border border-border bg-background font-mono text-xs sm:text-sm',
         className,
       )}
     >
@@ -72,7 +72,10 @@ export const TerminalBody = forwardRef<HTMLDivElement, TerminalBodyProps>(
             ref.current = node;
           }
         }}
-        className={cn('flex-1 [scrollbar-width:thin] overflow-y-auto', className)}
+        className={cn(
+          'flex-1 scrollbar-thin overflow-x-auto overflow-y-auto',
+          className,
+        )}
         {...rest}
       >
         {children}
