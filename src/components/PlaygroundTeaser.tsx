@@ -1,6 +1,11 @@
 import { RiArrowRightUpLine } from '@remixicon/react';
+import { useState } from 'react';
 
 import { playground, type PlaygroundItem } from '#/data/playground';
+import { cn } from '#/lib/utils';
+
+const ALL = 'all';
+const FILTERS = [ALL, ...playground.groups.map((group) => group.label)];
 
 // Baris eksperimen: seluruh baris adalah link saat href ada; repo yang belum
 // publik dirender non-klik (pola data-driven — tanpa dead link).
@@ -50,6 +55,15 @@ function ExperimentRow({ item }: { item: PlaygroundItem }) {
 // di MVP (targetnya belum ada), muncul otomatis begitu terminalHref/pageHref
 // diisi di #/data/playground (sitemap §3).
 export default function PlaygroundTeaser() {
+  // Filter chips: "all" menampilkan semua grup; nilai lain menyaring satu
+  // grup. Hasilnya berada di dalam clip scrollable supaya tinggi section
+  // terkendali (seimbang dengan terminal di kolom kiri).
+  const [filter, setFilter] = useState<string>(ALL);
+  const groups =
+    filter === ALL
+      ? playground.groups
+      : playground.groups.filter((group) => group.label === filter);
+
   return (
     // id="playground": target anchor navbar; scroll-mt mengimbangi island
     <section id="playground" className="scroll-mt-24 py-16 sm:py-24">
@@ -99,21 +113,50 @@ export default function PlaygroundTeaser() {
             </p>
           </div>
 
-          <div className="flex flex-col gap-7">
-            {playground.groups.map((group) => (
-              <div key={group.label}>
-                <h3 className="text-xs font-semibold tracking-widest text-muted-foreground uppercase">
-                  {group.label}
-                </h3>
-                <ul className="mt-2 flex flex-col">
-                  {group.items.map((item) => (
-                    <li key={item.title}>
-                      <ExperimentRow item={item} />
-                    </li>
-                  ))}
-                </ul>
+          <div>
+            {/* Filter chips — fieldset semantik (legend sr-only), tombol
+                aria-pressed; hanya transisi warna, tanpa animasi gerak
+                (anggaran gerak design.md §6). */}
+            <fieldset className="min-w-0">
+              <legend className="sr-only">{'Filter experiments'}</legend>
+              <div className="flex flex-wrap gap-1.5">
+                {FILTERS.map((label) => (
+                  <button
+                    key={label}
+                    type="button"
+                    aria-pressed={filter === label}
+                    onClick={() => setFilter(label)}
+                    className={cn(
+                      'cursor-pointer rounded-full border px-3 py-1 text-sm transition-colors',
+                      filter === label
+                        ? 'border-foreground bg-foreground text-background'
+                        : 'text-muted-foreground hover:border-foreground/40 hover:text-foreground',
+                    )}
+                  >
+                    {label === ALL ? 'All' : label}
+                  </button>
+                ))}
               </div>
-            ))}
+            </fieldset>
+
+            {/* Clip scrollable: scrollbar tipis; konten yang lebih pendek dari
+                clip menyusutkan wadah secara alami (max-height, bukan fixed). */}
+            <div className="mt-4 max-h-[26rem] [scrollbar-width:thin] overflow-y-auto pr-1">
+              {groups.map((group) => (
+                <div key={group.label} className="mt-5 first:mt-0">
+                  <h3 className="text-xs font-semibold tracking-widest text-muted-foreground uppercase">
+                    {group.label}
+                  </h3>
+                  <ul className="mt-2 flex flex-col">
+                    {group.items.map((item) => (
+                      <li key={item.title}>
+                        <ExperimentRow item={item} />
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
           </div>
         </div>
       </div>
