@@ -1,4 +1,8 @@
 export type Site = {
+  /** Nama lengkap — dipakai hero, footer, dan terminal. */
+  name: string;
+  /** Satu baris positioning — dipakai terminal (`about`, `neofetch`). */
+  role: string;
   about: {
     /** Dua kalimat pembuka — fakta yang siap tampil. */
     lead: string;
@@ -9,9 +13,20 @@ export type Site = {
      */
     currently?: string;
   };
+  /** Kontak — field opsional: kosong = elemen tidak dirender (data-driven). */
+  contact: {
+    /** Email publik — tampil besar + tombol copy; kosong = disembunyikan. */
+    email?: string;
+    /** Profil GitHub publik. */
+    github: string;
+    /** URL profil LinkedIn publik; kosong = link disembunyikan. */
+    linkedin?: string;
+  };
 };
 
 export const site: Site = {
+  name: 'Ahmad Hamid Balya',
+  role: 'Software developer and Cloud & DevOps engineer',
   about: {
     lead:
       "I'm a fresh IT graduate who enjoys building software and caring about what happens " +
@@ -22,5 +37,10 @@ export const site: Site = {
     currently:
       "Right now I'm deepening my cloud and DevOps fundamentals — containers, " +
       "infrastructure as code, and CI/CD — and putting them to work on this site's own deployment.",
+  },
+  contact: {
+    // Email & LinkedIn belum diisi owner — elemennya otomatis muncul begitu
+    // diisi (pola data-driven, tanpa dead link).
+    github: 'https://github.com/bal16',
   },
 };
