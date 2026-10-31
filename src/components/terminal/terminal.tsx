@@ -1,9 +1,3 @@
-/**
- * Terminal UI primitives — zero external dependencies (only cn from #/lib/utils).
- *
- * @license MIT
- */
-
 import {
   forwardRef,
   type HTMLAttributes,
@@ -13,10 +7,6 @@ import {
 } from 'react';
 
 import { cn } from '#/lib/utils';
-
-// ---------------------------------------------------------------------------
-// Terminal (root)
-// ---------------------------------------------------------------------------
 
 export type TerminalProps = {
   children: ReactNode;
@@ -36,10 +26,6 @@ export function Terminal({ children, className }: TerminalProps) {
   );
 }
 
-// ---------------------------------------------------------------------------
-// TerminalHeader — traffic-light dots + title
-// ---------------------------------------------------------------------------
-
 export type TerminalHeaderProps = {
   children: ReactNode;
   className?: string;
@@ -53,7 +39,6 @@ export function TerminalHeader({ children, className }: TerminalHeaderProps) {
         className,
       )}
     >
-      {/* Traffic-light dots (decorative) */}
       <span aria-hidden="true" className="flex gap-1.5">
         <span className="size-2.5 rounded-full bg-red-500/70" />
         <span className="size-2.5 rounded-full bg-yellow-500/70" />
@@ -64,17 +49,12 @@ export function TerminalHeader({ children, className }: TerminalHeaderProps) {
   );
 }
 
-// ---------------------------------------------------------------------------
-// TerminalBody — scrollable output area
-// ---------------------------------------------------------------------------
-
 export type TerminalBodyProps = HTMLAttributes<HTMLDivElement>;
 
 export const TerminalBody = forwardRef<HTMLDivElement, TerminalBodyProps>(
   function TerminalBody({ children, className, ...rest }, ref) {
     const innerRef = useRef<HTMLDivElement>(null);
 
-    // Auto-scroll to bottom whenever children update.
     useEffect(() => {
       const el = innerRef.current;
       if (el) {
@@ -101,14 +81,9 @@ export const TerminalBody = forwardRef<HTMLDivElement, TerminalBodyProps>(
   },
 );
 
-// ---------------------------------------------------------------------------
-// TerminalLine — single output line
-// ---------------------------------------------------------------------------
-
 export type TerminalLineProps = {
   children: ReactNode;
   className?: string;
-  /** If true, renders with whitespace-pre so indentation is preserved. */
   preserve?: boolean;
 };
 
@@ -119,10 +94,6 @@ export function TerminalLine({ children, className, preserve }: TerminalLineProp
     </div>
   );
 }
-
-// ---------------------------------------------------------------------------
-// TerminalPrompt — the `$` glyph
-// ---------------------------------------------------------------------------
 
 export function TerminalPrompt({ className }: { className?: string }) {
   return (

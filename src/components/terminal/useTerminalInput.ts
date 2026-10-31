@@ -15,7 +15,6 @@ export function useTerminalInput({
 }: UseTerminalInputOptions) {
   const [value, setValue] = useState('');
   const [historyIndex, setHistoryIndex] = useState(-1);
-  // Save draft before navigating history so Up then Down restores it.
   const draft = useRef('');
   const inputRef = useRef<HTMLInputElement>(null);
 

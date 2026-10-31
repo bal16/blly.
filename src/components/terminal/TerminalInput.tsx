@@ -1,9 +1,3 @@
-/**
- * TerminalInput — controlled command-line input with history navigation and Tab completion.
- *
- * @license MIT
- */
-
 import { cn } from '#/lib/utils';
 
 import { TerminalPrompt } from './terminal';
