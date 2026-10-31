@@ -7,6 +7,8 @@ export type Project = {
   title: string;
   /** One-line impact statement. */
   summary: string;
+  /** Atribusi jujur: team/thesis/capstone + fokus kontribusi. Opsional. */
+  role?: string;
   tags: string[];
   /**
    * Required — every project gets a shot (asset under public/, e.g.
@@ -19,8 +21,36 @@ export type Project = {
 };
 
 export const projects: Project[] = [
-  { title: 'Project 01', summary: '', tags: [], thumbnail: '' },
-  { title: 'Project 02', summary: '', tags: [], thumbnail: '' },
-  { title: 'Project 03', summary: '', tags: [], thumbnail: '' },
-  { title: 'Project 04', summary: '', tags: [], thumbnail: '' },
+  {
+    title: 'NoCap.AI',
+    // Sumber: README root alif40550/nocap.ai — sistem tiga layanan (fe
+    // Next.js, API Elysia+Bun, ml-service FastAPI); API dibangun owner di
+    // bal16/nocap.ai-API. Root = agregasi git-submodule.
+    summary:
+      'Social-media post analytics for small businesses — a three-service system: Next.js frontend, Elysia + Bun API, FastAPI ML service.',
+    role: 'Team project — my focus: the backend API & cross-service design',
+    tags: ['Bun', 'Elysia', 'FastAPI', 'Supabase'],
+    thumbnail: '',
+    href: 'https://github.com/alif40550/nocap.ai',
+  },
+  {
+    title: 'SPK GIS',
+    summary:
+      'Thesis project: building-maintenance DSS that ranks alternatives with SAW on an interactive GIS map.',
+    role: 'Thesis project — I built the Next.js + MapLibre frontend and the NestJS + Postgres backend',
+    tags: ['Next.js', 'NestJS', 'Postgres', 'Docker'],
+    thumbnail: '',
+    href: 'https://github.com/bal16/SPK-GIS',
+  },
+  {
+    title: 'BeatWell',
+    // Sumber: README root alif40550/BeatWell (Bangkit capstone C242-PS505;
+    // contributors mencantumkan nama owner pada path Cloud Computing).
+    summary:
+      'Bangkit capstone: Android app for early coronary-heart-disease risk prediction — split into API, app, and ML models.',
+    role: 'Bangkit capstone (Cloud Computing path) — my focus: the API service',
+    tags: ['API', 'Android', 'Machine Learning'],
+    thumbnail: '',
+    href: 'https://github.com/alif40550/BeatWell',
+  },
 ];
