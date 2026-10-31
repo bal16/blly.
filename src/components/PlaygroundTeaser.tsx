@@ -2,6 +2,7 @@ import { RiArrowRightUpLine } from '@remixicon/react';
 import { m, useReducedMotion } from 'motion/react';
 import { useState } from 'react';
 
+import TerminalShell from '#/components/terminal/TerminalShell';
 import { playground, type PlaygroundItem } from '#/data/playground';
 import { cn } from '#/lib/utils';
 
@@ -85,41 +86,11 @@ export default function PlaygroundTeaser() {
 
         <div className="mt-10 grid gap-8 lg:grid-cols-[7fr_5fr] lg:gap-10">
           <div>
-            {/* Mock terminal: selalu dark agar autentik di kedua tema; mono
-                system stack — JetBrains Mono menyusul saat terminal asli
-                dibangun (design.md 4.4). Non-interaktif sesuai sitemap §3. */}
-            <div className="overflow-hidden rounded-2xl border bg-zinc-950 text-zinc-100 shadow-sm">
-              <div className="flex items-center gap-2 border-b border-zinc-800 px-4 py-3">
-                <span aria-hidden="true" className="size-2.5 rounded-full bg-zinc-700" />
-                <span aria-hidden="true" className="size-2.5 rounded-full bg-zinc-700" />
-                <span aria-hidden="true" className="size-2.5 rounded-full bg-zinc-700" />
-                <span className="ml-2 font-mono text-xs text-zinc-500">
-                  {'bal16@portfolio ~'}
-                </span>
-              </div>
-              <div className="overflow-x-auto p-4 font-mono text-sm leading-relaxed">
-                {playground.terminalPreview.map((line) => (
-                  <div
-                    key={line}
-                    className={
-                      line.startsWith('$')
-                        ? 'whitespace-pre text-zinc-50'
-                        : 'whitespace-pre text-zinc-400'
-                    }
-                  >
-                    {line}
-                  </div>
-                ))}
-                <span
-                  aria-hidden="true"
-                  className="animate-pulse text-zinc-50 motion-reduce:animate-none"
-                >
-                  {'▍'}
-                </span>
-              </div>
-            </div>
+            {/* Terminal interaktif: selalu dark agar autentik di kedua tema;
+                memakai data yang sama dengan section lain (terminal.md §7). */}
+            <TerminalShell initialLines={playground.terminalPreview} />
             <p className="mt-3 text-sm text-muted-foreground">
-              {'The full interactive terminal ships with an upcoming update.'}
+              {'A small shell over the same data as the rest of the site.'}
             </p>
           </div>
 
@@ -151,7 +122,7 @@ export default function PlaygroundTeaser() {
 
             {/* Clip scrollable: scrollbar tipis; konten yang lebih pendek dari
                 clip menyusutkan wadah secara alami (max-height, bukan fixed). */}
-            <div className="mt-4 max-h-[26rem] [scrollbar-width:thin] overflow-y-auto pr-1">
+            <div className="mt-4 max-h-104 scrollbar-thin overflow-y-auto pr-1">
               {groups.map((group, groupIndex) => (
                 <div key={group.label} className="mt-5 first:mt-0">
                   <h3 className="text-xs font-semibold tracking-widest text-muted-foreground uppercase">
