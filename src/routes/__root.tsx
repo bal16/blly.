@@ -5,6 +5,7 @@ import { TanStackRouterDevtoolsPanel } from '@tanstack/react-router-devtools';
 import Footer from '#/components/Footer';
 import Header from '#/components/Header';
 import NotFound from '#/components/NotFound';
+import ScrollTop from '#/components/ScrollTop';
 import { ThemeProvider } from '#/components/theme-provider';
 
 import appCss from '#/styles.css?url';
@@ -94,6 +95,7 @@ function RootDocument({ children }: { children: React.ReactNode }) {
           <Header />
           {children}
           <Footer />
+          <ScrollTop />
         </ThemeProvider>
         <TanStackDevtools
           config={{
