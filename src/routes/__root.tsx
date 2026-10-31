@@ -90,7 +90,7 @@ function RootDocument({ children }: { children: React.ReactNode }) {
         <HeadContent />
       </head>
       <body className="bg-background font-sans wrap-anywhere antialiased">
-        <ThemeProvider defaultTheme="system" storageKey="theme">
+        <ThemeProvider defaultTheme="dark" storageKey="theme">
           <Header />
           {children}
           <Footer />
