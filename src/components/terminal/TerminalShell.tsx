@@ -259,7 +259,7 @@ export default function TerminalShell({
         aria-live="polite"
         aria-relevant="additions"
         aria-label="Terminal output"
-        className="min-h-[19rem] px-4 pt-4 pb-0 sm:min-h-[21rem]"
+        className="min-h-[19rem] max-h-[20rem] px-4 pt-4 pb-0 sm:min-h-[21rem] sm:max-h-[22rem]"
       >
         <div className="space-y-1 pb-2">
           {entries.map((entry) => (
