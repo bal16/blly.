@@ -6,13 +6,10 @@
 
 import {
   forwardRef,
-  useCallback,
+  type HTMLAttributes,
+  type ReactNode,
   useEffect,
   useRef,
-  useState,
-  type HTMLAttributes,
-  type KeyboardEvent,
-  type ReactNode,
 } from 'react';
 
 import { cn } from '#/lib/utils';
@@ -21,7 +18,7 @@ import { cn } from '#/lib/utils';
 // Terminal (root)
 // ---------------------------------------------------------------------------
 
-type TerminalProps = {
+export type TerminalProps = {
   children: ReactNode;
   className?: string;
 };
@@ -43,7 +40,7 @@ export function Terminal({ children, className }: TerminalProps) {
 // TerminalHeader — traffic-light dots + title
 // ---------------------------------------------------------------------------
 
-type TerminalHeaderProps = {
+export type TerminalHeaderProps = {
   children: ReactNode;
   className?: string;
 };
@@ -71,7 +68,7 @@ export function TerminalHeader({ children, className }: TerminalHeaderProps) {
 // TerminalBody — scrollable output area
 // ---------------------------------------------------------------------------
 
-type TerminalBodyProps = HTMLAttributes<HTMLDivElement>;
+export type TerminalBodyProps = HTMLAttributes<HTMLDivElement>;
 
 export const TerminalBody = forwardRef<HTMLDivElement, TerminalBodyProps>(
   function TerminalBody({ children, className, ...rest }, ref) {
@@ -95,7 +92,7 @@ export const TerminalBody = forwardRef<HTMLDivElement, TerminalBodyProps>(
             ref.current = node;
           }
         }}
-        className={cn('flex-1 overflow-y-auto [scrollbar-width:thin]', className)}
+        className={cn('flex-1 [scrollbar-width:thin] overflow-y-auto', className)}
         {...rest}
       >
         {children}
@@ -108,7 +105,7 @@ export const TerminalBody = forwardRef<HTMLDivElement, TerminalBodyProps>(
 // TerminalLine — single output line
 // ---------------------------------------------------------------------------
 
-type TerminalLineProps = {
+export type TerminalLineProps = {
   children: ReactNode;
   className?: string;
   /** If true, renders with whitespace-pre so indentation is preserved. */
@@ -129,112 +126,8 @@ export function TerminalLine({ children, className, preserve }: TerminalLineProp
 
 export function TerminalPrompt({ className }: { className?: string }) {
   return (
-    <span className={cn('mr-2 select-none text-moss dark:text-emerald-400', className)}>
+    <span className={cn('mr-2 text-moss select-none dark:text-emerald-400', className)}>
       $
     </span>
-  );
-}
-
-// ---------------------------------------------------------------------------
-// TerminalInput — controlled input with history nav + Tab completion
-// ---------------------------------------------------------------------------
-
-type TerminalInputProps = {
-  onSubmit: (value: string) => void;
-  history?: string[];
-  complete?: (partial: string) => string[];
-  className?: string;
-  'aria-label'?: string;
-};
-
-export function TerminalInput({
-  onSubmit,
-  history = [],
-  complete,
-  className,
-  'aria-label': ariaLabel,
-}: TerminalInputProps) {
-  const [value, setValue] = useState('');
-  const [historyIndex, setHistoryIndex] = useState(-1);
-  // Save draft before navigating history so Up then Down restores it.
-  const draft = useRef('');
-  const inputRef = useRef<HTMLInputElement>(null);
-
-  const handleKeyDown = useCallback(
-    (event: KeyboardEvent<HTMLInputElement>) => {
-      if (event.key === 'Enter') {
-        onSubmit(value);
-        setValue('');
-        draft.current = '';
-        setHistoryIndex(-1);
-        return;
-      }
-
-      if (event.key === 'ArrowUp') {
-        event.preventDefault();
-        if (history.length === 0) {
-          return;
-        }
-        if (historyIndex === -1) {
-          draft.current = value;
-        }
-        const next = Math.min(historyIndex + 1, history.length - 1);
-        setHistoryIndex(next);
-        setValue(history[history.length - 1 - next] ?? '');
-        return;
-      }
-
-      if (event.key === 'ArrowDown') {
-        event.preventDefault();
-        if (historyIndex <= 0) {
-          setHistoryIndex(-1);
-          setValue(draft.current);
-          return;
-        }
-        const next = historyIndex - 1;
-        setHistoryIndex(next);
-        setValue(history[history.length - 1 - next] ?? '');
-        return;
-      }
-
-      if (event.key === 'Tab') {
-        event.preventDefault();
-        if (!complete) {
-          return;
-        }
-        const suggestions = complete(value);
-        if (suggestions.length === 1) {
-          setValue(suggestions[0]);
-        }
-        return;
-      }
-    },
-    [value, historyIndex, history, complete, onSubmit],
-  );
-
-  return (
-    <div className={cn('flex items-center gap-2', className)}>
-      <TerminalPrompt />
-      <input
-        ref={inputRef}
-        type="text"
-        autoComplete="off"
-        autoCorrect="off"
-        autoCapitalize="off"
-        spellCheck={false}
-        value={value}
-        onChange={(e) => {
-          setValue(e.target.value);
-          setHistoryIndex(-1);
-        }}
-        onKeyDown={handleKeyDown}
-        aria-label={ariaLabel ?? 'Terminal command input'}
-        className={cn(
-          'flex-1 bg-transparent text-foreground caret-foreground outline-none',
-          'placeholder:text-muted-foreground/50',
-        )}
-        placeholder="type a command…"
-      />
-    </div>
   );
 }

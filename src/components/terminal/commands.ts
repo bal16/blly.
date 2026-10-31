@@ -1,12 +1,3 @@
-/**
- * Terminal command registry — parser, executor, Tab-completion, and output
- * type definitions.
- *
- * No React dependency; all output is plain data rendered by TerminalShell.
- *
- * @license MIT
- */
-
 import { projects } from '#/data/projects';
 import { site } from '#/data/site';
 import { skills } from '#/data/skills';
@@ -113,12 +104,7 @@ function cmdHelp(): CommandResult {
 }
 
 function cmdAbout(): CommandResult {
-  const lines: string[] = [
-    `${site.name}`,
-    site.role,
-    '',
-    site.about.lead,
-  ];
+  const lines: string[] = [`${site.name}`, site.role, '', site.about.lead];
   if (site.about.currently) {
     lines.push('', site.about.currently);
   }
@@ -130,10 +116,7 @@ function cmdProjects(): CommandResult {
     p.title,
     p.summary.length > 60 ? p.summary.slice(0, 57) + '…' : p.summary,
   ]);
-  const hint = text(
-    'Use `open <slug>` to open a project (e.g. open nocap-ai)',
-    'muted',
-  );
+  const hint = text('Use `open <slug>` to open a project (e.g. open nocap-ai)', 'muted');
   return [{ type: 'table', rows }, hint];
 }
 
@@ -343,9 +326,7 @@ export function runCommand(raw: string, ctx: CommandContext): TerminalOutput[] {
       result = cmdSudo(args);
       break;
     default:
-      result = err(
-        `Command not found: ${name}. Type \`help\` for available commands.`,
-      );
+      result = err(`Command not found: ${name}. Type \`help\` for available commands.`);
   }
 
   return Array.isArray(result) ? result : [result];
@@ -355,9 +336,7 @@ export function runCommand(raw: string, ctx: CommandContext): TerminalOutput[] {
 // Tab completion
 // ---------------------------------------------------------------------------
 
-const PROJECT_SLUGS = projects.map((p) =>
-  p.title.toLowerCase().replace(/\s+/g, '-'),
-);
+const PROJECT_SLUGS = projects.map((p) => p.title.toLowerCase().replace(/\s+/g, '-'));
 
 const THEME_MODES = ['light', 'dark', 'system'];
 
@@ -371,24 +350,16 @@ export function suggest(partial: string): string[] {
     const sub = rest.join(' ').toLowerCase();
 
     if (cmd === 'open') {
-      return PROJECT_SLUGS.filter((s) => s.startsWith(sub)).map(
-        (s) => `open ${s}`,
-      );
+      return PROJECT_SLUGS.filter((s) => s.startsWith(sub)).map((s) => `open ${s}`);
     }
     if (cmd === 'theme') {
-      return THEME_MODES.filter((m) => m.startsWith(sub)).map(
-        (m) => `theme ${m}`,
-      );
+      return THEME_MODES.filter((m) => m.startsWith(sub)).map((m) => `theme ${m}`);
     }
     if (cmd === 'sudo') {
-      return ['hire-me'].filter((s) => s.startsWith(sub)).map(
-        (s) => `sudo ${s}`,
-      );
+      return ['hire-me'].filter((s) => s.startsWith(sub)).map((s) => `sudo ${s}`);
     }
     if (cmd === 'topology') {
-      return ['nocap'].filter((s) => s.startsWith(sub)).map(
-        (s) => `topology ${s}`,
-      );
+      return ['nocap'].filter((s) => s.startsWith(sub)).map((s) => `topology ${s}`);
     }
 
     return [];
