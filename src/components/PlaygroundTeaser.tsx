@@ -1,4 +1,5 @@
 import { RiArrowRightUpLine } from '@remixicon/react';
+import { m, useReducedMotion } from 'motion/react';
 import { useState } from 'react';
 
 import { playground, type PlaygroundItem } from '#/data/playground';
@@ -63,6 +64,15 @@ export default function PlaygroundTeaser() {
     filter === ALL
       ? playground.groups
       : playground.groups.filter((group) => group.label === filter);
+
+  // Staggered reveal per baris (whileInView, sekali) — hidup tanpa
+  // scroll-jacking; Works tetap satu-satunya section yang di-pin (design.md
+  // §6). delay global di-cap 0.3s; IntersectionObserver menghormati clipping
+  // wadah, jadi baris di bawah lipatan clip juga reveal saat di-scroll.
+  const reduce = useReducedMotion();
+  const bases = groups.map((_, index) =>
+    groups.slice(0, index).reduce((sum, group) => sum + group.items.length, 0),
+  );
 
   return (
     // id="playground": target anchor navbar; scroll-mt mengimbangi island
@@ -142,17 +152,30 @@ export default function PlaygroundTeaser() {
             {/* Clip scrollable: scrollbar tipis; konten yang lebih pendek dari
                 clip menyusutkan wadah secara alami (max-height, bukan fixed). */}
             <div className="mt-4 max-h-[26rem] [scrollbar-width:thin] overflow-y-auto pr-1">
-              {groups.map((group) => (
+              {groups.map((group, groupIndex) => (
                 <div key={group.label} className="mt-5 first:mt-0">
                   <h3 className="text-xs font-semibold tracking-widest text-muted-foreground uppercase">
                     {group.label}
                   </h3>
                   <ul className="mt-2 flex flex-col">
-                    {group.items.map((item) => (
-                      <li key={item.title}>
-                        <ExperimentRow item={item} />
-                      </li>
-                    ))}
+                    {group.items.map((item, itemIndex) => {
+                      const delay = Math.min((bases[groupIndex] + itemIndex) * 0.06, 0.3);
+                      return reduce ? (
+                        <li key={item.title}>
+                          <ExperimentRow item={item} />
+                        </li>
+                      ) : (
+                        <m.li
+                          key={item.title}
+                          initial={{ opacity: 0, y: 12 }}
+                          whileInView={{ opacity: 1, y: 0 }}
+                          viewport={{ once: true, margin: '0px 0px -40px 0px' }}
+                          transition={{ duration: 0.35, delay, ease: 'easeOut' }}
+                        >
+                          <ExperimentRow item={item} />
+                        </m.li>
+                      );
+                    })}
                   </ul>
                 </div>
               ))}
