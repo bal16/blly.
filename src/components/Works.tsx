@@ -126,12 +126,16 @@ export default function Works() {
                   Selected Work
                 </span>
               </h2>
-              {Array.from({ length: WORK_COUNT }, (_, index) => (
+              {projects.map((project, index) => (
                 <WorkCard
-                  key={index}
+                  key={project.title}
                   index={index}
-                  title={projects[index].title}
-                  thumbnail={projects[index].thumbnail}
+                  title={project.title}
+                  summary={project.summary}
+                  role={project.role}
+                  tags={project.tags}
+                  href={project.href}
+                  thumbnail={project.thumbnail}
                   open={openIndex === index}
                   onSelect={() => select(index)}
                   onArrow={(step) => move(index, step)}

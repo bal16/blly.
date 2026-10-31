@@ -1,10 +1,18 @@
-import { RiAddLine } from '@remixicon/react';
+import { RiAddLine, RiArrowRightUpLine } from '@remixicon/react';
+import { useState } from 'react';
 
 import { cn } from '#/lib/utils';
 
 export type WorkCardProps = {
   index: number;
   title: string;
+  /** One-line impact statement — body of the open panel. */
+  summary: string;
+  /** Atribusi jujur: team/thesis/capstone + fokus kontribusi. Opsional. */
+  role?: string;
+  tags: string[];
+  /** Repo/demo yang publik — link di body panel terbuka. */
+  href?: string;
   thumbnail: string;
   open: boolean;
   onSelect: () => void;
@@ -19,13 +27,18 @@ const ARROW_STEPS: Record<string, 1 | -1> = {
   ArrowUp: -1,
 };
 
-// Collapsed: narrow strip (desktop) / short row (mobile). Open: wide panel.
-// The whole surface is the toggle for now — real case-study links will move
-// into the panel body once the entries in #/data/projects are filled
-// (sitemap §3).
+// Collapsed: narrow strip (desktop) / short row (mobile). Open: wide panel —
+// backdrop photo (atau skeleton) dengan body kiri-bawah: summary, role, tags,
+// link repo. Button full-surface tetap toggle-nya; body berada di atasnya
+// (z-20) dan hanya kolom konten yang menangkap pointer, sisanya panel tetap
+// bisa dit-toggle.
 export function WorkCard({
   index,
   title,
+  summary,
+  role,
+  tags,
+  href,
   thumbnail,
   open,
   onSelect,
@@ -33,6 +46,10 @@ export function WorkCard({
   buttonRef,
 }: WorkCardProps) {
   const number = String(index + 1).padStart(2, '0');
+  // Slot foto: file di public/shots/ boleh belum di-drop — gagal muat jatuh
+  // kembali ke skeleton tanpa ikon gambar rusak.
+  const [shotFailed, setShotFailed] = useState(false);
+  const hasShot = thumbnail !== '' && !shotFailed;
 
   return (
     <div
@@ -45,14 +62,15 @@ export function WorkCard({
       )}
     >
       {open &&
-        (thumbnail ? (
+        (hasShot ? (
           // Backdrop photo with a scrim: text stays readable, image visible
-          // toward the top. Empty thumbnail falls back to the skeleton.
+          // toward the top.
           <div aria-hidden="true" className="absolute inset-0 z-0">
             <img
               src={thumbnail}
               alt=""
               loading="lazy"
+              onError={() => setShotFailed(true)}
               className="absolute inset-0 h-full w-full object-cover"
             />
             <div className="absolute inset-0 bg-linear-to-t from-background via-background/60 to-background/15" />
@@ -103,6 +121,37 @@ export function WorkCard({
           )}
         />
       </button>
+      {open && (
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 z-20 p-5 sm:p-8">
+          <div className="pointer-events-auto max-w-xl">
+            <p className="text-sm text-balance text-foreground/90 sm:text-base">
+              {summary}
+            </p>
+            {role ? <p className="mt-1.5 text-sm text-muted-foreground">{role}</p> : null}
+            <ul className="mt-3 flex flex-wrap gap-1.5">
+              {tags.map((tag) => (
+                <li
+                  key={tag}
+                  className="rounded-full border px-2.5 py-0.5 text-xs text-muted-foreground"
+                >
+                  {tag}
+                </li>
+              ))}
+            </ul>
+            {href ? (
+              <a
+                href={href}
+                target="_blank"
+                rel="noreferrer"
+                className="mt-4 inline-flex items-center gap-1.5 text-sm font-medium underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground"
+              >
+                {'View repository'}
+                <RiArrowRightUpLine aria-hidden="true" className="size-4" />
+              </a>
+            ) : null}
+          </div>
+        </div>
+      )}
     </div>
   );
 }

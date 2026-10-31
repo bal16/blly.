@@ -11,9 +11,9 @@ export type Project = {
   role?: string;
   tags: string[];
   /**
-   * Required — every project gets a shot (asset under public/, e.g.
-   * "/shots/project-01.png"). Rendered as the open panel's backdrop; an
-   * empty string falls back to the skeleton until the image is added.
+   * Required — every project gets a shot slot: "/shots/<slug>.png" (drop the
+   * screenshot into public/shots/ later). A missing file falls back to the
+   * skeleton automatically (img onError), so the path can be set up front.
    */
   thumbnail: string;
   /** Live demo, case study, or repo link. */
@@ -30,7 +30,7 @@ export const projects: Project[] = [
       'Social-media post analytics for small businesses — a three-service system: Next.js frontend, Elysia + Bun API, FastAPI ML service.',
     role: 'Team project — my focus: the backend API & cross-service design',
     tags: ['Bun', 'Elysia', 'FastAPI', 'Supabase'],
-    thumbnail: '',
+    thumbnail: '/shots/nocap-ai.png',
     href: 'https://github.com/alif40550/nocap.ai',
   },
   {
@@ -39,7 +39,7 @@ export const projects: Project[] = [
       'Thesis project: building-maintenance DSS that ranks alternatives with SAW on an interactive GIS map.',
     role: 'Thesis project — I built the Next.js + MapLibre frontend and the NestJS + Postgres backend',
     tags: ['Next.js', 'NestJS', 'Postgres', 'Docker'],
-    thumbnail: '',
+    thumbnail: '/shots/spk-gis.png',
     href: 'https://github.com/bal16/SPK-GIS',
   },
   {
@@ -50,7 +50,7 @@ export const projects: Project[] = [
       'Bangkit capstone: Android app for early coronary-heart-disease risk prediction — split into API, app, and ML models.',
     role: 'Bangkit capstone (Cloud Computing path) — my focus: the API service',
     tags: ['API', 'Android', 'Machine Learning'],
-    thumbnail: '',
+    thumbnail: '/shots/beatwell.png',
     href: 'https://github.com/alif40550/BeatWell',
   },
 ];
