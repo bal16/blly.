@@ -45,10 +45,13 @@ export const projects: Project[] = [
   {
     title: 'BeatWell',
     // Sumber: README root alif40550/BeatWell (Bangkit capstone C242-PS505;
-    // contributors mencantumkan nama owner pada path Cloud Computing).
+    // contributors mencantumkan nama owner pada path Cloud Computing) +
+    // keterangan owner 2026-10-31: selain membangun API, owner mengurus
+    // budget & cloud services — bucket, VM, Cloud Run (deploy API),
+    // maintenance — termasuk migrasi Cloud SQL → VM karena biaya boros.
     summary:
       'Bangkit capstone: Android app for early coronary-heart-disease risk prediction — split into API, app, and ML models.',
-    role: 'Bangkit capstone (Cloud Computing path) — my focus: the API service',
+    role: 'Bangkit capstone (Cloud Computing path) — my focus: the API service and its cloud infrastructure (bucket, VM, Cloud Run, budget, maintenance), including a cost-driven move from Cloud SQL to a VM.',
     tags: ['API', 'Android', 'Machine Learning'],
     thumbnail: '/shots/beatwell.png',
     href: 'https://github.com/alif40550/BeatWell',
