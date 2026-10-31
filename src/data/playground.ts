@@ -23,8 +23,8 @@ export type Playground = {
   intro: string;
   groups: PlaygroundGroup[];
   /**
-   * Baris mock terminal (non-interaktif) — konten dari copy.md §13 supaya
-   * konsisten dengan terminal asli ketika overlay dibangun.
+   * Baris awal terminal (transcript demo) — konten dari copy.md §13. Baris
+   * berawalan `$ ` dirender sebagai perintah; sisanya output.
    */
   terminalPreview: string[];
   /**
