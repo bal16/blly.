@@ -118,7 +118,7 @@ export default function Works() {
             <div className="mx-auto flex h-[80svh] w-full max-w-7xl flex-col gap-3 sm:h-[78svh] sm:flex-row sm:gap-8 motion-reduce:sm:h-auto">
               <h2
                 className={cn(
-                  'flex items-center rounded-3xl bg-accent',
+                  'flex items-center rounded-3xl bg-accent justify-center',
                   'px-5 py-4 sm:min-w-0 sm:flex-1 sm:basis-0 sm:justify-center sm:px-0 sm:py-0',
                 )}
               >
