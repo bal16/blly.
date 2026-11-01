@@ -84,7 +84,15 @@ export default function Hero() {
               <Button
                 variant="outline"
                 nativeButton={false}
-                render={<a href="/resume">Get resume</a>}
+                render={
+                  <a
+                    href="https://drive.google.com/file/d/1-QtAX7uj7m_er9vM5R76zCD3G5Oep7sw/view?usp=sharing"
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    Get resume
+                  </a>
+                }
                 className="backdrop-blur-2xl transition hover:backdrop-blur-none"
               />
             </div>
