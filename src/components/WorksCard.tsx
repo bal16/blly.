@@ -108,7 +108,8 @@ export function WorkCard({
         <span
           className={cn(
             'text-sm font-semibold tracking-widest uppercase',
-            !open && 'sm:[writing-mode:vertical-rl]',
+            !open && 'sm:rotate-180 sm:[writing-mode:vertical-rl]',
+            open && 'hidden',
           )}
         >
           {title}
