@@ -38,6 +38,14 @@ export const site: Site = {
       label: 'Credly',
       href: 'https://www.credly.com/users/ahmad-hamid-balya/badges/credly',
     },
+    {
+      label: 'Google Cloud Skills Boost',
+      href: 'https://www.skills.google/public_profiles/56da1121-8762-46c4-88d5-f970eb2c172a',
+    },
+    {
+      label: 'Dicoding',
+      href: 'https://www.dicoding.com/users/bal-balyaaa',
+    },
   ],
   contact: {
     email: 'ahmadhamidbalya@gmail.com',
