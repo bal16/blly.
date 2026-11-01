@@ -22,7 +22,7 @@ export default function ScrollTop() {
       aria-label="Back to top"
       className={cn(
         'fixed right-6 bottom-6 z-40 size-11 rounded-full border border-border bg-background/80 px-3 py-2 text-foreground backdrop-blur-sm',
-        'transition-opacity duration-300 ease-out focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground',
+        'cursor-pointer transition-opacity duration-300 ease-out focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground',
         visible ? 'pointer-events-auto opacity-100' : 'pointer-events-none opacity-0',
       )}
     >
