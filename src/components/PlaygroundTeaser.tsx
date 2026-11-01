@@ -72,7 +72,7 @@ export default function PlaygroundTeaser() {
         <p className="mt-3 max-w-2xl text-lg text-muted-foreground">{playground.intro}</p>
 
         <div className="mt-10 grid gap-8 lg:grid-cols-[7fr_5fr] lg:gap-10">
-          <div>
+          <div className="min-w-0">
             {/* The terminal stays dark in both themes so it reads like a real
                 shell — same data the rest of the section uses. */}
             <TerminalShell script={playground.terminalScript} />
@@ -81,7 +81,7 @@ export default function PlaygroundTeaser() {
             </p>
           </div>
 
-          <div>
+          <div className="min-w-0">
             <fieldset className="min-w-0">
               <legend className="sr-only">{'Filter experiments'}</legend>
               <div className="flex flex-wrap gap-1.5">
@@ -104,7 +104,7 @@ export default function PlaygroundTeaser() {
               </div>
             </fieldset>
 
-            <div className="mt-4 max-h-104 scrollbar-thin overflow-y-auto pr-1">
+            <div className="mt-4 max-h-104 max-w-full scrollbar-thin overflow-y-auto pr-1">
               {groups.map((group, groupIndex) => (
                 <div key={group.label} className="mt-5 first:mt-0">
                   <h3 className="text-xs font-semibold tracking-widest text-muted-foreground uppercase">
