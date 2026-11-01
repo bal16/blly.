@@ -17,6 +17,11 @@ import { WorkCard } from './WorksCard';
 const WORK_COUNT = projects.length;
 const SM_QUERY = '(min-width: 640px)';
 
+// Mobile (no pinned track): the open panel is the card whose centre crosses
+// this viewport band. Taps glide the card to the band so scroll stays the
+// single source of truth, mirroring the desktop pinned glide.
+const OPEN_BAND_SV = 0.4;
+
 function useMediaQuery(query: string): boolean {
   const [matches, setMatches] = useState(false);
   useEffect(() => {
@@ -63,28 +68,69 @@ export default function Works() {
 
   const [openIndex, setOpenIndex] = useState(0);
 
+  // Mobile proximity drive — desktop keeps the pinned useScroll drive above.
+  useEffect(() => {
+    if (driveActive || reduce) return;
+    const triggers = buttonRefs.current.filter((element) => element !== null);
+    if (triggers.length === 0) return;
+
+    const update = () => {
+      const bandY = window.innerHeight * OPEN_BAND_SV;
+      let nearest = 0;
+      let best = Infinity;
+      triggers.forEach((element, index) => {
+        const centre = element.getBoundingClientRect().top + element.offsetHeight / 2;
+        const distance = Math.abs(centre - bandY);
+        if (distance < best) {
+          best = distance;
+          nearest = index;
+        }
+      });
+      setOpenIndex(nearest);
+    };
+
+    update();
+    window.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    return () => {
+      window.removeEventListener('scroll', update);
+      window.removeEventListener('resize', update);
+    };
+  }, [driveActive, reduce]);
+
   useMotionValueEvent(pinProgress, 'change', (value) => {
     if (!driveActive) return;
     const next = Math.min(WORK_COUNT - 1, Math.floor(value * WORK_COUNT));
     setOpenIndex(next);
   });
 
-  // Clicks/keys scroll to the segment's midpoint; the scroll listener then
-  // settles the state — scroll stays the single source of truth. Outside
-  // drive mode: direct state.
+  // Clicks glide the card to its segment midpoint (desktop pin) or to the
+  // focus band (mobile); the scroll listener then settles the state — scroll
+  // stays the single source of truth. Reduced motion: direct state.
   const select = (index: number) => {
-    if (!driveActive) {
+    if (driveActive) {
+      const track = trackRef.current;
+      if (!track) return;
+      const total = track.offsetHeight - window.innerHeight;
+      const top =
+        track.getBoundingClientRect().top +
+        window.scrollY +
+        ((index + 0.5) / WORK_COUNT) * total;
+      window.scrollTo({ top });
+      return;
+    }
+
+    const button = buttonRefs.current[index];
+    if (reduce || !button) {
       setOpenIndex(index);
       return;
     }
-    const track = trackRef.current;
-    if (!track) return;
-    const total = track.offsetHeight - window.innerHeight;
-    const top =
-      track.getBoundingClientRect().top +
-      window.scrollY +
-      ((index + 0.5) / WORK_COUNT) * total;
-    window.scrollTo({ top });
+    const centre =
+      button.getBoundingClientRect().top + button.offsetHeight / 2 + window.scrollY;
+    window.scrollTo({
+      top: centre - window.innerHeight * OPEN_BAND_SV,
+      behavior: 'smooth',
+    });
   };
 
   // Arrow keys move the open panel, wrapping at both ends (design.md 4.2).
@@ -118,7 +164,7 @@ export default function Works() {
             <div className="mx-auto flex h-[80svh] w-full max-w-7xl flex-col gap-3 sm:h-[78svh] sm:flex-row sm:gap-8 motion-reduce:sm:h-auto">
               <h2
                 className={cn(
-                  'flex items-center rounded-3xl bg-accent justify-center',
+                  'flex items-center justify-center rounded-3xl bg-accent',
                   'px-5 py-4 sm:min-w-0 sm:flex-1 sm:basis-0 sm:justify-center sm:px-0 sm:py-0',
                 )}
               >
