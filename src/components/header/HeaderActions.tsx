@@ -25,7 +25,6 @@ export default function HeaderActions({ skin }: { skin: HeaderSkin }) {
       <div className="hidden sm:flex">
         <ThemeToggle />
       </div>
-      {/* Anchor ke #contact — sebelumnya tombol mati tanpa href. */}
       <Button
         className={cn(ctaVariants({ skin }), 'hidden sm:inline-flex')}
         nativeButton={false}

@@ -4,8 +4,6 @@ import { site } from '#/data/site';
 
 const currentYear = new Date().getFullYear();
 
-// Footer: nama + tahun, catatan stack, dan ikon kontak dari #/data/site —
-// email/LinkedIn dirender hanya bila field-nya terisi (data-driven).
 export default function Footer() {
   const { contact } = site;
 

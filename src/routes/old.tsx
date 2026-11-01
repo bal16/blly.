@@ -21,7 +21,6 @@ export const Route = createFileRoute('/old')({
 function App() {
   const [selectedTags, setSelectedTags] = useState<string[]>([]);
 
-  // Get unique tags from all jobs
   const allTags = useMemo(() => {
     const tags = new Set<string>();
     allJobs.forEach((job) => {
@@ -30,7 +29,6 @@ function App() {
     return Array.from(tags).sort();
   }, []);
 
-  // Filter jobs based on selected tags
   const filteredJobs = useMemo(() => {
     if (selectedTags.length === 0) return allJobs;
     return allJobs.filter((job) => selectedTags.some((tag) => job.tags.includes(tag)));
@@ -39,7 +37,6 @@ function App() {
   return (
     <div className="min-h-screen bg-background">
       <div className="flex">
-        {/* Sidebar with filters */}
         <div className="sticky top-0 min-h-screen w-72 border-r bg-card p-8">
           <h3 className="mb-6 text-lg font-semibold text-card-foreground">
             Skills & Technologies
@@ -69,7 +66,6 @@ function App() {
           </div>
         </div>
 
-        {/* Main content */}
         <div className="flex-1 p-8 lg:p-12">
           <div className="mx-auto max-w-4xl space-y-12">
             <div className="flex justify-end">
@@ -86,7 +82,6 @@ function App() {
               <Separator className="mt-8" />
             </div>
 
-            {/* Career Summary */}
             <Card className="border-0 bg-card/50 shadow-lg backdrop-blur-sm">
               <CardHeader>
                 <CardTitle className="text-2xl text-card-foreground">
@@ -111,7 +106,6 @@ function App() {
               </CardContent>
             </Card>
 
-            {/* Work Experience */}
             <section className="space-y-6">
               <h2 className="text-3xl font-semibold text-foreground">Work Experience</h2>
               <div className="space-y-6">
@@ -172,7 +166,6 @@ function App() {
               </div>
             </section>
 
-            {/* Education */}
             <section className="space-y-6">
               <h2 className="text-3xl font-semibold text-foreground">Education</h2>
               <div className="space-y-6">

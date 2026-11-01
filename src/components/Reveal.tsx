@@ -2,10 +2,8 @@ import { m, useReducedMotion } from 'motion/react';
 
 import type { ReactNode } from 'react';
 
-// Fade-up masuk viewport sekali (pola PlaygroundTeaser): elemen berikutnya
-// mengikuti 60-90ms di belakangnya lewat prop `delay`; delay global di-capped
-// di pemanggil. motion-reduce: tampil langsung tanpa animasi, konten tetap
-// utuh (anggaran gerak design.md §6).
+// Fade-up on first viewport entry. Callers pass small `delay` steps to
+// stagger siblings; renders plain markup when reduced motion is on.
 export default function Reveal({
   delay = 0,
   className,

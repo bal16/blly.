@@ -12,10 +12,6 @@ import { useEffect, useRef, useState } from 'react';
 import Reveal from '#/components/Reveal';
 import { site } from '#/data/site';
 
-// Baris kontak: seluruh baris adalah link saat href ada (polanya sama dengan
-// baris PlaygroundTeaser — hover bg-accent + focus-visible). Email/LinkedIn
-// dirender hanya bila field-nya terisi di #/data/site (data-driven — tanpa
-// dead link). Link keluar (external) diberi panah ↗ sesuai semantik navbar.
 function ContactRow({
   href,
   label,
@@ -84,17 +80,12 @@ function ContactRow({
   );
 }
 
-// Email = elemen utama (design.md §4.8) di kolom kiri; kanan menutup sisa
-// grid dengan daftar jalur kontak. Data-driven: field kosong di site.contact
-// = elemen tidak dirender. Reveal mengikuti pola About/PlaygroundTeaser
-// (whileInView sekali, delay di-stagger, hormati reduced-motion).
 export default function Contact() {
   const { contact } = site;
   const [copied, setCopied] = useState(false);
   const timer = useRef<number | undefined>(undefined);
   const reduce = useReducedMotion() ?? false;
 
-  // Bersihkan timer feedback copy saat unmount.
   useEffect(() => () => window.clearTimeout(timer.current), []);
 
   const copyEmail = async () => {
@@ -105,11 +96,11 @@ export default function Contact() {
       window.clearTimeout(timer.current);
       timer.current = window.setTimeout(() => setCopied(false), 2000);
     } catch {
-      // Clipboard bisa ditolak (izin/host) — mailto tetap berfungsi.
+      // Clipboard can be denied by permissions or an insecure host; the
+      // mailto link still works either way.
     }
   };
 
-  // Detail baris dari URL asli (handle) — tanpa mengarang alamat.
   const detailOf = (url: string) => {
     try {
       const parsed = new URL(url);
@@ -120,18 +111,14 @@ export default function Contact() {
   };
 
   return (
-    // id="contact": target anchor navbar + tombol "Let's Connect"; scroll-mt
-    // mengimbangi island navbar.
     <section id="contact" className="scroll-mt-24 py-16 sm:py-24">
       <div className="mx-auto w-full max-w-7xl px-6 sm:px-10">
-        {/* minmax(0,·) di sini juga: baris kontak dengan URL truncate pun
-            tidak boleh memaksa grid melebar melebihi viewport (390).
-            Email = elemen utama: full-width di bawah spread (desktop), tampil
-            sebelum baris kontak di urutan baca mobile (order). */}
+        {/* minmax(0,1fr) here too: a truncated URL must never stretch the
+            grid past a 390px viewport. The email sits full-width on row 2,
+            ahead of the contact rows in mobile reading order. */}
         <div className="grid grid-cols-[minmax(0,1fr)] gap-10 sm:gap-12 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-x-16 lg:gap-y-12">
-          {/* Penempatan eksplisit tiap item (kiri 1.1, contact rows 2.1,
-              email melebar row 2) supaya urutan visual di desktop
-              deterministik: heading dulu, kemudian email, rows mengikuti. */}
+          {/* Explicit row/column placement so the desktop order is fixed:
+              heading first, then email, then the contact rows. */}
           <div className="order-1 flex min-w-0 flex-col items-start lg:order-none lg:col-start-1 lg:row-start-1">
             <Reveal>
               <h2 className="text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">

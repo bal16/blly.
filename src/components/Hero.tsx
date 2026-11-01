@@ -72,8 +72,6 @@ export default function Hero() {
             <h1 className="mb-6 font-display text-hero text-foreground">
               {'Ahmad Hamid Balya'}
             </h1>
-            {/* Role dan positioning berdampingan di lebar >= sm: band di
-                bawah nama terisi oleh konten, bukan satu deret kecil. */}
             <div className="grid gap-3 text-left sm:grid-cols-[auto_minmax(0,1fr)] sm:items-baseline sm:gap-x-12">
               <p className="text-xl font-medium sm:text-2xl">
                 {'Software developer · Cloud & DevOps Engineer'}
@@ -93,9 +91,6 @@ export default function Hero() {
             </div>
           </div>
           <div className="absolute inset-x-5 bottom-5 flex items-center justify-between gap-4 border-t border-border/60 px-6 py-5 text-sm text-muted-foreground sm:px-10">
-            {/* Status dari data: dot moss (design.md §2) + baris "Learning"
-                dari skills.currently — konten nyata, bukan dekorasi. Sembunyi di
-                mobile agar bar tetap ringkas. */}
             <span className="flex items-center gap-2 text-foreground">
               <span
                 aria-hidden="true"

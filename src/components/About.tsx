@@ -4,12 +4,6 @@ import Reveal from '#/components/Reveal';
 import { site } from '#/data/site';
 import { skills } from '#/data/skills';
 
-// About + Skills & stack digabung jadi satu spread editorial "who I am /
-// what I work with": kiri cerita singkat, kanan ledger chip di panel
-// `bg-accent` (bahasa Works 4.2 — pemisah surface lewat langkah tone, bukan
-// garis). Nav tetap `#about` milik navbar + scroll-spy; Skills & stack kini
-// jadi arus kolom kanan dengan heading-nya sendiri (sitemap §3). Data
-// driven: kelompok kosong tidak dirender; kelompok baru muncul otomatis.
 export default function About() {
   const { about } = site;
   const filled = skills.groups.filter((group) => group.items.length > 0);
@@ -17,8 +11,6 @@ export default function About() {
   const hasLedger = filled.length > 0 || learning !== undefined;
   const reduce = useReducedMotion();
 
-  // Indeks berurutan lintas kelompok -> delay chip rata mengikuti pola
-  // PlaygroundTeaser (langkah 40ms, delay global di-cap 0.4s).
   const bases = filled.map((_, index) =>
     filled.slice(0, index).reduce((sum, group) => sum + group.items.length, 0),
   );
@@ -33,10 +25,9 @@ export default function About() {
   return (
     <section id="about" className="scroll-mt-24 py-16 sm:py-24">
       <div className="mx-auto w-full max-w-7xl px-6 sm:px-10">
-        {/* minmax(0,·): tanpa itu track memakai min-content item terlebar
-            (URL truncate) dan halaman melebar di mobile. */}
+        {/* minmax(0,1fr) keeps the widest item (a truncated URL) from pushing
+            the track past the viewport on mobile. */}
         <div className="grid grid-cols-[minmax(0,1fr)] gap-12 sm:gap-14 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-16">
-          {/* Arus kiri: cerita singkat */}
           <div className="flex flex-col items-start">
             <Reveal>
               <h2 className="text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
@@ -57,8 +48,6 @@ export default function About() {
             ) : null}
             {about.open_to ? (
               <Reveal delay={0.18}>
-                {/* Status chip: pemakaian token moss dari design.md §2 (dot
-                    "open to work"); pulse halus, berhenti di motion-reduce. */}
                 <p className="mt-8 inline-flex items-center gap-2.5 rounded-full border px-4 py-2 text-sm font-medium text-foreground">
                   <span
                     aria-hidden="true"
@@ -70,7 +59,6 @@ export default function About() {
             ) : null}
           </div>
 
-          {/* Arus kanan: Skills & stack */}
           {hasLedger ? (
             <div>
               <Reveal delay={0.12}>
@@ -85,7 +73,7 @@ export default function About() {
                 {filled.length > 0 && (
                   <dl className="grid gap-6 sm:gap-7">
                     {filled.map((group, groupIndex) => (
-                      // <div> pembungkus dt/dd sah dalam <dl> (spec skills).
+                      // A <div> around dt/dd is valid markup inside a <dl>.
                       <div key={group.label} className="grid gap-2.5">
                         <dt className="text-sm font-medium text-muted-foreground">
                           {group.label}
@@ -119,8 +107,6 @@ export default function About() {
                 )}
 
                 {learning ? (
-                  // Penutup ledger: chip dashed + teks muted; pemisah pakai
-                  // jarak, bukan garis.
                   <div
                     className={
                       filled.length > 0 ? 'mt-8 grid gap-2.5 sm:mt-10' : 'grid gap-2.5'

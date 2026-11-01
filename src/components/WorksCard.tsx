@@ -8,10 +8,10 @@ export type WorkCardProps = {
   title: string;
   /** One-line impact statement — body of the open panel. */
   summary: string;
-  /** Atribusi jujur: team/thesis/capstone + fokus kontribusi. Opsional. */
+  /** Honest attribution: team project, thesis, capstone, plus the contribution focus. Optional. */
   role?: string;
   tags: string[];
-  /** Repo/demo yang publik — link di body panel terbuka. */
+  /** Public repo or live demo — linked from the open panel body. */
   href?: string;
   thumbnail: string;
   open: boolean;
@@ -27,11 +27,11 @@ const ARROW_STEPS: Record<string, 1 | -1> = {
   ArrowUp: -1,
 };
 
-// Collapsed: narrow strip (desktop) / short row (mobile). Open: wide panel —
-// backdrop photo (atau skeleton) dengan body kiri-bawah: summary, role, tags,
-// link repo. Button full-surface tetap toggle-nya; body berada di atasnya
-// (z-20) dan hanya kolom konten yang menangkap pointer, sisanya panel tetap
-// bisa dit-toggle.
+// Collapsed: a narrow strip on desktop, a short row on mobile. Open: a wide
+// panel with the backdrop photo (or skeleton) and the summary/role/tags/link
+// stacked bottom-left. The full-surface button stays the toggle; the open
+// body sits above it (z-20) and only its content column catches the pointer,
+// so the rest of the panel can still be tapped to collapse.
 export function WorkCard({
   index,
   title,
@@ -46,8 +46,8 @@ export function WorkCard({
   buttonRef,
 }: WorkCardProps) {
   const number = String(index + 1).padStart(2, '0');
-  // Slot foto: file di public/shots/ boleh belum di-drop — gagal muat jatuh
-  // kembali ke skeleton tanpa ikon gambar rusak.
+  // The shot may not exist in public/shots/ yet — a failed load falls back
+  // to the skeleton instead of showing a broken-image icon.
   const [shotFailed, setShotFailed] = useState(false);
   const hasShot = thumbnail !== '' && !shotFailed;
 

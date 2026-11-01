@@ -9,8 +9,6 @@ import { cn } from '#/lib/utils';
 const ALL = 'all';
 const FILTERS = [ALL, ...playground.groups.map((group) => group.label)];
 
-// Baris eksperimen: seluruh baris adalah link saat href ada; repo yang belum
-// publik dirender non-klik (pola data-driven — tanpa dead link).
 function ExperimentRow({ item }: { item: PlaygroundItem }) {
   const body = (
     <>
@@ -53,30 +51,19 @@ function ExperimentRow({ item }: { item: PlaygroundItem }) {
   );
 }
 
-// CTA "Open the terminal" & "Explore the playground" data-driven: tersembunyi
-// di MVP (targetnya belum ada), muncul otomatis begitu terminalHref/pageHref
-// diisi di #/data/playground (sitemap §3).
 export default function PlaygroundTeaser() {
-  // Filter chips: "all" menampilkan semua grup; nilai lain menyaring satu
-  // grup. Hasilnya berada di dalam clip scrollable supaya tinggi section
-  // terkendali (seimbang dengan terminal di kolom kiri).
   const [filter, setFilter] = useState<string>(ALL);
   const groups =
     filter === ALL
       ? playground.groups
       : playground.groups.filter((group) => group.label === filter);
 
-  // Staggered reveal per baris (whileInView, sekali) — hidup tanpa
-  // scroll-jacking; Works tetap satu-satunya section yang di-pin (design.md
-  // §6). delay global di-cap 0.3s; IntersectionObserver menghormati clipping
-  // wadah, jadi baris di bawah lipatan clip juga reveal saat di-scroll.
   const reduce = useReducedMotion();
   const bases = groups.map((_, index) =>
     groups.slice(0, index).reduce((sum, group) => sum + group.items.length, 0),
   );
 
   return (
-    // id="playground": target anchor navbar; scroll-mt mengimbangi island
     <section id="playground" className="scroll-mt-24 py-16 sm:py-24">
       <div className="mx-auto w-full max-w-7xl px-6 sm:px-10">
         <h2 className="text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
@@ -86,8 +73,8 @@ export default function PlaygroundTeaser() {
 
         <div className="mt-10 grid gap-8 lg:grid-cols-[7fr_5fr] lg:gap-10">
           <div>
-            {/* Terminal interaktif: selalu dark agar autentik di kedua tema;
-                memakai data yang sama dengan section lain (terminal.md §7). */}
+            {/* The terminal stays dark in both themes so it reads like a real
+                shell — same data the rest of the section uses. */}
             <TerminalShell initialLines={playground.terminalPreview} />
             <p className="mt-3 text-sm text-muted-foreground">
               {'A small shell over the same data as the rest of the site.'}
@@ -95,9 +82,6 @@ export default function PlaygroundTeaser() {
           </div>
 
           <div>
-            {/* Filter chips — fieldset semantik (legend sr-only), tombol
-                aria-pressed; hanya transisi warna, tanpa animasi gerak
-                (anggaran gerak design.md §6). */}
             <fieldset className="min-w-0">
               <legend className="sr-only">{'Filter experiments'}</legend>
               <div className="flex flex-wrap gap-1.5">
@@ -120,8 +104,6 @@ export default function PlaygroundTeaser() {
               </div>
             </fieldset>
 
-            {/* Clip scrollable: scrollbar tipis; konten yang lebih pendek dari
-                clip menyusutkan wadah secara alami (max-height, bukan fixed). */}
             <div className="mt-4 max-h-104 scrollbar-thin overflow-y-auto pr-1">
               {groups.map((group, groupIndex) => (
                 <div key={group.label} className="mt-5 first:mt-0">

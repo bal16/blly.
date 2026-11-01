@@ -84,8 +84,6 @@ export default function MobileNav({ activeId }: { activeId: SectionId | null }) 
               );
             })}
           </nav>
-          {/* Kontak di dasar sheet — data-driven dari #/data/site: email/
-              LinkedIn hanya muncul bila field-nya terisi (tanpa dead link). */}
           <div className="mt-auto flex items-center gap-1.5 border-t border-border/60 px-3 py-3">
             <ThemeToggle />
             {contact.email ? (
