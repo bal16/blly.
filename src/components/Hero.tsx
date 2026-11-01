@@ -9,7 +9,6 @@ import { useRef } from 'react';
 
 import Dither from '#/components/Dither';
 import { Button } from '#/components/ui/button';
-import { skills } from '#/data/skills';
 import { FRAME_EXIT_SHARE, RELEASE } from '#/lib/frame-collapse';
 
 export default function Hero() {
@@ -89,29 +88,6 @@ export default function Hero() {
                 className="backdrop-blur-2xl transition hover:backdrop-blur-none"
               />
             </div>
-          </div>
-          <div className="absolute inset-x-5 bottom-5 flex items-center justify-between gap-4 border-t border-border/60 px-6 py-5 text-sm text-muted-foreground sm:px-10">
-            <span className="flex items-center gap-2 text-foreground">
-              <span
-                aria-hidden="true"
-                className="h-2 w-2 rounded-full bg-moss motion-safe:animate-pulse"
-              />
-              {'Open to work'}
-            </span>
-            <span
-              aria-hidden={skills.currently ? undefined : 'true'}
-              className="hidden min-w-0 truncate lg:inline"
-            >
-              {skills.currently ? `Learning: ${skills.currently.join(' · ')}` : ''}
-            </span>
-            <a
-              href="https://github.com/bal16"
-              target="_blank"
-              rel="noreferrer"
-              className="shrink-0 transition-colors hover:text-foreground"
-            >
-              {'github.com/bal16'}
-            </a>
           </div>
         </m.div>
       </div>
