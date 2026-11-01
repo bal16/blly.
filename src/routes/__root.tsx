@@ -10,73 +10,68 @@ import { ThemeProvider } from '#/components/theme-provider';
 
 import appCss from '#/styles.css?url';
 
+const SITE_URL = 'https://ahmadhamidbalya.vercel.app';
 const TITLE = 'Ahmad Hamid Balya — Software Developer';
 const DESCRIPTION =
   'Portfolio of Ahmad Hamid Balya — software developer and Cloud & DevOps engineer. ' +
   'I build software, then figure out how to ship and run it reliably.';
 
+const JSON_LD = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: 'Ahmad Hamid Balya',
+  url: SITE_URL,
+  image: `${SITE_URL}/og.png`,
+  description: DESCRIPTION,
+  jobTitle: 'Software Developer & Cloud/DevOps Engineer',
+  worksFor: {
+    '@type': 'Organization',
+    name: 'Freelance',
+  },
+  sameAs: [
+    'https://github.com/ahmadhamidbalya',
+    'https://x.com/ahmadhamidbalya',
+    'https://linkedin.com/in/ahmadhamidbalya',
+  ],
+};
+
 export const Route = createRootRoute({
   head: () => ({
     meta: [
-      {
-        charSet: 'utf-8',
-      },
-      {
-        name: 'viewport',
-        content: 'width=device-width, initial-scale=1',
-      },
-      {
-        title: TITLE,
-      },
-      {
-        name: 'description',
-        content: DESCRIPTION,
-      },
-      {
-        property: 'og:title',
-        content: TITLE,
-      },
-      {
-        property: 'og:description',
-        content: DESCRIPTION,
-      },
-      {
-        property: 'og:type',
-        content: 'website',
-      },
-      {
-        property: 'og:site_name',
-        content: 'Ahmad Hamid Balya',
-      },
-      {
-        property: 'og:image',
-        content: '/og.png',
-      },
-      {
-        property: 'og:image:width',
-        content: '1200',
-      },
-      {
-        property: 'og:image:height',
-        content: '630',
-      },
-      {
-        property: 'og:image:type',
-        content: 'image/png',
-      },
-      {
-        property: 'og:image:alt',
-        content: 'Ahmad Hamid Balya — Software developer, Cloud & DevOps',
-      },
-      {
-        name: 'twitter:card',
-        content: 'summary_large_image',
-      },
+      { charSet: 'utf-8' },
+      { name: 'viewport', content: 'width=device-width, initial-scale=1' },
+      { title: TITLE },
+      { name: 'description', content: DESCRIPTION },
+      { property: 'og:title', content: TITLE },
+      { property: 'og:description', content: DESCRIPTION },
+      { property: 'og:type', content: 'website' },
+      { property: 'og:url', content: SITE_URL },
+      { property: 'og:site_name', content: 'Ahmad Hamid Balya' },
+      { property: 'og:locale', content: 'en_US' },
+      { property: 'og:image', content: `${SITE_URL}/og.png` },
+      { property: 'og:image:width', content: '1200' },
+      { property: 'og:image:height', content: '630' },
+      { property: 'og:image:type', content: 'image/png' },
+      { property: 'og:image:alt', content: 'Ahmad Hamid Balya — Software developer, Cloud & DevOps' },
+      { name: 'twitter:card', content: 'summary_large_image' },
+      { name: 'twitter:site', content: '@ahmadhamidbalya' },
+      { name: 'twitter:creator', content: '@ahmadhamidbalya' },
+      { name: 'theme-color', content: '#0f172a' },
     ],
     links: [
+      { rel: 'canonical', href: SITE_URL },
+      { rel: 'icon', href: '/favicon.ico', sizes: 'any' },
+      { rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' },
+      { rel: 'icon', type: 'image/png', sizes: '32x32', href: '/favicon-32x32.png' },
+      { rel: 'icon', type: 'image/png', sizes: '16x16', href: '/favicon-16x16.png' },
+      { rel: 'apple-touch-icon', sizes: '180x180', href: '/apple-touch-icon.png' },
+      { rel: 'manifest', href: '/site.webmanifest' },
+      { rel: 'stylesheet', href: appCss },
+    ],
+    scripts: [
       {
-        rel: 'stylesheet',
-        href: appCss,
+        type: 'application/ld+json',
+        innerHTML: JSON.stringify(JSON_LD),
       },
     ],
   }),
