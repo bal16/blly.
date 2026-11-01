@@ -46,6 +46,10 @@ export const site: Site = {
       label: 'Dicoding',
       href: 'https://www.dicoding.com/users/bal-balyaaa',
     },
+    {
+      label: 'Others',
+      href: 'https://www.linkedin.com/in/ahmad-hamid-balya-17313b327/details/certifications',
+    },
   ],
   contact: {
     email: 'ahmadhamidbalya@gmail.com',
