@@ -52,7 +52,10 @@ export const Route = createRootRoute({
       { property: 'og:image:width', content: '1200' },
       { property: 'og:image:height', content: '630' },
       { property: 'og:image:type', content: 'image/png' },
-      { property: 'og:image:alt', content: 'Ahmad Hamid Balya — Software developer, Cloud & DevOps' },
+      {
+        property: 'og:image:alt',
+        content: 'Ahmad Hamid Balya — Software developer, Cloud & DevOps',
+      },
       { name: 'twitter:card', content: 'summary_large_image' },
       { name: 'twitter:site', content: '@ahmadhamidbalya' },
       { name: 'twitter:creator', content: '@ahmadhamidbalya' },

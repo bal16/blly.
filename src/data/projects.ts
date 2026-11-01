@@ -11,7 +11,7 @@ export const projects: Project[] = [
   {
     title: 'SPK GIS',
     summary:
-    'Thesis project: building-maintenance DSS that ranks alternatives with SAW on an interactive GIS map.',
+      'Thesis project: building-maintenance DSS that ranks alternatives with SAW on an interactive GIS map.',
     role: 'Thesis project — I built the Next.js + MapLibre frontend and the NestJS + Postgres backend',
     tags: ['Next.js', 'NestJS', 'Postgres', 'Docker'],
     thumbnail: '/shots/spk-gis.webp',
@@ -20,7 +20,7 @@ export const projects: Project[] = [
   {
     title: 'BeatWell',
     summary:
-    'Bangkit capstone: Android app for early coronary-heart-disease risk prediction — split into API, app, and ML models.',
+      'Bangkit capstone: Android app for early coronary-heart-disease risk prediction — split into API, app, and ML models.',
     role: 'Bangkit capstone (Cloud Computing path) — my focus: the API service and its cloud infrastructure (bucket, VM, Cloud Run, budget, maintenance), including a cost-driven move from Cloud SQL to a VM.',
     tags: ['API', 'Android', 'Machine Learning'],
     thumbnail: '/shots/beatwell.webp',
