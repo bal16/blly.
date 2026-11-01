@@ -5,7 +5,6 @@ import About from '#/components/About';
 import Contact from '#/components/Contact';
 import Hero from '#/components/Hero';
 import PlaygroundTeaser from '#/components/PlaygroundTeaser';
-import Skills from '#/components/Skills';
 import Works from '#/components/Works';
 
 export const Route = createFileRoute('/')({
@@ -19,7 +18,6 @@ function Home() {
         <Hero />
         <Works />
         <About />
-        <Skills />
         <PlaygroundTeaser />
         <Contact />
       </LazyMotion>

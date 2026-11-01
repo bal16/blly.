@@ -4,6 +4,7 @@ export type Site = {
   about: {
     lead: string;
     currently?: string;
+    open_to?: string;
   };
   contact: {
     email?: string;
@@ -18,11 +19,11 @@ export const site: Site = {
   about: {
     lead:
       "I'm a fresh IT graduate who enjoys building software and caring about what happens " +
-      "after the code is written: how it's deployed, monitored, and kept running. " +
-      "I'm looking for a junior software, cloud, or DevOps role where I can keep learning.",
+      "after the code is written: how it's deployed, monitored, and kept running.",
     currently:
       "Right now I'm deepening my cloud and DevOps fundamentals — containers, " +
       "infrastructure as code, and CI/CD — and putting them to work on this site's own deployment.",
+    open_to: 'Open to junior software, cloud, and DevOps roles.',
   },
   contact: {
     email: 'ahmadhamidbalya@gmail.com',
