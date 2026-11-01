@@ -28,22 +28,17 @@ export type LinkOutput = {
 
 export type ClearOutput = { type: 'clear' };
 
-export type NavigateOutput = {
-  type: 'navigate';
-  href: string;
-};
-
 export type TerminalOutput =
   | TextOutput
   | TableOutput
   | LinksOutput
   | LinkOutput
-  | ClearOutput
-  | NavigateOutput;
+  | ClearOutput;
 
 export type CommandContext = {
   setTheme: (theme: 'light' | 'dark' | 'system') => void;
-  navigate: (href: string) => void;
+  /** Empty during server render; only `neofetch` reads it. */
+  userAgent: string;
 };
 
 export type CommandResult = TerminalOutput | TerminalOutput[];
@@ -53,6 +48,8 @@ export interface CommandDefinition {
   description: string;
   usage?: string;
   hidden?: boolean;
+  /** Touches the page instead of only printing: excluded from scripted replay. */
+  effects?: true;
   execute: (args: string[], ctx: CommandContext) => CommandResult;
   complete?: (partialArg: string) => string[];
 }
@@ -60,9 +57,3 @@ export interface CommandDefinition {
 export type TerminalEntry =
   | { id: number; kind: 'command'; text: string }
   | { id: number; kind: 'output'; output: TerminalOutput };
-
-export type TerminalShellProps = {
-  initialLines?: string[];
-  interactive?: boolean;
-  className?: string;
-};

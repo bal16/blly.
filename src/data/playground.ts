@@ -14,7 +14,8 @@ export type PlaygroundGroup = {
 export type Playground = {
   intro: string;
   groups: PlaygroundGroup[];
-  terminalPreview: string[];
+  /** Commands replayed in the teaser's shell, in order. */
+  terminalScript: string[];
   terminalHref?: string;
   pageHref?: string;
 };
@@ -84,24 +85,5 @@ export const playground: Playground = {
       ],
     },
   ],
-  terminalPreview: [
-    '$ help',
-    'Available commands:',
-    '  about        Who I am',
-    '  projects     List my projects',
-    '  open <slug>  Open case study',
-    '  skills       What I work with',
-    '  contact      How to reach me',
-    '$ about',
-    'Ahmad Hamid Balya',
-    'Software developer, cloud & DevOps.',
-    '$ topology nocap',
-    '[ Next.js FE ]',
-    '      │',
-    '      ▼',
-    '[ Elysia API ] ──▶ [ FastAPI ML ]',
-    '      │',
-    '      ▼',
-    '[ Supabase ]',
-  ],
+  terminalScript: ['help', 'about', 'topology nocap'],
 };

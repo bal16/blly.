@@ -1,16 +1,21 @@
 import { site } from '#/data/site';
+import { suggest } from '#/lib/terminal';
 import { cn } from '#/lib/utils';
 
-import { suggest } from './commands';
 import { Terminal, TerminalBody, TerminalHeader } from './terminal';
 import { TerminalInput } from './TerminalInput';
 import { EntryView } from './TerminalOutputView';
 import { useTerminalSession } from './useTerminalSession';
 
-import type { TerminalShellProps } from './types';
 import type { ReactNode } from 'react';
 
 const QUICK_COMMANDS = ['about', 'projects', 'skills', 'contact'] as const;
+
+export type TerminalShellProps = {
+  /** Commands replayed on first paint; the visitor can keep typing after them. */
+  script?: string[];
+  className?: string;
+};
 
 function Kbd({ children }: { children: ReactNode }) {
   return (
@@ -20,12 +25,8 @@ function Kbd({ children }: { children: ReactNode }) {
   );
 }
 
-export function TerminalShell({
-  initialLines = [],
-  interactive = true,
-  className,
-}: TerminalShellProps) {
-  const { entries, history, run } = useTerminalSession({ initialLines });
+export function TerminalShell({ script = [], className }: TerminalShellProps) {
+  const { entries, history, run } = useTerminalSession({ script });
 
   const handle = site.contact.github.split('/').filter(Boolean).pop() ?? 'portfolio';
 
@@ -38,57 +39,46 @@ export function TerminalShell({
         aria-live="polite"
         aria-relevant="additions"
         aria-label="Terminal output"
+        revision={entries.at(-1)?.id ?? -1}
         className="max-h-80 min-h-76 px-4 pt-4 pb-0 sm:max-h-88 sm:min-h-84"
       >
         <div className="space-y-1 pb-2">
           {entries.map((entry) => (
             <EntryView key={entry.id} entry={entry} />
           ))}
-          {interactive ? null : (
-            <span
-              aria-hidden="true"
-              className="animate-pulse text-foreground motion-reduce:animate-none"
-            >
-              {'▍'}
-            </span>
-          )}
         </div>
       </TerminalBody>
 
-      {interactive ? (
-        <>
-          <div className="px-4 pb-3">
-            <TerminalInput
-              history={history}
-              complete={suggest}
-              onSubmit={run}
-              aria-label="Terminal command"
-            />
-          </div>
+      <div className="px-4 pb-3">
+        <TerminalInput
+          history={history}
+          complete={suggest}
+          onSubmit={run}
+          aria-label="Terminal command"
+        />
+      </div>
 
-          <div className="flex items-center justify-between gap-3 border-t border-border px-4 py-2">
-            <p className="hidden text-xs text-muted-foreground sm:block">
-              Type <Kbd>help</Kbd> · <Kbd>Tab</Kbd> to complete · <Kbd>↑</Kbd>{' '}
-              <Kbd>↓</Kbd> for history
-            </p>
-            <fieldset className="min-w-0 sm:hidden">
-              <legend className="sr-only">Quick commands</legend>
-              <div className="flex flex-wrap gap-1.5">
-                {QUICK_COMMANDS.map((command) => (
-                  <button
-                    key={command}
-                    type="button"
-                    onClick={() => run(command)}
-                    className="cursor-pointer rounded-full border border-border px-2.5 py-1 font-mono text-xs text-muted-foreground transition-colors hover:border-foreground/40 hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground"
-                  >
-                    {command}
-                  </button>
-                ))}
-              </div>
-            </fieldset>
+      <div className="flex items-center justify-between gap-3 border-t border-border px-4 py-2">
+        <p className="hidden text-xs text-muted-foreground sm:block">
+          Type <Kbd>help</Kbd> · <Kbd>Tab</Kbd> to complete · <Kbd>↑</Kbd> <Kbd>↓</Kbd>{' '}
+          for history
+        </p>
+        <fieldset className="min-w-0 sm:hidden">
+          <legend className="sr-only">Quick commands</legend>
+          <div className="flex flex-wrap gap-1.5">
+            {QUICK_COMMANDS.map((command) => (
+              <button
+                key={command}
+                type="button"
+                onClick={() => run(command)}
+                className="cursor-pointer rounded-full border border-border px-2.5 py-1 font-mono text-xs text-muted-foreground transition-colors hover:border-foreground/40 hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground"
+              >
+                {command}
+              </button>
+            ))}
           </div>
-        </>
-      ) : null}
+        </fieldset>
+      </div>
     </Terminal>
   );
 }

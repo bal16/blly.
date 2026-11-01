@@ -26,6 +26,7 @@ const themeCommand: CommandDefinition = {
   name: 'theme',
   description: 'light | dark | system',
   usage: 'theme <mode>',
+  effects: true,
   execute: (args, ctx) => {
     const mode = args[0]?.toLowerCase();
 
@@ -42,7 +43,7 @@ const themeCommand: CommandDefinition = {
 const neofetchCommand: CommandDefinition = {
   name: 'neofetch',
   description: 'System info, terminal-style',
-  execute: () => {
+  execute: (_args, ctx) => {
     const handle = site.contact.github.split('/').filter(Boolean).pop() ?? 'user';
     const stack = ['React', 'TypeScript', 'TanStack Start', 'Tailwind CSS v4'];
     const allSkills = skills.groups.flatMap((g) => g.items);
@@ -55,7 +56,7 @@ const neofetchCommand: CommandDefinition = {
       `Shell  : /bin/terminal`,
       `Stack  : ${stack.join(', ')}`,
       `Skills : ${allSkills.slice(0, 5).join(', ')}…`,
-      `OS     : Browser ${navigator.userAgent.match(/Firefox|Chrome|Safari|Edge/)?.[0] ?? 'Unknown'}`,
+      `OS     : Browser ${ctx.userAgent.match(/Firefox|Chrome|Safari|Edge/)?.[0] ?? 'Unknown'}`,
     ];
 
     return text(lines, 'default', false);
@@ -65,6 +66,7 @@ const neofetchCommand: CommandDefinition = {
 const clearCommand: CommandDefinition = {
   name: 'clear',
   description: 'Clear the screen',
+  effects: true,
   execute: () => ({ type: 'clear' }),
 };
 

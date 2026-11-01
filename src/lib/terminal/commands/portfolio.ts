@@ -7,7 +7,17 @@ import { err, text } from './helpers';
 
 import type { CommandDefinition, LinkItem, TerminalOutput } from '../types';
 
-const PROJECT_SLUGS = projects.map((p) => p.title.toLowerCase().replace(/\s+/g, '-'));
+// Slugs come from the title: lowercase, every run of non-alphanumerics becomes
+// one dash (NoCap.AI -> nocap-ai). Input is normalized the same way, so a
+// visitor may type the title's punctuation.
+function slugFor(value: string): string {
+  return value
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '');
+}
+
+const PROJECT_SLUGS = projects.map((project) => slugFor(project.title));
 
 const aboutCommand: CommandDefinition = {
   name: 'about',
@@ -42,19 +52,12 @@ const openCommand: CommandDefinition = {
   description: 'Open a project link',
   usage: 'open <slug>',
   execute: (args) => {
-    const slug = args[0]?.toLowerCase().replace(/\s+/g, '-');
-    if (!slug) {
+    if (!args[0]) {
       return err('Usage: open <slug>  (e.g. open nocap-ai)');
     }
 
-    const project = projects.find((p) => {
-      const pSlug = p.title.toLowerCase().replace(/\s+/g, '-');
-      return (
-        pSlug === slug ||
-        pSlug.replace(/\./g, '-') === slug ||
-        pSlug === slug?.replace(/-/g, '.')
-      );
-    });
+    const slug = slugFor(args[0]);
+    const project = projects[PROJECT_SLUGS.indexOf(slug)];
 
     if (!project) {
       const available = PROJECT_SLUGS.join(', ');

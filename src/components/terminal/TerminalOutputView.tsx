@@ -2,10 +2,9 @@ import { Fragment, type ReactNode } from 'react';
 
 import { cn } from '#/lib/utils';
 
-import { type LinkItem, type TerminalOutput, type TextOutput } from './commands';
 import { TerminalLine, TerminalPrompt } from './terminal';
 
-import type { TerminalEntry } from './types';
+import type { LinkItem, TerminalEntry, TerminalOutput, TextOutput } from '#/lib/terminal';
 
 const TONE_CLASSES: Record<NonNullable<TextOutput['tone']>, string> = {
   default: 'text-foreground',
@@ -93,7 +92,6 @@ export function OutputView({ output }: { output: TerminalOutput }) {
       return <TerminalLink href={output.href}>{output.label}</TerminalLink>;
 
     case 'clear':
-    case 'navigate':
       return null;
   }
 }

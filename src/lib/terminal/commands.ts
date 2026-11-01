@@ -4,8 +4,6 @@ import { createHelpCommand, systemCommands } from './commands/system';
 
 import type { CommandContext, CommandDefinition, TerminalOutput } from './types';
 
-export type * from './types';
-
 export const COMMAND_LIST: CommandDefinition[] = [
   createHelpCommand(() => COMMAND_LIST),
   ...portfolioCommands,
@@ -16,11 +14,19 @@ const COMMAND_MAP = new Map<string, CommandDefinition>(
   COMMAND_LIST.map((cmd) => [cmd.name, cmd]),
 );
 
-export function runCommand(raw: string, ctx: CommandContext): TerminalOutput[] {
-  const [cmd, ...args] = raw.trim().split(/\s+/);
-  const name = cmd?.toLowerCase() ?? '';
+export function parseCommand(raw: string): { name: string; args: string[] } {
+  const [name = '', ...args] = raw.trim().split(/\s+/);
+  return { name: name.toLowerCase(), args };
+}
 
-  const command = COMMAND_MAP.get(name);
+export function findCommand(name: string): CommandDefinition | undefined {
+  return COMMAND_MAP.get(name.toLowerCase());
+}
+
+export function runCommand(raw: string, ctx: CommandContext): TerminalOutput[] {
+  const { name, args } = parseCommand(raw);
+
+  const command = findCommand(name);
   if (!command) {
     return [err(`Command not found: ${name}. Type \`help\` for available commands.`)];
   }
@@ -36,7 +42,7 @@ export function suggest(partial: string): string[] {
   if (trimmed.includes(' ')) {
     const [name, ...rest] = trimmed.split(/\s+/);
     const sub = rest.join(' ').toLowerCase();
-    const command = COMMAND_MAP.get(name?.toLowerCase() ?? '');
+    const command = findCommand(name ?? '');
 
     if (command?.complete) {
       return command.complete(sub).map((s) => `${name} ${s}`);

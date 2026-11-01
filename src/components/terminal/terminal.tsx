@@ -49,18 +49,33 @@ export function TerminalHeader({ children, className }: TerminalHeaderProps) {
   );
 }
 
-export type TerminalBodyProps = HTMLAttributes<HTMLDivElement>;
+export type TerminalBodyProps = HTMLAttributes<HTMLDivElement> & {
+  /** Bumped whenever output grows; the body follows new entries, not renders. */
+  revision?: number;
+};
 
 export const TerminalBody = forwardRef<HTMLDivElement, TerminalBodyProps>(
-  function TerminalBody({ children, className, ...rest }, ref) {
+  function TerminalBody({ children, className, revision, ...rest }, ref) {
     const innerRef = useRef<HTMLDivElement>(null);
+    const mounted = useRef(false);
 
+    // A replayed script is longer than the panel, so the first paint stays at
+    // the top — the welcome and the command list are what a reader should
+    // meet. After that, new output pulls the view down like a real shell.
     useEffect(() => {
       const el = innerRef.current;
-      if (el) {
-        el.scrollTop = el.scrollHeight;
+      if (!el) {
+        return;
       }
-    });
+
+      if (!mounted.current) {
+        mounted.current = true;
+        el.scrollTop = 0;
+        return;
+      }
+
+      el.scrollTop = el.scrollHeight;
+    }, [revision]);
 
     return (
       <div

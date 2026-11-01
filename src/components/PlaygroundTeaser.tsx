@@ -2,7 +2,7 @@ import { RiArrowRightUpLine } from '@remixicon/react';
 import { m, useReducedMotion } from 'motion/react';
 import { useState } from 'react';
 
-import TerminalShell from '#/components/terminal/TerminalShell';
+import { TerminalShell } from '#/components/terminal';
 import { playground, type PlaygroundItem } from '#/data/playground';
 import { cn } from '#/lib/utils';
 
@@ -75,7 +75,7 @@ export default function PlaygroundTeaser() {
           <div>
             {/* The terminal stays dark in both themes so it reads like a real
                 shell — same data the rest of the section uses. */}
-            <TerminalShell initialLines={playground.terminalPreview} />
+            <TerminalShell script={playground.terminalScript} />
             <p className="mt-3 text-sm text-muted-foreground">
               {'A small shell over the same data as the rest of the site.'}
             </p>
