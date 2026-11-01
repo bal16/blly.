@@ -40,7 +40,7 @@ export default function Hero() {
       <div className="sticky top-0 h-svh overflow-clip bg-hero-canvas">
         <m.div
           style={reduce ? undefined : { clipPath }}
-          className="relative flex h-svh w-full flex-col justify-center bg-background px-6 py-16 hero-frame sm:px-10 sm:py-24"
+          className="relative flex h-svh w-full flex-col justify-center bg-background px-8 xl:px-6 py-16 hero-frame sm:px-10 sm:py-24"
         >
           <div aria-hidden="true" className="pointer-events-none absolute inset-0">
             <Dither
