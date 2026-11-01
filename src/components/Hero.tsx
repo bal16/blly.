@@ -9,6 +9,7 @@ import { useRef } from 'react';
 
 import Dither from '#/components/Dither';
 import { Button } from '#/components/ui/button';
+import { skills } from '#/data/skills';
 import { FRAME_EXIT_SHARE, RELEASE } from '#/lib/frame-collapse';
 
 export default function Hero() {
@@ -67,16 +68,20 @@ export default function Hero() {
             />
           </div>
           <div className="relative z-10 mx-auto w-full max-w-7xl">
-            <p className="mb-2 text-base text-muted-foreground">Hi! I'm</p>
-            <h1 className="mb-4 font-display text-hero text-foreground">
-              Ahmad Hamid Balya
+            <p className="mb-2 text-base text-muted-foreground">{"Hi! I'm"}</p>
+            <h1 className="mb-6 font-display text-hero text-foreground">
+              {'Ahmad Hamid Balya'}
             </h1>
-            <p className="mb-3 text-xl font-medium">
-              Software developer · Cloud & DevOps Engineer
-            </p>
-            <p className="m-0 max-w-[70ch] text-base leading-relaxed text-muted-foreground">
-              I build software, then figure out how to ship and run it reliably.
-            </p>
+            {/* Role dan positioning berdampingan di lebar >= sm: band di
+                bawah nama terisi oleh konten, bukan satu deret kecil. */}
+            <div className="grid gap-3 text-left sm:grid-cols-[auto_minmax(0,1fr)] sm:items-baseline sm:gap-x-12">
+              <p className="text-xl font-medium sm:text-2xl">
+                {'Software developer · Cloud & DevOps Engineer'}
+              </p>
+              <p className="max-w-[44ch] text-base leading-relaxed text-muted-foreground sm:justify-self-end sm:text-right">
+                {'I build software, then figure out how to ship and run it reliably.'}
+              </p>
+            </div>
             <div className="mt-10 flex flex-wrap items-center gap-3">
               <Button nativeButton={false} render={<a href="#work">View work</a>} />
               <Button
@@ -87,18 +92,30 @@ export default function Hero() {
               />
             </div>
           </div>
-          <div className="absolute inset-x-5 bottom-5 flex items-center justify-between border-t border-border/60 px-6 py-5 text-sm text-muted-foreground sm:px-10">
-            <span className="flex items-center gap-2">
-              {/* <span aria-hidden="true" className="h-2 w-2 rounded-full bg-moss" />
-              Open to work */}
+          <div className="absolute inset-x-5 bottom-5 flex items-center justify-between gap-4 border-t border-border/60 px-6 py-5 text-sm text-muted-foreground sm:px-10">
+            {/* Status dari data: dot moss (design.md §2) + baris "Learning"
+                dari skills.currently — konten nyata, bukan dekorasi. Sembunyi di
+                mobile agar bar tetap ringkas. */}
+            <span className="flex items-center gap-2 text-foreground">
+              <span
+                aria-hidden="true"
+                className="h-2 w-2 rounded-full bg-moss motion-safe:animate-pulse"
+              />
+              {'Open to work'}
+            </span>
+            <span
+              aria-hidden={skills.currently ? undefined : 'true'}
+              className="hidden min-w-0 truncate lg:inline"
+            >
+              {skills.currently ? `Learning: ${skills.currently.join(' · ')}` : ''}
             </span>
             <a
               href="https://github.com/bal16"
               target="_blank"
               rel="noreferrer"
-              className="transition-colors hover:text-foreground"
+              className="shrink-0 transition-colors hover:text-foreground"
             >
-              github.com/bal16
+              {'github.com/bal16'}
             </a>
           </div>
         </m.div>

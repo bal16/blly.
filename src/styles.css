@@ -156,10 +156,12 @@ code {
     "JetBrains Mono Variable", "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo,
     monospace;
 
-  /* Hero display size: 44px on small screens, 72px on large ones. */
-  --text-hero: clamp(2.75rem, 6vw, 4.5rem);
-  --text-hero--line-height: 1.02;
-  --text-hero--letter-spacing: -0.02em;
+  /* Hero display size: 44px on small screens, ~116px on large ones — the
+     name fills the max-w-7xl frame (7.6vw lands ~109px @1440 without
+     wrapping), keeping it the dominant thing on wide screens. */
+  --text-hero: clamp(2.75rem, 7.6vw, 7.25rem);
+  --text-hero--line-height: 0.98;
+  --text-hero--letter-spacing: -0.03em;
   --text-hero--font-weight: 700;
 
   /* Positive status color from the design doc (e.g. "open to work"). */
