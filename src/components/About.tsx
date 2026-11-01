@@ -1,3 +1,4 @@
+import { RiArrowRightUpLine } from '@remixicon/react';
 import { m, useReducedMotion } from 'motion/react';
 
 import Reveal from '#/components/Reveal';
@@ -5,7 +6,7 @@ import { site } from '#/data/site';
 import { skills } from '#/data/skills';
 
 export default function About() {
-  const { about } = site;
+  const { about, certifications } = site;
   const filled = skills.groups.filter((group) => group.items.length > 0);
   const learning = skills.currently?.length ? skills.currently : undefined;
   const hasLedger = filled.length > 0 || learning !== undefined;
@@ -55,6 +56,33 @@ export default function About() {
                   />
                   {about.open_to}
                 </p>
+              </Reveal>
+            ) : null}
+            {certifications.length > 0 ? (
+              <Reveal delay={0.24}>
+                <div className="mt-8">
+                  <p className="text-sm font-medium text-muted-foreground">
+                    {'Certifications'}
+                  </p>
+                  <ul className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-2">
+                    {certifications.map((item) => (
+                      <li key={item.href}>
+                        <a
+                          href={item.href}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="inline-flex items-center gap-1 text-base text-foreground underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground"
+                        >
+                          {item.label}
+                          <RiArrowRightUpLine
+                            aria-hidden="true"
+                            className="size-4 text-muted-foreground"
+                          />
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
               </Reveal>
             ) : null}
           </div>

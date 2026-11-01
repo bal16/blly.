@@ -1,3 +1,8 @@
+export type CertificationLink = {
+  label: string;
+  href: string;
+};
+
 export type Site = {
   name: string;
   role: string;
@@ -6,6 +11,9 @@ export type Site = {
     currently?: string;
     open_to?: string;
   };
+  // Public profile links only. Badge/certificate data lives on the issuing
+  // platform, so the site stays a quiet pointer instead of a badge gallery.
+  certifications: CertificationLink[];
   contact: {
     email?: string;
     github: string;
@@ -25,6 +33,12 @@ export const site: Site = {
       "infrastructure as code, and CI/CD — and putting them to work on this site's own deployment.",
     open_to: 'Open to junior software, cloud, and DevOps roles.',
   },
+  certifications: [
+    {
+      label: 'Credly',
+      href: 'https://www.credly.com/users/ahmad-hamid-balya/badges/credly',
+    },
+  ],
   contact: {
     email: 'ahmadhamidbalya@gmail.com',
     github: 'https://github.com/bal16',
