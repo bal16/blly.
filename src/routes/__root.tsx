@@ -7,6 +7,7 @@ import Header from '#/components/Header';
 import NotFound from '#/components/NotFound';
 import ScrollTop from '#/components/ScrollTop';
 import { ThemeProvider } from '#/components/theme-provider';
+import { site } from '#/data/site';
 
 import appCss from '#/styles.css?url';
 
@@ -16,22 +17,22 @@ const DESCRIPTION =
   'Portfolio of Ahmad Hamid Balya — software developer and Cloud & DevOps engineer. ' +
   'I build software, then figure out how to ship and run it reliably.';
 
+// JSON-LD dibangun dari site.ts (satu sumber data). Revisi 2026-11-02:
+// sameAs fiktif (github/x/linkedin yang bukan profil owner) diperbaiki,
+// worksFor "Freelance" tanpa dasar dihapus, email publik dimasukkan.
+// Akun X tidak dimiliki owner → tidak dirujuk (meta twitter:* juga dihapus).
 const JSON_LD = {
   '@context': 'https://schema.org',
   '@type': 'Person',
-  name: 'Ahmad Hamid Balya',
+  name: site.name,
   url: SITE_URL,
   image: `${SITE_URL}/og.png`,
   description: DESCRIPTION,
-  jobTitle: 'Software Developer & Cloud/DevOps Engineer',
-  worksFor: {
-    '@type': 'Organization',
-    name: 'Freelance',
-  },
+  jobTitle: site.role,
+  email: site.contact.email,
   sameAs: [
-    'https://github.com/ahmadhamidbalya',
-    'https://x.com/ahmadhamidbalya',
-    'https://linkedin.com/in/ahmadhamidbalya',
+    site.contact.github,
+    ...(site.contact.linkedin ? [site.contact.linkedin] : []),
   ],
 };
 
@@ -57,8 +58,6 @@ export const Route = createRootRoute({
         content: 'Ahmad Hamid Balya — Software developer, Cloud & DevOps',
       },
       { name: 'twitter:card', content: 'summary_large_image' },
-      { name: 'twitter:site', content: '@ahmadhamidbalya' },
-      { name: 'twitter:creator', content: '@ahmadhamidbalya' },
       { name: 'theme-color', content: '#0f172a' },
     ],
     links: [
