@@ -31,7 +31,9 @@ export function TerminalShell({ script = [], className }: TerminalShellProps) {
   const handle = site.contact.github.split('/').filter(Boolean).pop() ?? 'portfolio';
 
   return (
-    <Terminal className={cn('dark rounded-2xl scheme-dark shadow-sm', className)}>
+    <Terminal
+      className={cn('dark max-w-full rounded-2xl scheme-dark shadow-sm', className)}
+    >
       <TerminalHeader>{`${handle}@portfolio ~`}</TerminalHeader>
 
       <TerminalBody
