@@ -9,6 +9,7 @@ import {
 import { useRef, useState } from 'react';
 
 import { projects } from '#/data/projects';
+import { sectionsById } from '#/data/sections';
 import { FRAME_EXIT_SHARE } from '#/lib/frame-collapse';
 import { cn } from '#/lib/utils';
 
@@ -87,11 +88,12 @@ export default function Works() {
   };
 
   return (
-    // id="work": target anchor navbar per sitemap §2. While pinned the anchor
-    // must land exactly at the pin start: a scroll-mt gap leaves the hero
-    // canvas visible above and partially consumes the first segment.
+    // The work section is the navbar's target anchor per sitemap §2. While
+    // pinned the anchor must land exactly at the pin start: a scroll-mt gap
+    // leaves the hero canvas visible above and partially consumes the first
+    // segment.
     <section
-      id="work"
+      id={sectionsById.work.id}
       ref={sectionRef}
       className={cn('scroll-mt-24 bg-hero-canvas', pinActive && 'scroll-mt-0')}
     >
@@ -100,7 +102,7 @@ export default function Works() {
         <div className="sticky top-0 flex h-svh flex-col justify-center motion-reduce:static motion-reduce:h-auto">
           <m.div
             style={reduce ? undefined : { clipPath }}
-            className="flex min-h-svh w-full flex-col justify-center bg-background px-6 py-0 motion-reduce:py-16"
+            className="flex min-h-[calc(100dvh_+_2px)] w-full flex-col justify-center bg-background px-6 py-0 motion-reduce:py-16"
           >
             <div className="mx-auto flex h-[80svh] w-full max-w-7xl flex-col gap-3 motion-reduce:h-auto lg:h-[78svh] lg:flex-row lg:gap-8">
               <h2
