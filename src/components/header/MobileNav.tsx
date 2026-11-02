@@ -38,7 +38,7 @@ export default function MobileNav({ activeId }: { activeId: SectionId | null }) 
           showCloseButton={false}
           className="border-0 data-[side=right]:w-full data-[side=right]:border-l-0 motion-reduce:transition-none data-[side=right]:sm:max-w-full"
         >
-          <div className="flex items-center justify-end border-b border-border/60 px-3 py-3">
+          <div className="flex items-center justify-end px-3 py-3">
             <SheetTitle className="sr-only">Menu</SheetTitle>
             <SheetClose
               render={<Button variant="ghost" size="icon-lg" className="rounded-full" />}
