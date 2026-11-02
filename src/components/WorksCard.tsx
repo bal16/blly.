@@ -57,8 +57,8 @@ export function WorkCard({
       className={cn(
         'relative min-h-0 min-w-0 flex-1 basis-0 overflow-hidden rounded-3xl bg-accent',
         'transition-[flex-grow] duration-700 ease-[cubic-bezier(0.32,0.72,0,1)] motion-reduce:transition-none',
-        'sm:min-h-[75svh]',
-        open && 'flex-6 sm:flex-12',
+        'lg:min-h-[75svh]',
+        open && 'flex-6 lg:flex-12',
       )}
     >
       {open &&
@@ -101,14 +101,16 @@ export function WorkCard({
         className={cn(
           'absolute inset-0 z-10 flex cursor-pointer items-center justify-between p-5 text-left',
           'focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none focus-visible:ring-inset',
-          !open && 'sm:flex-col sm:items-center sm:justify-between',
+          !open && 'lg:flex-col lg:items-center lg:justify-between lg:px-2.5',
         )}
       >
-        <span className="font-display text-xs text-muted-foreground">{number}</span>
+        <span className="font-display text-xs whitespace-nowrap text-muted-foreground">
+          {number}
+        </span>
         <span
           className={cn(
             'text-sm font-semibold tracking-widest uppercase',
-            !open && 'sm:rotate-180 sm:[writing-mode:vertical-rl]',
+            !open && 'lg:rotate-180 lg:[writing-mode:vertical-rl]',
             open && 'hidden',
           )}
         >
@@ -123,7 +125,7 @@ export function WorkCard({
         />
       </button>
       {open && (
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 z-20 p-5 sm:p-8">
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 z-20 p-5 lg:p-8">
           <div className="pointer-events-auto max-w-xl">
             <p className="text-sm text-balance text-foreground/90 sm:text-base">
               {summary}
