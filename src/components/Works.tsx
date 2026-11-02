@@ -96,7 +96,7 @@ export default function Works() {
       className={cn('scroll-mt-24 bg-hero-canvas', pinActive && 'scroll-mt-0')}
     >
       {/* Tall track: 100svh per panel while pinned (motion-ok only) */}
-      <div ref={trackRef} className="h-[400svh] motion-reduce:h-auto">
+      <div ref={trackRef} className="h-[500svh] motion-reduce:h-auto">
         <div className="sticky top-0 flex h-svh flex-col justify-center motion-reduce:static motion-reduce:h-auto">
           <m.div
             style={reduce ? undefined : { clipPath }}
