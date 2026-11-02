@@ -1,9 +1,26 @@
-import { RiArrowRightUpLine } from '@remixicon/react';
+import {
+  RiArrowRightUpLine,
+  RiCloudLine,
+  RiCodeLine,
+  RiLightbulbLine,
+  RiPuzzleLine,
+  RiTerminalBoxLine,
+  RiVerifiedBadgeLine,
+} from '@remixicon/react';
 import { m, useReducedMotion } from 'motion/react';
 
 import Reveal from '#/components/Reveal';
 import { site } from '#/data/site';
 import { skills } from '#/data/skills';
+
+// Ikon per grup skills — dipetakan dari label skills.ts; label tanpa
+// pasangan dirender tanpa ikon (data-driven). 16px, muted.
+const GROUP_ICONS: Record<string, typeof RiCodeLine> = {
+  Languages: RiCodeLine,
+  'Cloud & infrastructure': RiCloudLine,
+  'DevOps tooling': RiTerminalBoxLine,
+  'Frameworks & libraries': RiPuzzleLine,
+};
 
 export default function About() {
   const { about, certifications } = site;
@@ -61,7 +78,8 @@ export default function About() {
             {certifications.length > 0 ? (
               <Reveal delay={0.24}>
                 <div className="mt-8">
-                  <p className="text-sm font-medium text-muted-foreground">
+                  <p className="flex items-center gap-1.5 text-sm font-medium text-muted-foreground">
+                    <RiVerifiedBadgeLine aria-hidden="true" className="size-4" />
                     {'Certifications'}
                   </p>
                   <ul className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-2">
@@ -100,37 +118,47 @@ export default function About() {
               <div className="mt-8 rounded-3xl bg-accent p-6 sm:p-8">
                 {filled.length > 0 && (
                   <dl className="grid gap-6 sm:gap-7">
-                    {filled.map((group, groupIndex) => (
-                      // A <div> around dt/dd is valid markup inside a <dl>.
-                      <div key={group.label} className="grid gap-2.5">
-                        <dt className="text-sm font-medium text-muted-foreground">
-                          {group.label}
-                        </dt>
-                        <dd>
-                          <ul className="flex flex-wrap gap-2">
-                            {group.items.map((item, itemIndex) => {
-                              const delay = chipDelay(groupIndex, itemIndex);
-                              return reduce ? (
-                                <li key={item} className={chipClass}>
-                                  {item}
-                                </li>
-                              ) : (
-                                <m.li
-                                  key={item}
-                                  initial={{ opacity: 0, y: 12 }}
-                                  whileInView={{ opacity: 1, y: 0 }}
-                                  viewport={{ once: true, margin: '0px 0px -40px 0px' }}
-                                  transition={{ duration: 0.35, delay, ease: 'easeOut' }}
-                                  className={chipClass}
-                                >
-                                  {item}
-                                </m.li>
-                              );
-                            })}
-                          </ul>
-                        </dd>
-                      </div>
-                    ))}
+                    {filled.map((group, groupIndex) => {
+                      const GroupIcon = GROUP_ICONS[group.label];
+                      return (
+                        // A <div> around dt/dd is valid markup inside a <dl>.
+                        <div key={group.label} className="grid gap-2.5">
+                          <dt className="flex items-center gap-1.5 text-sm font-medium text-muted-foreground">
+                            {GroupIcon ? (
+                              <GroupIcon aria-hidden="true" className="size-4" />
+                            ) : null}
+                            {group.label}
+                          </dt>
+                          <dd>
+                            <ul className="flex flex-wrap gap-2">
+                              {group.items.map((item, itemIndex) => {
+                                const delay = chipDelay(groupIndex, itemIndex);
+                                return reduce ? (
+                                  <li key={item} className={chipClass}>
+                                    {item}
+                                  </li>
+                                ) : (
+                                  <m.li
+                                    key={item}
+                                    initial={{ opacity: 0, y: 12 }}
+                                    whileInView={{ opacity: 1, y: 0 }}
+                                    viewport={{ once: true, margin: '0px 0px -40px 0px' }}
+                                    transition={{
+                                      duration: 0.35,
+                                      delay,
+                                      ease: 'easeOut',
+                                    }}
+                                    className={chipClass}
+                                  >
+                                    {item}
+                                  </m.li>
+                                );
+                              })}
+                            </ul>
+                          </dd>
+                        </div>
+                      );
+                    })}
                   </dl>
                 )}
 
@@ -140,7 +168,8 @@ export default function About() {
                       filled.length > 0 ? 'mt-8 grid gap-2.5 sm:mt-10' : 'grid gap-2.5'
                     }
                   >
-                    <p className="text-sm font-medium text-muted-foreground">
+                    <p className="flex items-center gap-1.5 text-sm font-medium text-muted-foreground">
+                      <RiLightbulbLine aria-hidden="true" className="size-4" />
                       {'Currently learning'}
                     </p>
                     <ul className="flex flex-wrap gap-2">
