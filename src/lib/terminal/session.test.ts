@@ -134,7 +134,11 @@ describe('submit', () => {
   });
 
   test('open resolves a project slug to its repository link', () => {
-    const project = projects[0];
+    // The documented example slug (NoCap.AI -> nocap-ai), found by title so a
+    // reordered projects array does not silently break this assertion.
+    const project = projects.find((item) => item.title === 'NoCap.AI');
+    expect(project).toBeDefined();
+
     const session = submit(createSession(), 'open nocap-ai', ctx);
 
     const [link] = commandOutputs(session.entries);
