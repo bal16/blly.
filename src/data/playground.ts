@@ -58,7 +58,7 @@ export const playground: Playground = {
           title: 'malash',
           description:
             'A tiny web extension that auto-scrolls any page, built with TypeScript and Vite.',
-          tags: ['SolidJS','TypeScript', 'Web extension', 'Vite', 'TailwindCSS'],
+          tags: ['SolidJS', 'TypeScript', 'Web extension', 'Vite', 'TailwindCSS'],
           href: 'https://github.com/bal16/malash',
         },
       ],
@@ -70,7 +70,15 @@ export const playground: Playground = {
           title: 'Wave MusicPlayer',
           description:
             'A ground-up rebuild of my OOP course music player — local library for your own files',
-          tags: ['Python', 'Tkinter', 'CustomTkinter', 'SQLite', 'VLC', 'Miniaudioplayer', 'Pillow'],
+          tags: [
+            'Python',
+            'Tkinter',
+            'CustomTkinter',
+            'SQLite',
+            'VLC',
+            'Miniaudioplayer',
+            'Pillow',
+          ],
           href: 'https://github.com/bal16/Wave-MusicPlayer',
         },
         {
@@ -79,7 +87,15 @@ export const playground: Playground = {
             'A social app where students swap affordable meal recommendations — ' +
             'Laravel + React + Inertia monolith, with a separate frontend/backend rebuild (CodeIgniter 4 API) in progress.',
           role: 'Group course project — my focus: the React (Inertia) frontend and its Laravel integration',
-          tags: ['Laravel', 'React', 'Inertia', 'JavaScript', 'PHP','MySQL', 'TailwindCSS'],
+          tags: [
+            'Laravel',
+            'React',
+            'Inertia',
+            'JavaScript',
+            'PHP',
+            'MySQL',
+            'TailwindCSS',
+          ],
           href: 'https://github.com/bal16/manganDa',
         },
       ],

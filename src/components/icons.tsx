@@ -1,5 +1,3 @@
-import type { FC } from 'react';
-
 // Simple-icons v16 exports (tree-shakeable)
 import {
   siBun,
@@ -25,6 +23,8 @@ import {
   siVuedotjs,
 } from 'simple-icons';
 
+import type { FC } from 'react';
+
 // Custom inline SVGs for brands not in simple-icons v16
 // Paths traced from official assets, viewBox 0 0 24 24
 
@@ -41,7 +41,11 @@ const S3_PATH =
   'M20.913 13.147l.12-.895c.947.576 1.258.922 1.354 1.071-.16.031-.562.046-1.474-.176zm-2.174 7.988a.547.547 0 0 0-.005.073c0 .084-.207.405-1.124.768a10.28 10.28 0 0 1-1.438.432c-1.405.325-3.128.504-4.853.504-4.612 0-7.412-1.184-7.412-1.704a.547.547 0 0 0-.005-.073L1.81 5.602c.135.078.28.154.432.22';
 
 // Create inline SVG components from simple-icons data
-const createSIIcon = (icon: { title: string; path: string; hex: string }): FC<{ className?: string }> => {
+const createSIIcon = (icon: {
+  title: string;
+  path: string;
+  hex: string;
+}): FC<{ className?: string }> => {
   const { path } = icon;
   return function SIIcon({ className }: { className?: string }) {
     return (
@@ -83,25 +87,49 @@ const SiGooglecloud = createSIIcon(siGooglecloud);
 
 // Custom inline SVG components
 const DicodingIcon: FC<{ className?: string }> = ({ className }) => (
-  <svg className={className} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false">
+  <svg
+    className={className}
+    viewBox="0 0 24 24"
+    fill="currentColor"
+    aria-hidden="true"
+    focusable="false"
+  >
     <path d={DICODING_PATH} />
   </svg>
 );
 
 const ElysiaIcon: FC<{ className?: string }> = ({ className }) => (
-  <svg className={className} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false">
+  <svg
+    className={className}
+    viewBox="0 0 24 24"
+    fill="currentColor"
+    aria-hidden="true"
+    focusable="false"
+  >
     <path d={ELYSIA_PATH} />
   </svg>
 );
 
 const LinkedInIcon: FC<{ className?: string }> = ({ className }) => (
-  <svg className={className} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false">
+  <svg
+    className={className}
+    viewBox="0 0 24 24"
+    fill="currentColor"
+    aria-hidden="true"
+    focusable="false"
+  >
     <path d={LINKEDIN_PATH} />
   </svg>
 );
 
 const S3Icon: FC<{ className?: string }> = ({ className }) => (
-  <svg className={className} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false">
+  <svg
+    className={className}
+    viewBox="0 0 24 24"
+    fill="currentColor"
+    aria-hidden="true"
+    focusable="false"
+  >
     <path d={S3_PATH} />
   </svg>
 );
