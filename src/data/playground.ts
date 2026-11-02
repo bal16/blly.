@@ -44,21 +44,21 @@ export const playground: Playground = {
           title: 'markcache',
           description:
             'Learning Vue templating through Nuxt — a small content-driven site built with Nuxt Content, deployed on Vercel.',
-          tags: ['Nuxt', 'Vue'],
+          tags: ['Nuxt', 'Vue', 'markdown'],
           href: 'https://github.com/bal16/markcache',
         },
         {
           title: 'ariadm',
           description:
             'Learning Go and desktop apps with Wails — a Go core wired to a web-technology UI.',
-          tags: ['Go', 'Wails'],
+          tags: ['Go', 'Wails', 'SQLite', 'SolidJS', 'TailwindCSS'],
           href: 'https://github.com/bal16/ariadm',
         },
         {
           title: 'malash',
           description:
             'A tiny web extension that auto-scrolls any page, built with TypeScript and Vite.',
-          tags: ['TypeScript', 'Web extension'],
+          tags: ['SolidJS','TypeScript', 'Web extension', 'Vite', 'TailwindCSS'],
           href: 'https://github.com/bal16/malash',
         },
       ],
@@ -67,10 +67,10 @@ export const playground: Playground = {
       label: 'Coursework',
       items: [
         {
-          title: 'Wave',
+          title: 'Wave MusicPlayer',
           description:
-            'A ground-up rebuild of my OOP course music player — local library for your own files, layered architecture, and 75 tests.',
-          tags: ['Python', 'CustomTkinter'],
+            'A ground-up rebuild of my OOP course music player — local library for your own files',
+          tags: ['Python', 'Tkinter', 'CustomTkinter', 'SQLite', 'VLC', 'Miniaudioplayer', 'Pillow'],
           href: 'https://github.com/bal16/Wave-MusicPlayer',
         },
         {
@@ -79,7 +79,7 @@ export const playground: Playground = {
             'A social app where students swap affordable meal recommendations — ' +
             'Laravel + React + Inertia monolith, with a separate frontend/backend rebuild (CodeIgniter 4 API) in progress.',
           role: 'Group course project — my focus: the React (Inertia) frontend and its Laravel integration',
-          tags: ['Laravel', 'React', 'Inertia'],
+          tags: ['Laravel', 'React', 'Inertia', 'JavaScript', 'PHP','MySQL', 'TailwindCSS'],
           href: 'https://github.com/bal16/manganDa',
         },
       ],
