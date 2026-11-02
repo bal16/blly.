@@ -40,7 +40,7 @@ export default function Hero() {
       <div className="sticky top-0 h-svh overflow-clip bg-hero-canvas">
         <m.div
           style={reduce ? undefined : { clipPath }}
-          className="relative flex h-svh w-full flex-col justify-center bg-background px-8 py-16 hero-frame sm:px-12 sm:py-24 xl:px-6"
+          className="relative flex h-svh w-full flex-col justify-center bg-background px-8 py-16 hero-frame sm:px-18 sm:py-24"
         >
           <div aria-hidden="true" className="pointer-events-none absolute inset-0">
             <Dither
@@ -71,11 +71,11 @@ export default function Hero() {
             <h1 className="mb-6 font-display text-hero text-foreground">
               {'Ahmad Hamid Balya'}
             </h1>
-            <div className="grid gap-3 text-left sm:grid-cols-[auto_minmax(0,1fr)] sm:items-baseline sm:gap-x-12">
+            <div className="grid gap-3 text-left lg:grid-cols-[auto_minmax(0,1fr)] lg:items-baseline lg:gap-x-12">
               <p className="text-xl font-medium sm:text-2xl">
                 {'Software developer · Cloud & DevOps Engineer'}
               </p>
-              <p className="max-w-[44ch] text-base leading-relaxed text-muted-foreground sm:justify-self-end sm:text-right">
+              <p className="max-w-[44ch] text-base leading-relaxed text-muted-foreground lg:justify-self-end lg:text-right">
                 {'I build software, then figure out how to ship and run it reliably.'}
               </p>
             </div>
