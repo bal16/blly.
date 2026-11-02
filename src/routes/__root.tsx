@@ -17,10 +17,6 @@ const DESCRIPTION =
   'Portfolio of Ahmad Hamid Balya — software developer and Cloud & DevOps engineer. ' +
   'I build software, then figure out how to ship and run it reliably.';
 
-// JSON-LD dibangun dari site.ts (satu sumber data). Revisi 2026-11-02:
-// sameAs fiktif (github/x/linkedin yang bukan profil owner) diperbaiki,
-// worksFor "Freelance" tanpa dasar dihapus, email publik dimasukkan.
-// Akun X tidak dimiliki owner → tidak dirujuk (meta twitter:* juga dihapus).
 const JSON_LD = {
   '@context': 'https://schema.org',
   '@type': 'Person',

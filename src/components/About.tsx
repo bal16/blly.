@@ -13,8 +13,6 @@ import Reveal from '#/components/Reveal';
 import { site } from '#/data/site';
 import { skills } from '#/data/skills';
 
-// Ikon per grup skills — dipetakan dari label skills.ts; label tanpa
-// pasangan dirender tanpa ikon (data-driven). 16px, muted.
 const GROUP_ICONS: Record<string, typeof RiCodeLine> = {
   Languages: RiCodeLine,
   'Cloud & infrastructure': RiCloudLine,
