@@ -113,12 +113,7 @@ export default function Contact() {
   return (
     <section id="contact" className="scroll-mt-24 py-16 sm:py-24">
       <div className="mx-auto w-full max-w-7xl px-6 sm:px-10">
-        {/* minmax(0,1fr) here too: a truncated URL must never stretch the
-            grid past a 390px viewport. The email sits full-width on row 2,
-            ahead of the contact rows in mobile reading order. */}
         <div className="grid grid-cols-[minmax(0,1fr)] gap-10 sm:gap-12 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-x-16 lg:gap-y-12">
-          {/* Explicit row/column placement so the desktop order is fixed:
-              heading first, then email, then the contact rows. */}
           <div className="order-1 flex min-w-0 flex-col items-start lg:order-none lg:col-start-1 lg:row-start-1">
             <Reveal>
               <h2 className="text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">

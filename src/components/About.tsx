@@ -41,8 +41,6 @@ export default function About() {
   return (
     <section id="about" className="scroll-mt-24 py-16 sm:py-24">
       <div className="mx-auto w-full max-w-7xl px-6 sm:px-10">
-        {/* minmax(0,1fr) keeps the widest item (a truncated URL) from pushing
-            the track past the viewport on mobile. */}
         <div className="grid grid-cols-[minmax(0,1fr)] gap-12 sm:gap-14 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-16">
           <div className="flex flex-col items-start">
             <Reveal>

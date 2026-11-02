@@ -23,8 +23,6 @@ const SHEET_LINKS = [
   { hash: 'contact', label: 'Contact' },
 ] as const;
 
-// Mobile-only fullscreen sheet per sitemap §2.1: nav links + theme toggle.
-// The desktop nav hides this; the trigger area is 44px (size-11).
 export default function MobileNav({ activeId }: { activeId: SectionId | null }) {
   const { contact } = site;
 

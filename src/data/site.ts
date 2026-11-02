@@ -11,8 +11,6 @@ export type Site = {
     currently?: string;
     open_to?: string;
   };
-  // Public profile links only. Badge/certificate data lives on the issuing
-  // platform, so the site stays a quiet pointer instead of a badge gallery.
   certifications: CertificationLink[];
   contact: {
     email?: string;

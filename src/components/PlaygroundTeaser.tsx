@@ -73,8 +73,6 @@ export default function PlaygroundTeaser() {
 
         <div className="mt-10 grid gap-8 lg:grid-cols-[7fr_5fr] lg:gap-10">
           <div className="min-w-0">
-            {/* The terminal stays dark in both themes so it reads like a real
-                shell — same data the rest of the section uses. */}
             <TerminalShell script={playground.terminalScript} />
             <p className="mt-3 text-sm text-muted-foreground">
               {'A small shell over the same data as the rest of the site.'}
