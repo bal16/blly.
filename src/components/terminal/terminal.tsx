@@ -88,7 +88,7 @@ export const TerminalBody = forwardRef<HTMLDivElement, TerminalBodyProps>(
       // effect kedua (di bawah) akan menangani scroll saat inView terpicu,
       // asalkan jeda belum pernah dijalankan (followed.current masih false).
       // Jika jeda sudah lewat (mulai > 1500ms yang lalu), biarkan effect kedua scroll.
-      const delayElapsed = performance.now() - (startedDelayAt ?? 0);
+      const delayElapsed = performance.now() - (startedDelayAt.current ?? 0);
       if (delayElapsed < 1500) {
         return; // masih dalam jeda, biarkan effect kedua nanti
       }
