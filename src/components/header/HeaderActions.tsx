@@ -26,7 +26,7 @@ export default function HeaderActions({ skin }: { skin: HeaderSkin }) {
         <ThemeToggle />
       </div>
       <Button
-        className={cn(ctaVariants({ skin }), 'hidden sm:inline-flex')}
+        className={cn(ctaVariants({ skin }), 'hidden md:inline-flex')}
         nativeButton={false}
         render={<a href="#contact">Let's Connect</a>}
       />
