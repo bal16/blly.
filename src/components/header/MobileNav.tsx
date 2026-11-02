@@ -6,22 +6,13 @@ import {
   RiMenuLine,
 } from '@remixicon/react';
 
+import { type SectionId, sections } from '#/data/sections';
 import { site } from '#/data/site';
 import { cn } from '#/lib/utils';
 
 import ThemeToggle from '../ThemeToggle';
 import { Button } from '../ui/button';
 import { Sheet, SheetClose, SheetContent, SheetTitle, SheetTrigger } from '../ui/sheet';
-
-import type { SectionId } from './use-active-section';
-
-// Section anchors — mirror NAV_LINKS in NavLinks.tsx
-const SHEET_LINKS = [
-  { hash: 'work', label: 'Work' },
-  { hash: 'about', label: 'About' },
-  { hash: 'playground', label: 'Playground' },
-  { hash: 'contact', label: 'Contact' },
-] as const;
 
 export default function MobileNav({ activeId }: { activeId: SectionId | null }) {
   const { contact } = site;
@@ -57,16 +48,16 @@ export default function MobileNav({ activeId }: { activeId: SectionId | null }) 
             </SheetClose>
           </div>
           <nav aria-label="Mobile" className="flex flex-col px-4 pt-2">
-            {SHEET_LINKS.map((link) => {
-              const isActive = activeId === link.hash;
+            {sections.map(({ id, label }) => {
+              const isActive = activeId === id;
               return (
                 <SheetClose
-                  key={link.hash}
+                  key={id}
                   nativeButton={false}
                   render={
                     <a
-                      href={`#${link.hash}`}
-                      aria-label={link.label}
+                      href={`#${id}`}
+                      aria-label={label}
                       aria-current={isActive ? 'true' : undefined}
                       className={cn(
                         'rounded-2xl px-4 py-3 text-2xl font-semibold transition focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none',
@@ -77,7 +68,7 @@ export default function MobileNav({ activeId }: { activeId: SectionId | null }) 
                     />
                   }
                 >
-                  {link.label}
+                  {label}
                 </SheetClose>
               );
             })}

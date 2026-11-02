@@ -1,15 +1,7 @@
+import { type SectionId, sections } from '#/data/sections';
 import { cn } from '#/lib/utils';
 
 import { activeVariants, type HeaderSkin, linkVariants } from './variants';
-
-import type { SectionId } from './use-active-section';
-
-const NAV_LINKS = [
-  { hash: 'work', label: 'Work' },
-  { hash: 'about', label: 'About' },
-  { hash: 'playground', label: 'Playground' },
-  { hash: 'contact', label: 'Contact' },
-] as const;
 
 // Single-page MVP: plain anchors, no router Link. "/#hash" is a fragment
 // navigation on Home (CSS smooth scroll applies) and a trip home from
@@ -26,16 +18,16 @@ export default function NavLinks({
 
   return (
     <div className="hidden items-center gap-x-4 text-sm font-semibold sm:flex">
-      {NAV_LINKS.map((link) => {
-        const isActive = activeId === link.hash;
+      {sections.map(({ id, label }) => {
+        const isActive = activeId === id;
         return (
           <a
-            key={link.hash}
-            href={`#${link.hash}`}
+            key={id}
+            href={`#${id}`}
             className={cn(linkCls, isActive && activeCls)}
             aria-current={isActive ? 'true' : undefined}
           >
-            {link.label}
+            {label}
           </a>
         );
       })}

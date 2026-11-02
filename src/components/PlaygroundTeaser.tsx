@@ -4,6 +4,7 @@ import { useState } from 'react';
 
 import { TerminalShell } from '#/components/terminal';
 import { playground, type PlaygroundItem } from '#/data/playground';
+import { sectionsById } from '#/data/sections';
 import { cn } from '#/lib/utils';
 
 const ALL = 'all';
@@ -64,7 +65,7 @@ export default function PlaygroundTeaser() {
   );
 
   return (
-    <section id="playground" className="scroll-mt-24 py-16 sm:py-24">
+    <section id={sectionsById.playground.id} className="scroll-mt-24 py-16 sm:py-24">
       <div className="mx-auto w-full max-w-7xl px-6 sm:px-10">
         <h2 className="text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
           {'Playground'}

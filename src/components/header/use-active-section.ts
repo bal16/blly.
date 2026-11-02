@@ -1,13 +1,7 @@
 import { useEffect, useState } from 'react';
 
-const SECTION_IDS = ['work', 'about', 'playground', 'contact'] as const;
-
-export type SectionId = (typeof SECTION_IDS)[number];
-
-// Probe line sits at 45% of the viewport: the last section whose top has
-// passed it is active. Nothing has passed it in the hero -> null (valid state).
-// Highlight only — the URL is left alone; native anchor clicks own the hash.
-const PROBE_RATIO = 0.45;
+import { type SectionId, sections } from '#/data/sections';
+import { resolveActiveSection, type SectionMeasurement } from '#/lib/active-section';
 
 export function useActiveSection(): SectionId | null {
   const [active, setActive] = useState<SectionId | null>(null);
@@ -18,22 +12,23 @@ export function useActiveSection(): SectionId | null {
     const compute = () => {
       frame = 0;
       const scrollY = window.scrollY;
-      const probe = scrollY + window.innerHeight * PROBE_RATIO;
 
-      let next: SectionId | null = null;
-      for (const id of SECTION_IDS) {
+      const measured: SectionMeasurement[] = [];
+      for (const { id } of sections) {
         const el = document.getElementById(id);
         if (!el) continue;
-        const top = el.getBoundingClientRect().top + scrollY;
-        if (top <= probe) next = id;
+        measured.push({ id, top: el.getBoundingClientRect().top + scrollY });
       }
 
-      // At the very bottom the probe sits in the footer: short tail sections
-      // may never reach it, so the last section takes over deterministically.
-      const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
-      if (scrollY >= maxScroll - 1) next = SECTION_IDS[SECTION_IDS.length - 1];
-
-      setActive(next);
+      setActive(
+        resolveActiveSection({
+          sections,
+          measured,
+          scrollY,
+          viewportHeight: window.innerHeight,
+          maxScroll: document.documentElement.scrollHeight - window.innerHeight,
+        }),
+      );
     };
 
     const schedule = () => {

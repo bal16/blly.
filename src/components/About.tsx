@@ -10,6 +10,7 @@ import {
 import { m, useReducedMotion } from 'motion/react';
 
 import Reveal from '#/components/Reveal';
+import { sectionsById } from '#/data/sections';
 import { site } from '#/data/site';
 import { skills } from '#/data/skills';
 
@@ -39,7 +40,7 @@ export default function About() {
     'rounded-full border border-dashed px-3 py-1 text-sm text-muted-foreground';
 
   return (
-    <section id="about" className="scroll-mt-24 py-16 sm:py-24">
+    <section id={sectionsById.about.id} className="scroll-mt-24 py-16 sm:py-24">
       <div className="mx-auto w-full max-w-7xl px-6 sm:px-10">
         <div className="grid grid-cols-[minmax(0,1fr)] gap-12 sm:gap-14 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-16">
           <div className="flex flex-col items-start">

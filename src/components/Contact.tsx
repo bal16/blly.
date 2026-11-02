@@ -10,6 +10,7 @@ import { m, useReducedMotion } from 'motion/react';
 import { useEffect, useRef, useState } from 'react';
 
 import Reveal from '#/components/Reveal';
+import { sectionsById } from '#/data/sections';
 import { site } from '#/data/site';
 
 function ContactRow({
@@ -111,7 +112,7 @@ export default function Contact() {
   };
 
   return (
-    <section id="contact" className="scroll-mt-24 py-16 sm:py-24">
+    <section id={sectionsById.contact.id} className="scroll-mt-24 py-16 sm:py-24">
       <div className="mx-auto w-full max-w-7xl px-6 sm:px-10">
         <div className="grid grid-cols-[minmax(0,1fr)] gap-10 sm:gap-12 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-x-16 lg:gap-y-12">
           <div className="order-1 flex min-w-0 flex-col items-start lg:order-none lg:col-start-1 lg:row-start-1">
