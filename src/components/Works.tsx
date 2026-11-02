@@ -102,7 +102,7 @@ export default function Works() {
         <div className="sticky top-0 flex h-svh flex-col justify-center motion-reduce:static motion-reduce:h-auto">
           <m.div
             style={reduce ? undefined : { clipPath }}
-            className="flex min-h-[calc(100dvh_+_2px)] w-full flex-col justify-center bg-background px-6 py-0 motion-reduce:py-16"
+            className="flex min-h-[calc(100dvh+2px)] w-full flex-col justify-center bg-background px-6 py-0 motion-reduce:py-16"
           >
             <div className="mx-auto flex h-[80svh] w-full max-w-7xl flex-col gap-3 motion-reduce:h-auto lg:h-[78svh] lg:flex-row lg:gap-8">
               <h2
