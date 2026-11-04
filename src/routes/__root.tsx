@@ -73,7 +73,7 @@ export const Route = createRootRoute({
     scripts: [
       {
         type: 'application/ld+json',
-        innerHTML: JSON.stringify(JSON_LD),
+        children: JSON.stringify(JSON_LD),
       },
     ],
   }),
