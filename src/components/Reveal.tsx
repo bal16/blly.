@@ -2,8 +2,6 @@ import { m, useReducedMotion } from 'motion/react';
 
 import type { ReactNode } from 'react';
 
-// Fade-up on first viewport entry. Callers pass small `delay` steps to
-// stagger siblings; renders plain markup when reduced motion is on.
 export default function Reveal({
   delay = 0,
   className,

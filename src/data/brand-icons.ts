@@ -4,7 +4,8 @@
 // Generated once by a script - edit entries directly, not regenerating here.
 export type BrandIconData = {
   viewBox: string;
-  // Turnik trace wrappers (Dicoding) need this y-flip from potrace output.
+  // Potrace traces with the y axis pointing up: the Dicoding wrapper flips and
+  // scales its traced path into this viewBox.
   transform?: string;
   fillRule?: 'evenodd';
   paths: string[];

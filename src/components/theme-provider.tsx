@@ -114,7 +114,6 @@ function playRipple(
     Math.max(origin.y, window.innerHeight - origin.y),
   );
 
-  // Expanding circle from the click point: 0 radius at origin -> max corner.
   void transition.ready.then(() => {
     document.documentElement.animate(
       {

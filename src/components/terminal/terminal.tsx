@@ -71,8 +71,6 @@ export const TerminalBody = forwardRef<HTMLDivElement, TerminalBodyProps>(
     const inView = useInView(innerRef, { once: true, amount: 0.4 });
     const revealDelay = 1500;
 
-    // Once per visit: remember when the panel was first seen. The follow
-    // effect below consumes the delay relative to this moment.
     useEffect(
       function recordFirstReveal() {
         if (!inView || followed.current) {
@@ -121,8 +119,6 @@ export const TerminalBody = forwardRef<HTMLDivElement, TerminalBodyProps>(
       };
     }, []);
 
-    // Follow new entries. Before the reveal delay elapsed, wait for the
-    // remaining time instead of scrolling; after, jump straight to the tail.
     useEffect(
       function followEntries() {
         const el = innerRef.current;
@@ -131,7 +127,7 @@ export const TerminalBody = forwardRef<HTMLDivElement, TerminalBodyProps>(
         }
         const startedAt = revealAt.current;
         if (startedAt === null) {
-          return; // not seen yet; nothing to reveal or follow
+          return;
         }
         const elapsed = performance.now() - startedAt;
         if (elapsed < revealDelay) {
