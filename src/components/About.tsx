@@ -1,15 +1,26 @@
 import {
   RiArrowRightUpLine,
+  RiCloudLine,
+  RiCodeLine,
   RiLightbulbLine,
+  RiPuzzleLine,
+  RiTerminalBoxLine,
   RiVerifiedBadgeLine,
 } from '@remixicon/react';
 import { m, useReducedMotion } from 'motion/react';
 
-import { getCertIcon, getSkillIcon, SKILL_ICONS } from '#/components/icons';
+import { BrandIcon, getCertIcon, getSkillIcon } from '#/components/icons';
 import Reveal from '#/components/Reveal';
 import { sectionsById } from '#/data/sections';
 import { site } from '#/data/site';
 import { skills } from '#/data/skills';
+
+const GROUP_ICONS: Record<string, typeof RiCodeLine> = {
+  Languages: RiCodeLine,
+  'Cloud & infrastructure': RiCloudLine,
+  'DevOps tooling': RiTerminalBoxLine,
+  'Frameworks & libraries': RiPuzzleLine,
+};
 
 export default function About() {
   const { about, certifications } = site;
@@ -71,7 +82,7 @@ export default function About() {
                   </p>
                   <ul className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-2">
                     {certifications.map((item) => {
-                      const CertIcon = getCertIcon(item.label);
+                      const certIcon = getCertIcon(item.label);
                       return (
                         <li key={item.href}>
                           <a
@@ -80,9 +91,9 @@ export default function About() {
                             rel="noreferrer"
                             className="inline-flex items-center gap-1.5 text-base text-foreground underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground"
                           >
-                            {CertIcon ? (
-                              <CertIcon
-                                aria-hidden="true"
+                            {certIcon ? (
+                              <BrandIcon
+                                name={certIcon}
                                 className="size-4 text-foreground"
                               />
                             ) : null}
@@ -115,7 +126,7 @@ export default function About() {
                 {filled.length > 0 && (
                   <dl className="grid gap-6 sm:gap-7">
                     {filled.map((group, groupIndex) => {
-                      const GroupIcon = SKILL_ICONS[group.label];
+                      const GroupIcon = GROUP_ICONS[group.label];
                       return (
                         // A <div> around dt/dd is valid markup inside a <dl>.
                         <div key={group.label} className="grid gap-2.5">
@@ -129,12 +140,12 @@ export default function About() {
                             <ul className="flex flex-wrap gap-2">
                               {group.items.map((item, itemIndex) => {
                                 const delay = chipDelay(groupIndex, itemIndex);
-                                const SkillIcon = getSkillIcon(item);
+                                const skillIcon = getSkillIcon(item);
                                 const chipContent = (
                                   <>
-                                    {SkillIcon ? (
-                                      <SkillIcon
-                                        aria-hidden="true"
+                                    {skillIcon ? (
+                                      <BrandIcon
+                                        name={skillIcon}
                                         className="mr-1.5 size-3.5"
                                       />
                                     ) : null}
@@ -183,11 +194,14 @@ export default function About() {
                     <ul className="flex flex-wrap gap-2">
                       {learning.map((item, itemIndex) => {
                         const delay = Math.min((totalFilled + itemIndex) * 0.04, 0.4);
-                        const SkillIcon = getSkillIcon(item);
+                        const learningIcon = getSkillIcon(item);
                         const chipContent = (
                           <>
-                            {SkillIcon ? (
-                              <SkillIcon aria-hidden="true" className="mr-1.5 size-3.5" />
+                            {learningIcon ? (
+                              <BrandIcon
+                                name={learningIcon}
+                                className="mr-1.5 size-3.5"
+                              />
                             ) : null}
                             {item}
                           </>
