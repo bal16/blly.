@@ -71,15 +71,18 @@ export const TerminalBody = forwardRef<HTMLDivElement, TerminalBodyProps>(
     const inView = useInView(innerRef, { once: true, amount: 0.4 });
     const revealDelay = 1500;
 
-    // Once per visit: remember when the panel was first seen. The listing
+    // Once per visit: remember when the panel was first seen. The follow
     // effect below consumes the delay relative to this moment.
-    useEffect(() => {
-      if (!inView || followed.current) {
-        return;
-      }
-      followed.current = true;
-      revealAt.current = performance.now();
-    }, [inView]);
+    useEffect(
+      function recordFirstReveal() {
+        if (!inView || followed.current) {
+          return;
+        }
+        followed.current = true;
+        revealAt.current = performance.now();
+      },
+      [inView],
+    );
 
     // Chrome restores nested-scroller scroll offsets on cross-document loads
     // (reload, back/forward) without any user input, which would land this
@@ -87,7 +90,7 @@ export const TerminalBody = forwardRef<HTMLDivElement, TerminalBodyProps>(
     // a fresh session anyway, so a restored offset never matches the content.
     // Keep the body at the top until either the user scrolls it or the reveal
     // itself fires.
-    useEffect(() => {
+    useEffect(function guardAgainstRestoredScroll() {
       const el = innerRef.current;
       if (!el) {
         return;
@@ -120,29 +123,32 @@ export const TerminalBody = forwardRef<HTMLDivElement, TerminalBodyProps>(
 
     // Follow new entries. Before the reveal delay elapsed, wait for the
     // remaining time instead of scrolling; after, jump straight to the tail.
-    useEffect(() => {
-      const el = innerRef.current;
-      if (!el) {
-        return;
-      }
-      const startedAt = revealAt.current;
-      if (startedAt === null) {
-        return; // not seen yet; nothing to reveal or follow
-      }
-      const elapsed = performance.now() - startedAt;
-      if (elapsed < revealDelay) {
-        const timer = setTimeout(() => {
-          revealDone.current = true;
-          el.scrollTo({
-            top: el.scrollHeight,
-            behavior: reduce ? 'auto' : 'smooth',
-          });
-        }, revealDelay - elapsed);
-        return () => clearTimeout(timer);
-      }
-      revealDone.current = true;
-      el.scrollTop = el.scrollHeight;
-    }, [revision, inView, reduce]);
+    useEffect(
+      function followEntries() {
+        const el = innerRef.current;
+        if (!el) {
+          return;
+        }
+        const startedAt = revealAt.current;
+        if (startedAt === null) {
+          return; // not seen yet; nothing to reveal or follow
+        }
+        const elapsed = performance.now() - startedAt;
+        if (elapsed < revealDelay) {
+          const timer = setTimeout(() => {
+            revealDone.current = true;
+            el.scrollTo({
+              top: el.scrollHeight,
+              behavior: reduce ? 'auto' : 'smooth',
+            });
+          }, revealDelay - elapsed);
+          return () => clearTimeout(timer);
+        }
+        revealDone.current = true;
+        el.scrollTop = el.scrollHeight;
+      },
+      [revision, inView, reduce],
+    );
 
     return (
       <div
