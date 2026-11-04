@@ -41,15 +41,26 @@ export default function About() {
     'rounded-full border border-dashed px-3 py-1 text-sm text-muted-foreground';
 
   return (
-    <section id={sectionsById.about.id} className="scroll-mt-24 py-16 sm:py-24">
+    <section
+      id={sectionsById.about.id}
+      className="scroll-mt-24 border-t border-border py-16 sm:py-24"
+    >
       <div className="mx-auto w-full max-w-7xl px-6 sm:px-10">
+        <div className="mb-12 flex items-end justify-between gap-6 sm:mb-16">
+          <div>
+            <p className="text-xs font-semibold tracking-[0.18em] text-muted-foreground uppercase">
+              {'01 / About'}
+            </p>
+            <h2 className="mt-3 max-w-xl text-3xl font-semibold tracking-tight text-foreground sm:text-5xl">
+              {'Build software. Keep it running.'}
+            </h2>
+          </div>
+          <span className="hidden pb-1 font-mono text-xs text-muted-foreground sm:block">
+            {'ahmad@portfolio:~$'}
+          </span>
+        </div>
         <div className="grid grid-cols-[minmax(0,1fr)] gap-12 sm:gap-14 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-16">
           <div className="flex flex-col items-start">
-            <Reveal>
-              <h2 className="text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
-                About
-              </h2>
-            </Reveal>
             <Reveal delay={0.06}>
               <p className="mt-6 max-w-xl text-lg leading-relaxed text-foreground">
                 {about.lead}
@@ -122,7 +133,7 @@ export default function About() {
                   {skills.intro}
                 </p>
               </Reveal>
-              <div className="mt-8 rounded-3xl bg-accent p-6 sm:p-8">
+              <div className="mt-8 border-y border-border py-6 sm:py-8">
                 {filled.length > 0 && (
                   <dl className="grid gap-6 sm:gap-7">
                     {filled.map((group, groupIndex) => {

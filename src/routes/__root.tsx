@@ -8,6 +8,7 @@ import NotFound from '#/components/NotFound';
 import ScrollTop from '#/components/ScrollTop';
 import { ThemeProvider } from '#/components/theme-provider';
 import { site } from '#/data/site';
+import { fetchGithubActivity } from '#/lib/github';
 
 import appCss from '#/styles.css?url';
 
@@ -33,6 +34,9 @@ const JSON_LD = {
 };
 
 export const Route = createRootRoute({
+  loader: async () => ({
+    githubActivity: await fetchGithubActivity(),
+  }),
   head: () => ({
     meta: [
       { charSet: 'utf-8' },
@@ -78,6 +82,8 @@ export const Route = createRootRoute({
 });
 
 function RootDocument({ children }: { children: React.ReactNode }) {
+  const { githubActivity } = Route.useLoaderData();
+
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
@@ -87,7 +93,7 @@ function RootDocument({ children }: { children: React.ReactNode }) {
         <ThemeProvider defaultTheme="dark" storageKey="theme">
           <Header />
           {children}
-          <Footer />
+          <Footer githubActivity={githubActivity} />
           <ScrollTop />
         </ThemeProvider>
         <TanStackDevtools
