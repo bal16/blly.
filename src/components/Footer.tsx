@@ -29,7 +29,7 @@ export default function Footer({ githubActivity }: { githubActivity: GithubActiv
               <div className="min-w-0">
                 {commit ? (
                   <>
-                    <p className="text-lg font-medium break-words">
+                    <p className="text-lg font-medium wrap-break-word">
                       {commit.url ? (
                         <a
                           href={commit.url}
