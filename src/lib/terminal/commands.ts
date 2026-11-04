@@ -40,8 +40,11 @@ export function suggest(partial: string): string[] {
   const lower = trimmed.toLowerCase();
 
   if (trimmed.includes(' ')) {
-    const [name, ...rest] = trimmed.split(/\s+/);
-    const sub = rest.join(' ').toLowerCase();
+    const [name] = trimmed.split(/\s+/);
+    const sub = trimmed
+      .slice(name?.length ?? 0)
+      .trimStart()
+      .toLowerCase();
     const command = findCommand(name ?? '');
 
     if (command?.complete) {

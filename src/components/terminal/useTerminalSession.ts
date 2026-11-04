@@ -13,6 +13,9 @@ export function useTerminalSession({ script = [] }: UseTerminalSessionOptions = 
   const context = useMemo<CommandContext>(
     () => ({
       setTheme,
+      openUrl: (href) => {
+        window.open(href, '_blank', 'noopener,noreferrer');
+      },
       userAgent: typeof navigator === 'undefined' ? '' : navigator.userAgent,
     }),
     [setTheme],

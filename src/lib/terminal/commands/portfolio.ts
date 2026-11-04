@@ -1,3 +1,4 @@
+import { playground } from '#/data/playground';
 import { projects } from '#/data/projects';
 import { site } from '#/data/site';
 import { skills } from '#/data/skills';
@@ -5,7 +6,13 @@ import { skills } from '#/data/skills';
 import { NOCAP_TOPOLOGY_DIAGRAM } from '../topologyDiagram';
 import { err, text } from './helpers';
 
-import type { CommandDefinition, LinkItem, TerminalOutput } from '../types';
+import type {
+  CommandContext,
+  CommandDefinition,
+  LinkItem,
+  LinkOutput,
+  TerminalOutput,
+} from '../types';
 
 // Slugs come from the title: lowercase, every run of non-alphanumerics becomes
 // one dash (NoCap.AI -> nocap-ai). Input is normalized the same way, so a
@@ -18,6 +25,27 @@ function slugFor(value: string): string {
 }
 
 const PROJECT_SLUGS = projects.map((project) => slugFor(project.title));
+const PLAYGROUND_ITEMS = playground.groups.flatMap((group) => group.items);
+const PLAYGROUND_SLUGS = PLAYGROUND_ITEMS.map((item) => slugFor(item.title));
+
+const PROFILE_LINKS: LinkItem[] = [
+  { label: 'GitHub', href: site.contact.github },
+  ...(site.contact.linkedin ? [{ label: 'LinkedIn', href: site.contact.linkedin }] : []),
+  ...(site.contact.email
+    ? [{ label: 'Email', href: `mailto:${site.contact.email}` }]
+    : []),
+];
+
+const CERTIFICATION_LINKS = site.certifications.map((certification) => ({
+  ...certification,
+  slug:
+    certification.label === 'Google Cloud Skills Boost'
+      ? 'gcsb'
+      : slugFor(certification.label),
+}));
+
+const OPEN_SCOPES = ['work', 'playground', 'profile', 'cert'] as const;
+type OpenScope = (typeof OPEN_SCOPES)[number];
 
 const aboutCommand: CommandDefinition = {
   name: 'about',
@@ -40,7 +68,7 @@ const projectsCommand: CommandDefinition = {
       p.summary.length > 60 ? `${p.summary.slice(0, 57)}…` : p.summary,
     ]);
     const hint = text(
-      'Use `open <slug>` to open a project (e.g. open nocap-ai)',
+      'Use `open work <slug>` to open a selected work (e.g. open work nocap-ai)',
       'muted',
     );
     return [{ type: 'table', rows }, hint];
@@ -49,29 +77,91 @@ const projectsCommand: CommandDefinition = {
 
 const openCommand: CommandDefinition = {
   name: 'open',
-  description: 'Open a project link',
-  usage: 'open <slug>',
-  execute: (args) => {
-    if (!args[0]) {
-      return err('Usage: open <slug>  (e.g. open nocap-ai)');
+  description: 'Open a work, playground, profile, or certification link',
+  usage: 'open <scope> <target>',
+  effects: true,
+  execute: (args, ctx) => {
+    const scope = args[0]?.toLowerCase() as OpenScope | undefined;
+    const target = args[1] ? slugFor(args[1]) : '';
+
+    if (!scope || !target) {
+      return err('Usage: open <work|playground|profile|cert> <target>');
     }
 
-    const slug = slugFor(args[0]);
-    const project = projects[PROJECT_SLUGS.indexOf(slug)];
-
-    if (!project) {
-      const available = PROJECT_SLUGS.join(', ');
-      return err(`Project "${slug}" not found. Available: ${available}`);
+    if (!OPEN_SCOPES.includes(scope)) {
+      return err(`Unknown scope "${scope}". Available: ${OPEN_SCOPES.join(', ')}`);
     }
 
-    if (!project.href) {
-      return text(`${project.title} — repo not public yet.`, 'muted');
+    if (scope === 'work') {
+      const project = projects[PROJECT_SLUGS.indexOf(target)];
+      if (project) {
+        return project.href
+          ? openLink(ctx, `Open ${project.title} →`, project.href)
+          : text(`${project.title} — repo not public yet.`, 'muted');
+      }
     }
 
-    return { type: 'link', label: `Open ${project.title} →`, href: project.href };
+    if (scope === 'playground') {
+      const item = PLAYGROUND_ITEMS[PLAYGROUND_SLUGS.indexOf(target)];
+      if (item) {
+        return item.href
+          ? openLink(ctx, `Open ${item.title} →`, item.href)
+          : text(`${item.title} — repo not public yet.`, 'muted');
+      }
+    }
+
+    if (scope === 'profile') {
+      const profile = PROFILE_LINKS.find((item) => slugFor(item.label) === target);
+      if (profile) {
+        return openLink(ctx, `Open ${profile.label} →`, profile.href);
+      }
+    }
+
+    if (scope === 'cert') {
+      const certification = CERTIFICATION_LINKS.find((item) => item.slug === target);
+      if (certification) {
+        return openLink(ctx, `Open ${certification.label} →`, certification.href);
+      }
+    }
+
+    const available = openTargets(scope).join(', ');
+    return err(`Target "${target}" not found. Available: ${available}`);
   },
-  complete: (sub) => PROJECT_SLUGS.filter((s) => s.startsWith(sub)),
+  complete: (sub) => {
+    const [scope = '', target = ''] = sub.trimStart().split(/\s+/);
+    if (!sub.includes(' ')) {
+      return OPEN_SCOPES.filter((item) => item.startsWith(scope)).map((item) => item);
+    }
+    if (!OPEN_SCOPES.includes(scope as OpenScope)) {
+      return [];
+    }
+    return openTargets(scope as OpenScope)
+      .filter((item) => item.startsWith(target))
+      .map((item) => `${scope} ${item}`);
+  },
 };
+
+function openLink(ctx: CommandContext, label: string, href: string): LinkOutput {
+  ctx.openUrl(href);
+  return {
+    type: 'link',
+    label,
+    href,
+  };
+}
+
+function openTargets(scope: OpenScope): string[] {
+  switch (scope) {
+    case 'work':
+      return PROJECT_SLUGS;
+    case 'playground':
+      return PLAYGROUND_SLUGS;
+    case 'profile':
+      return PROFILE_LINKS.map((item) => slugFor(item.label));
+    case 'cert':
+      return CERTIFICATION_LINKS.map((item) => item.slug);
+  }
+}
 
 const skillsCommand: CommandDefinition = {
   name: 'skills',

@@ -13,6 +13,7 @@ export type Session = {
 // context exists only to satisfy the command signature.
 const inertContext: CommandContext = {
   setTheme: () => {},
+  openUrl: () => {},
   userAgent: '',
 };
 

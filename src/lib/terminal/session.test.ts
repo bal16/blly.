@@ -1,5 +1,6 @@
 import { describe, expect, spyOn, test } from 'bun:test';
 
+import { playground } from '#/data/playground';
 import { projects } from '#/data/projects';
 import { site } from '#/data/site';
 import {
@@ -12,7 +13,11 @@ import {
   type TerminalOutput,
 } from '#/lib/terminal';
 
-const ctx: CommandContext = { setTheme: () => {}, userAgent: 'Chrome/120' };
+const ctx: CommandContext = {
+  setTheme: () => {},
+  openUrl: () => {},
+  userAgent: 'Chrome/120',
+};
 
 function commandTexts(entries: TerminalEntry[]): string[] {
   return entries.flatMap((entry) => (entry.kind === 'command' ? [entry.text] : []));
@@ -133,19 +138,60 @@ describe('submit', () => {
     }
   });
 
-  test('open resolves a project slug to its repository link', () => {
+  test('open resolves a selected work slug to its repository link', () => {
     // The documented example slug (NoCap.AI -> nocap-ai), found by title so a
     // reordered projects array does not silently break this assertion.
     const project = projects.find((item) => item.title === 'NoCap.AI');
     expect(project).toBeDefined();
 
-    const session = submit(createSession(), 'open nocap-ai', ctx);
+    const session = submit(createSession(), 'open work nocap-ai', ctx);
 
     const [link] = commandOutputs(session.entries);
     expect(link?.type).toBe('link');
     if (link?.type === 'link') {
       expect(link.href).toBe(project?.href);
     }
+  });
+
+  test('open opens the URL while keeping its clickable link output', () => {
+    const opened: string[] = [];
+    const session = submit(createSession(), 'open profile github', {
+      ...ctx,
+      openUrl: (href: string) => opened.push(href),
+    });
+
+    const [link] = commandOutputs(session.entries);
+    expect(opened).toEqual([site.contact.github]);
+    expect(link).toMatchObject({ type: 'link', href: site.contact.github });
+  });
+
+  test('open resolves a playground slug to its repository link', () => {
+    const item = playground.groups
+      .flatMap((group) => group.items)
+      .find((entry) => entry.title === 'declic');
+    expect(item).toBeDefined();
+
+    const session = submit(createSession(), 'open playground declic', ctx);
+
+    const [link] = commandOutputs(session.entries);
+    expect(link?.type).toBe('link');
+    if (link?.type === 'link') {
+      expect(link.href).toBe(item?.href);
+    }
+  });
+
+  test('open resolves profile and certification links', () => {
+    const profileSession = submit(createSession(), 'open profile github', ctx);
+    const certSession = submit(createSession(), 'open cert gcsb', ctx);
+
+    const [profileLink] = commandOutputs(profileSession.entries);
+    const [certLink] = commandOutputs(certSession.entries);
+
+    expect(profileLink).toMatchObject({ type: 'link', href: site.contact.github });
+    expect(certLink).toMatchObject({
+      type: 'link',
+      href: 'https://www.skills.google/public_profiles/56da1121-8762-46c4-88d5-f970eb2c172a',
+    });
   });
 
   test('keeps entry ids unique across replay, submit and clear', () => {
@@ -170,8 +216,15 @@ describe('suggest', () => {
     expect(suggest('to')).toEqual(['topology']);
   });
 
-  test('completes arguments for a command that declares them', () => {
-    expect(suggest('open noc')).toEqual(['open nocap-ai']);
+  test('completes open scopes and targets', () => {
+    expect(suggest('open ')).toEqual([
+      'open work',
+      'open playground',
+      'open profile',
+      'open cert',
+    ]);
+    expect(suggest('open work noc')).toEqual(['open work nocap-ai']);
+    expect(suggest('open cert g')).toEqual(['open cert gcsb']);
   });
 
   test('returns nothing for an unknown command name', () => {
