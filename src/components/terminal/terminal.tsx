@@ -58,64 +58,49 @@ export type TerminalBodyProps = HTMLAttributes<HTMLDivElement> & {
 export const TerminalBody = forwardRef<HTMLDivElement, TerminalBodyProps>(
   function TerminalBody({ children, className, revision, ...rest }, ref) {
     const innerRef = useRef<HTMLDivElement>(null);
-    const mounted = useRef(false);
     const followed = useRef(false);
+    // Anchor the reveal delay to the FIRST time the panel enters the viewport,
+    // not to mount: production hydration is fast, so a mount-anchored delay
+    // gets spent while the terminal is still below the fold and the follow
+    // scroll fires instantly when it finally becomes visible.
+    const revealAt = useRef<number | null>(null);
     const reduce = useReducedMotion() ?? false;
     const inView = useInView(innerRef, { once: true, amount: 0.4 });
-    // Waktu mulai delay 1.5 detik; pakai ref agar tidak jadi dependency berubah tiap render.
-    const startedDelayAt = useRef(0);
+    const revealDelay = 1500;
 
-    useEffect(() => {
-      const el = innerRef.current;
-      if (!el) {
-        return;
-      }
-
-      // Mulai timer delay 1.5 detik sekali saja per kunjungan halaman.
-      // Delay ini selalu jalan, terlepas dari followOnEnter, biar user bisa baca
-      // welcome commands sebelum terminal digulir ke bawah.
-      if (!mounted.current) {
-        mounted.current = true;
-        const timeout = setTimeout(() => {
-          el.scrollTop = el.scrollHeight;
-        }, 1500);
-        // catat waktu mulai delay bi effect kedua tahu jeda sudah lewat
-        startedDelayAt.current = performance.now();
-        return () => clearTimeout(timeout);
-      }
-
-      // Setelah jeda 1.5 detik, jangan lagi scroll di sini:
-      // effect kedua (di bawah) akan menangani scroll saat inView terpicu,
-      // asalkan jeda belum pernah dijalankan (followed.current masih false).
-      // Jika jeda sudah lewat (mulai > 1500ms yang lalu), biarkan effect kedua scroll.
-      const delayElapsed = performance.now() - (startedDelayAt.current ?? 0);
-      if (delayElapsed < 1500) {
-        return; // masih dalam jeda, biarkan effect kedua nanti
-      }
-
-      // Setelah jeda, scroll ke bawah (revisit atau skrip panjang tanpa jeda)
-      el.scrollTop = el.scrollHeight;
-    }, [revision]);
-
-    // Satu kali per kunjungan: panel masuk viewport -> scrollTo bottom.
-    // Smooth kecuali pengguna memilih reduced motion (lompat instan).
+    // Once per visit: remember when the panel was first seen. The listing
+    // effect below consumes the delay relative to this moment.
     useEffect(() => {
       if (!inView || followed.current) {
         return;
       }
       followed.current = true;
-      // Jika masih dalam jeda 1.5 detik dari mount (lihat effect di atas),
-      // jangan double-scroll; tunggu effect pertama selesaai.
-      const now = performance.now();
-      const delayStart = startedDelayAt.current ?? 0;
-      if (now - delayStart < 1500) {
+      revealAt.current = performance.now();
+    }, [inView]);
+
+    // Follow new entries. Before the reveal delay elapsed, wait for the
+    // remaining time instead of scrolling; after, jump straight to the tail.
+    useEffect(() => {
+      const el = innerRef.current;
+      if (!el) {
         return;
       }
-      innerRef.current?.scrollTo({
-        top: innerRef.current.scrollHeight,
-        behavior: reduce ? 'auto' : 'smooth',
-      });
-    }, [inView, followed, startedDelayAt, reduce]);
+      const startedAt = revealAt.current;
+      if (startedAt === null) {
+        return; // not seen yet; nothing to reveal or follow
+      }
+      const elapsed = performance.now() - startedAt;
+      if (elapsed < revealDelay) {
+        const timer = setTimeout(() => {
+          el.scrollTo({
+            top: el.scrollHeight,
+            behavior: reduce ? 'auto' : 'smooth',
+          });
+        }, revealDelay - elapsed);
+        return () => clearTimeout(timer);
+      }
+      el.scrollTop = el.scrollHeight;
+    }, [revision, inView, reduce]);
 
     return (
       <div
