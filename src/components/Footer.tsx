@@ -44,9 +44,7 @@ export default function Footer({ githubActivity }: { githubActivity: GithubActiv
                       )}
                     </p>
                     <p className="mt-1 text-sm text-background/60">
-                      {commit.repository} · {commit.date.slice(0, 10)} ·{' '}
-                      {commit.commitCount}{' '}
-                      {commit.commitCount === 1 ? 'commit' : 'commits'}
+                      {commit.repository} · {commit.date.slice(0, 10)} · latest commit
                     </p>
                   </>
                 ) : (

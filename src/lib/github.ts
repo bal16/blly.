@@ -19,7 +19,6 @@ export type GithubCommit = {
   message: string;
   sha: string;
   date: string;
-  commitCount: number;
   url?: string;
 };
 
@@ -62,7 +61,6 @@ export function summarizeGithubEvents(events: GithubEvent[]): GithubCommit | nul
     message: commit.message.split('\n')[0] ?? commit.message,
     sha: commit.sha,
     date,
-    commitCount: commits.length,
   };
 }
 
@@ -109,7 +107,6 @@ async function fetchLatestCommit(event: GithubEvent): Promise<GithubCommit | nul
       message: message.split('\n')[0] ?? message,
       sha,
       date,
-      commitCount: 1,
       url: commit.html_url,
     };
   } catch {

@@ -27,7 +27,6 @@ describe('summarizeGithubEvents', () => {
       message: 'Refine the footer activity signal',
       sha: 'abc123456789',
       date: '2026-11-04T10:00:00Z',
-      commitCount: 1,
     });
   });
 
