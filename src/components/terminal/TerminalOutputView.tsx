@@ -10,7 +10,7 @@ const TONE_CLASSES: Record<NonNullable<TextOutput['tone']>, string> = {
   default: 'text-foreground',
   muted: 'text-muted-foreground',
   error: 'text-destructive',
-  success: 'text-moss dark:text-emerald-400',
+  success: 'text-moss',
 };
 
 type TerminalLinkProps = {

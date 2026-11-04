@@ -41,9 +41,9 @@ export function TerminalHeader({ children, className }: TerminalHeaderProps) {
       )}
     >
       <span aria-hidden="true" className="flex gap-1.5">
-        <span className="size-2.5 rounded-full bg-red-500/70" />
-        <span className="size-2.5 rounded-full bg-yellow-500/70" />
-        <span className="size-2.5 rounded-full bg-green-500/70" />
+        <span className="size-2.5 rounded-full bg-[#f38ba8]/70" />
+        <span className="size-2.5 rounded-full bg-[#f9e2af]/70" />
+        <span className="size-2.5 rounded-full bg-[#a6e3a1]/70" />
       </span>
       <span className="flex-1 text-center text-xs text-muted-foreground">{children}</span>
     </div>
@@ -180,9 +180,5 @@ export function TerminalLine({ children, className, preserve }: TerminalLineProp
 }
 
 export function TerminalPrompt({ className }: { className?: string }) {
-  return (
-    <span className={cn('mr-2 text-moss select-none dark:text-emerald-400', className)}>
-      $
-    </span>
-  );
+  return <span className={cn('mr-2 text-moss select-none', className)}>$</span>;
 }

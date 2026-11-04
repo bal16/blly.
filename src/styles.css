@@ -78,43 +78,42 @@ code {
 }
 
 .dark {
-  /* Dark theme derived from Console as ground, Chalk as text — softer than
-     pure black/white, reducing glare while staying well above WCAG AA. */
-  --background: #0f1b2d;
-  --foreground: #f3f5f7;
-  --card: #172136;
-  --card-foreground: #f3f5f7;
-  --popover: #172136;
-  --popover-foreground: #f3f5f7;
-  --primary: #f3f5f7;
-  --primary-foreground: #0f1b2d;
-  --secondary: #1f2b3f;
-  --secondary-foreground: #f3f5f7;
-  --muted: #1f2b3f;
-  --muted-foreground: #94a3b8;
-  --accent: #1f2b3f;
-  --accent-foreground: #f3f5f7;
-  --destructive: oklch(0.396 0.141 25.723);
-  --destructive-foreground: oklch(0.637 0.237 25.331);
-  --border: #2a3649;
-  --input: #2a3649;
-  --ring: #2f5bea;
-  --chart-1: oklch(0.488 0.243 264.376);
-  --chart-2: oklch(0.696 0.17 162.48);
-  --chart-3: oklch(0.769 0.188 70.08);
-  --chart-4: oklch(0.627 0.265 303.9);
-  --chart-5: oklch(0.645 0.246 16.439);
-  --sidebar: #172136;
-  --sidebar-foreground: #f3f5f7;
-  --sidebar-primary: #2f5bea;
-  --sidebar-primary-foreground: #f3f5f7;
-  --sidebar-accent: #1f2b3f;
-  --sidebar-accent-foreground: #f3f5f7;
-  --sidebar-border: #2a3649;
-  --sidebar-ring: #2f5bea;
+  /* Catppuccin Mocha: warm dark surfaces with soft, high-contrast text. */
+  --background: #1e1e2e;
+  --foreground: #cdd6f4;
+  --card: #181825;
+  --card-foreground: #cdd6f4;
+  --popover: #181825;
+  --popover-foreground: #cdd6f4;
+  --primary: #cba6f7;
+  --primary-foreground: #1e1e2e;
+  --secondary: #313244;
+  --secondary-foreground: #cdd6f4;
+  --muted: #313244;
+  --muted-foreground: #a6adc8;
+  --accent: #313244;
+  --accent-foreground: #cdd6f4;
+  --destructive: #f38ba8;
+  --destructive-foreground: #1e1e2e;
+  --border: #45475a;
+  --input: #45475a;
+  --ring: #89b4fa;
+  --chart-1: #89b4fa;
+  --chart-2: #a6e3a1;
+  --chart-3: #f9e2af;
+  --chart-4: #cba6f7;
+  --chart-5: #f38ba8;
+  --sidebar: #181825;
+  --sidebar-foreground: #cdd6f4;
+  --sidebar-primary: #89b4fa;
+  --sidebar-primary-foreground: #1e1e2e;
+  --sidebar-accent: #313244;
+  --sidebar-accent-foreground: #cdd6f4;
+  --sidebar-border: #45475a;
+  --sidebar-ring: #89b4fa;
 
-  --color-cobalt: #2f5bea;
-  --color-moss: #3f7d5c;
+  --color-cobalt: #89b4fa;
+  --color-moss: #a6e3a1;
 }
 
 @theme inline {

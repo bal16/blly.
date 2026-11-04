@@ -47,7 +47,7 @@ export default function Hero() {
               waveSpeed={0.04}
               waveFrequency={3}
               waveAmplitude={0.3}
-              waveColor="#8b9bb4"
+              waveColor="#89b4fa"
               backgroundColor="transparent"
               colorNum={2}
               pixelSize={4}
