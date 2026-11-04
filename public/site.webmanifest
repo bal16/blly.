@@ -4,8 +4,8 @@
   "description": "Portfolio of Ahmad Hamid Balya — software developer and Cloud & DevOps engineer.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#0f172a",
-  "theme_color": "#0f172a",
+  "background_color": "#1e1e2e",
+  "theme_color": "#1e1e2e",
   "orientation": "portrait-primary",
   "icons": [
     {
