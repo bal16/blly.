@@ -64,6 +64,9 @@ export const TerminalBody = forwardRef<HTMLDivElement, TerminalBodyProps>(
     // gets spent while the terminal is still below the fold and the follow
     // scroll fires instantly when it finally becomes visible.
     const revealAt = useRef<number | null>(null);
+    // True once the reveal scroll actually fired; the restoration guard below
+    // stands down from that moment.
+    const revealDone = useRef(false);
     const reduce = useReducedMotion() ?? false;
     const inView = useInView(innerRef, { once: true, amount: 0.4 });
     const revealDelay = 1500;
@@ -77,6 +80,43 @@ export const TerminalBody = forwardRef<HTMLDivElement, TerminalBodyProps>(
       followed.current = true;
       revealAt.current = performance.now();
     }, [inView]);
+
+    // Chrome restores nested-scroller scroll offsets on cross-document loads
+    // (reload, back/forward) without any user input, which would land this
+    // body at its previous tail before the reveal can play — and SSR renders
+    // a fresh session anyway, so a restored offset never matches the content.
+    // Keep the body at the top until either the user scrolls it or the reveal
+    // itself fires.
+    useEffect(() => {
+      const el = innerRef.current;
+      if (!el) {
+        return;
+      }
+      // Cover restores that landed before this effect attached.
+      if (el.scrollTop > 0) {
+        el.scrollTop = 0;
+      }
+      let acted = false;
+      const markInput = () => {
+        acted = true;
+      };
+      const onScroll = () => {
+        if (!acted && !revealDone.current && el.scrollTop > 0) {
+          el.scrollTop = 0;
+        }
+      };
+      const inputTypes = ['wheel', 'pointerdown', 'keydown', 'touchstart'];
+      for (const type of inputTypes) {
+        window.addEventListener(type, markInput, { capture: true, passive: true });
+      }
+      el.addEventListener('scroll', onScroll, { passive: true });
+      return () => {
+        el.removeEventListener('scroll', onScroll);
+        for (const type of inputTypes) {
+          window.removeEventListener(type, markInput, { capture: true });
+        }
+      };
+    }, []);
 
     // Follow new entries. Before the reveal delay elapsed, wait for the
     // remaining time instead of scrolling; after, jump straight to the tail.
@@ -92,6 +132,7 @@ export const TerminalBody = forwardRef<HTMLDivElement, TerminalBodyProps>(
       const elapsed = performance.now() - startedAt;
       if (elapsed < revealDelay) {
         const timer = setTimeout(() => {
+          revealDone.current = true;
           el.scrollTo({
             top: el.scrollHeight,
             behavior: reduce ? 'auto' : 'smooth',
@@ -99,6 +140,7 @@ export const TerminalBody = forwardRef<HTMLDivElement, TerminalBodyProps>(
         }, revealDelay - elapsed);
         return () => clearTimeout(timer);
       }
+      revealDone.current = true;
       el.scrollTop = el.scrollHeight;
     }, [revision, inView, reduce]);
 
