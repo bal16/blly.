@@ -19,11 +19,9 @@ export default function Footer({ githubActivity }: { githubActivity: GithubActiv
   return (
     <footer className="mt-20 w-full bg-foreground px-6 py-12 text-background sm:px-10 sm:py-16">
       <div className="mx-auto w-full max-w-7xl">
-        <div className="grid gap-8 border-b border-background/20 pb-10 lg:grid-cols-[minmax(0,1.4fr)_minmax(18rem,1fr)] lg:items-end lg:gap-16">
+        <div className="grid gap-8 pb-10 lg:grid-cols-[minmax(0,1.4fr)_minmax(18rem,1fr)] lg:items-end lg:gap-16">
           <div>
-            <p className="text-xs font-semibold tracking-[0.18em] text-background/60 uppercase">
-              {'GitHub activity'}
-            </p>
+            <p className="text-sm text-background/60">{'Latest public commit.'}</p>
             <div className="mt-4 flex items-start gap-3">
               <RiGitCommitLine aria-hidden="true" className="mt-1 size-5 shrink-0" />
               <div className="min-w-0">

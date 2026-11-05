@@ -17,6 +17,7 @@ export type TerminalProps = {
 export function Terminal({ children, className }: TerminalProps) {
   return (
     <div
+      data-ui
       className={cn(
         'flex flex-col overflow-hidden rounded-2xl border border-border bg-background font-mono text-xs sm:text-sm',
         className,
