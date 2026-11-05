@@ -4,15 +4,17 @@ export type TopologyDiagram = {
 };
 
 export const NOCAP_TOPOLOGY_DIAGRAM = [
-  '┌─────────────────┐     ┌─────────────────┐     ┌──────────────────┐',
-  '│  Next.js        │────▶│  Elysia + Bun   │────▶│  FastAPI         │',
-  '│  Frontend       │     │  API            │     │  ML service      │',
-  '└─────────────────┘     └────────┬────────┘     └──────────────────┘',
-  '                                 │',
-  '                        ┌────────▼────────┐',
-  '                        │  Supabase       │',
-  '                        │  (Postgres, S3) │',
-  '                        └─────────────────┘',
+  '┌─────────────────┐   presign API   ┌─────────────────┐   analyze    ┌──────────────────┐',
+  '│  Next.js        │◀───────────────▶│  Elysia + Bun   │─────────────▶│  FastAPI         │',
+  '│  Frontend       │    analytics    │  API Gateway    │◀─────────────│  ML Service      │',
+  '└────────┬────────┘                 └────────┬────────┘  prediction  └──────────────────┘',
+  '         │                                   │',
+  '         │ direct S3 PUT                     │ metadata',
+  '         ▼                                   ▼',
+  '┌─────────────────┐                 ┌─────────────────┐',
+  '│   Supabase S3   │◀─ reads image ──│    Supabase     │',
+  '│(Storage Bucket) │                 │   (Postgres)    │',
+  '└─────────────────┘                 └─────────────────┘',
   '',
   'NoCap.AI — social-media post analytics for small businesses.',
 ];
@@ -20,18 +22,18 @@ export const NOCAP_TOPOLOGY_DIAGRAM = [
 export const NOCAP_TOPOLOGY_MOBILE_DIAGRAM = [
   '┌─────────────────────────┐',
   '│ Next.js Frontend        │',
-  '└────────────┬────────────┘',
-  '             │ HTTP req',
-  '┌────────────▼────────────┐',
-  '│ Elysia + Bun API        │',
   '└─────┬─────────────┬─────┘',
-  '      │ DB / S3     │ ML infer',
-  '┌─────▼───────┐┌────▼───────┐',
-  '│ Supabase    ││  FastAPI   │',
-  '│(Postgres,S3)││(ML service)│',
-  '└─────────────┘└────────────┘',
+  '      │ 1. presign  │ 2. direct PUT',
+  '┌─────▼───────┐ ┌───▼───────┐',
+  '│ Elysia API  │ │Supabase S3│',
+  '└──┬────────┬─┘ │ (Storage) │',
+  '   │ DB     │   └───────────┘',
+  '   │        │ ML infer',
+  '┌──▼───┐ ┌──▼─────────┐',
+  '│Postgr│ │FastAPI (ML)│',
+  '└──────┘ └────────────┘',
   '',
-  'NoCap.AI — social analytics for SMB.',
+  'NoCap.AI — social analytics for SMBs.',
 ];
 
 export const BEATWELL_TOPOLOGY_DIAGRAM = [
@@ -83,6 +85,81 @@ export const BEATWELL_TOPOLOGY_MOBILE_DIAGRAM = [
   'BeatWell — early CHD risk prediction on GCP.',
 ];
 
+export const SPK_GIS_TOPOLOGY_DIAGRAM = [
+  '┌─────────────────────┐       HTTP / REST        ┌─────────────────────┐',
+  '│  Next.js Frontend   │─────────────────────────▶│  NestJS API         │',
+  '│  + MapLibre (GIS)   │◀─────────────────────────│  (SAW scoring core) │',
+  '└─────────────────────┘   scored alternatives    └──────────┬──────────┘',
+  '                                                            │ Prisma ORM',
+  '                                                   ┌────────▼──────────┐',
+  '                                                   │  Postgres DB      │',
+  '                                                   │  (spatial & eval) │',
+  '                                                   └───────────────────┘',
+  '',
+  'SPK GIS — building-maintenance DSS with SAW scoring on an interactive GIS map.',
+];
+
+export const SPK_GIS_TOPOLOGY_MOBILE_DIAGRAM = [
+  '┌─────────────────────────┐',
+  '│ Next.js + MapLibre      │',
+  '│ (Interactive GIS map)   │',
+  '└────────────┬────────────┘',
+  '             │ HTTP (geo + criteria)',
+  '┌────────────▼────────────┐',
+  '│ NestJS API              │',
+  '│ (SAW scoring engine)    │',
+  '└────────────┬────────────┘',
+  '             │ Prisma ORM',
+  '┌────────────▼────────────┐',
+  '│ Postgres Database       │',
+  '│ (spatial & alternatives)│',
+  '└─────────────────────────┘',
+  '',
+  'SPK GIS — building DSS with SAW on GIS.',
+];
+
+export const DECLIC_TOPOLOGY_DIAGRAM = [
+  '┌─────────────────┐       1. presigned URL API       ┌─────────────────┐',
+  '│ TanStack Start  │◀─────────────────────────────────▶│   NestJS API    │',
+  '│ (Web Frontend)  │           exhibitions            │ (Gallery Core)  │',
+  '└────────┬────────┘                                  └────────┬────────┘',
+  '         │ 2. direct upload                                   │ 3. dispatch job',
+  '         │    (presigned PUT)                                 ▼',
+  '         ▼                                           ┌─────────────────┐',
+  '┌─────────────────┐    4. fetch, thumb & blurhash    │  Image Worker   │',
+  '│   S3 Storage    │◀─────────────────────────────────┤ (Sharp Engine)  │',
+  '│ (Photos & CDN)  │    5. upload thumbnail           └────────┬────────┘',
+  '└─────────────────┘                                           │ 6. save metadata',
+  '         ▲                                                    │    (blurhash)',
+  '         │                                                    ▼',
+  '         └──────────── reads photos with blurhash ───┌─────────────────┐',
+  '                                                     │    Postgres     │',
+  '                                                     │  (Exhibitions)  │',
+  '                                                     └─────────────────┘',
+  '',
+  'declic — photo-exhibition and gallery platform for photography communities.',
+];
+
+export const DECLIC_TOPOLOGY_MOBILE_DIAGRAM = [
+  '┌─────────────────────────┐',
+  '│ TanStack Start Frontend │',
+  '└─────┬─────────────┬─────┘',
+  '      │ 1. presign  │ 2. direct PUT',
+  '┌─────▼───────┐ ┌───▼───────┐',
+  '│ NestJS API  │ │S3 Storage │',
+  '└─────┬───────┘ │(Photos)   │',
+  '      │ 3. job  └───▲───────┘',
+  '┌─────▼───────┐     │ 4. thumb',
+  '│Image Worker │─────┘',
+  '│(Blurhash)   │─────┐ 5. meta',
+  '└─────────────┘     ▼',
+  '             ┌─────────────┐',
+  '             │ Postgres DB │',
+  '             └─────────────┘',
+  '',
+  'declic — photo-exhibition & gallery platform.',
+];
+
 export const TOPOLOGY_DIAGRAMS: Record<string, TopologyDiagram> = {
   nocap: {
     desktop: NOCAP_TOPOLOGY_DIAGRAM,
@@ -91,5 +168,17 @@ export const TOPOLOGY_DIAGRAMS: Record<string, TopologyDiagram> = {
   beatwell: {
     desktop: BEATWELL_TOPOLOGY_DIAGRAM,
     mobile: BEATWELL_TOPOLOGY_MOBILE_DIAGRAM,
+  },
+  spk: {
+    desktop: SPK_GIS_TOPOLOGY_DIAGRAM,
+    mobile: SPK_GIS_TOPOLOGY_MOBILE_DIAGRAM,
+  },
+  'spk-gis': {
+    desktop: SPK_GIS_TOPOLOGY_DIAGRAM,
+    mobile: SPK_GIS_TOPOLOGY_MOBILE_DIAGRAM,
+  },
+  declic: {
+    desktop: DECLIC_TOPOLOGY_DIAGRAM,
+    mobile: DECLIC_TOPOLOGY_MOBILE_DIAGRAM,
   },
 };

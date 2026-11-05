@@ -197,19 +197,21 @@ describe('submit', () => {
   });
 
   test('topology outputs desktop and mobile-responsive diagram lines', () => {
-    const session = submit(createSession(), 'topology beatwell', ctx);
-    const [output] = commandOutputs(session.entries);
+    for (const target of ['beatwell', 'nocap', 'spk', 'declic']) {
+      const session = submit(createSession(), `topology ${target}`, ctx);
+      const [output] = commandOutputs(session.entries);
 
-    expect(output?.type).toBe('text');
-    if (output?.type === 'text') {
-      expect(output.preserve).toBe(true);
-      expect(output.lines.length).toBeGreaterThan(0);
-      expect(output.mobileLines).toBeDefined();
-      expect(output.mobileLines?.length).toBeGreaterThan(0);
+      expect(output?.type).toBe('text');
+      if (output?.type === 'text') {
+        expect(output.preserve).toBe(true);
+        expect(output.lines.length).toBeGreaterThan(0);
+        expect(output.mobileLines).toBeDefined();
+        expect(output.mobileLines?.length).toBeGreaterThan(0);
 
-      // Mobile diagram must not exceed 45 chars per line to prevent horizontal scroll on phone screens
-      for (const line of output.mobileLines ?? []) {
-        expect(line.length).toBeLessThanOrEqual(45);
+        // Mobile diagram must not exceed 45 chars per line to prevent horizontal scroll on phone screens
+        for (const line of output.mobileLines ?? []) {
+          expect(line.length).toBeLessThanOrEqual(45);
+        }
       }
     }
   });
