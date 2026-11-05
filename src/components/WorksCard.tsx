@@ -17,6 +17,7 @@ export type WorkCardProps = {
   href?: string;
   /** Screenshot of the work; cards without a thumbnail rest on the skeleton. */
   thumbnail: string;
+  thumbnailFit?: 'cover' | 'contain';
   open: boolean;
   onSelect: () => void;
   onArrow: (step: 1 | -1) => void;
@@ -45,6 +46,7 @@ export function WorkCard({
   tags,
   href,
   thumbnail,
+  thumbnailFit = 'cover',
   open,
   onSelect,
   onArrow,
@@ -74,7 +76,12 @@ export function WorkCard({
               alt=""
               loading="lazy"
               onError={() => setShotFailed(true)}
-              className="absolute inset-0 h-full w-full object-cover"
+              className={cn(
+                'absolute inset-0 h-full w-full',
+                thumbnailFit === 'contain'
+                  ? 'bg-accent object-contain p-2'
+                  : 'object-cover',
+              )}
             />
           </div>
         ) : (

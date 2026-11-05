@@ -6,6 +6,7 @@ export type Project = {
   opsNote?: string;
   tags: string[];
   thumbnail: string;
+  thumbnailFit?: 'cover' | 'contain';
   href?: string;
 };
 
@@ -49,6 +50,7 @@ export const projects: Project[] = [
       'Kotlin',
     ],
     thumbnail: '/shots/beatwell.webp',
+    thumbnailFit: 'contain',
     href: 'https://github.com/alif40550/BeatWell',
   },
   {

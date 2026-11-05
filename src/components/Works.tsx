@@ -126,6 +126,7 @@ export default function Works() {
                   tags={project.tags}
                   href={project.href}
                   thumbnail={project.thumbnail}
+                  thumbnailFit={project.thumbnailFit}
                   open={openIndex === index}
                   onSelect={() => select(index)}
                   onArrow={(step) => move(index, step)}
