@@ -100,7 +100,7 @@ export default function PlaygroundTeaser() {
               </div>
             </fieldset>
 
-            <div className="mt-4 max-w-full pr-1 lg:max-h-[22rem] lg:scrollbar-thin lg:overflow-y-auto">
+            <div className="mt-4 max-w-full pr-1 lg:max-h-88 lg:scrollbar-thin lg:overflow-y-auto">
               {groups.map((group, groupIndex) => (
                 <div key={group.label} className="mt-5 first:mt-0">
                   <h3 className="text-sm font-medium text-muted-foreground">
