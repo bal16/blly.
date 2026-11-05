@@ -36,6 +36,13 @@ export const playground: Playground = {
           tags: ['TanStack Start', 'NestJS', 'S3'],
           href: 'https://github.com/bal16/declic-web',
         },
+        {
+          title: 'mysc',
+          description:
+            'A fast, responsive score counter for badminton and other short games, built with React, Vite, and Tailwind CSS.',
+          tags: ['React', 'Vite', 'Tailwind CSS'],
+          href: 'https://mysc.vercel.app',
+        },
       ],
     },
     {
@@ -46,7 +53,7 @@ export const playground: Playground = {
           description:
             'Learning Vue templating through Nuxt — a small content-driven site built with Nuxt Content, deployed on Vercel.',
           tags: ['Nuxt', 'Vue', 'markdown'],
-          href: 'https://github.com/bal16/markcache',
+          href: 'https://markcache.vercel.app',
         },
         {
           title: 'ariadm',
