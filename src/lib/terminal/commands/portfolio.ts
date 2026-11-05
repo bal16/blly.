@@ -3,7 +3,7 @@ import { projects } from '#/data/projects';
 import { site } from '#/data/site';
 import { skills } from '#/data/skills';
 
-import { TOPOLOGY_DIAGRAMS } from '../topologyDiagram';
+import { TOPOLOGY_ALIASES, TOPOLOGY_DIAGRAMS } from '../topologyDiagram';
 import { err, text } from './helpers';
 
 import type {
@@ -225,7 +225,8 @@ const topologyCommand: CommandDefinition = {
   description: 'Architecture diagram',
   usage: 'topology [project]',
   execute: (args) => {
-    const [target] = args.map((arg) => arg.toLowerCase());
+    const [rawTarget = ''] = args.map((arg) => arg.toLowerCase());
+    const target = TOPOLOGY_ALIASES[rawTarget] ?? rawTarget;
     const available = Object.keys(TOPOLOGY_DIAGRAMS).join(', ');
 
     if (!target) {

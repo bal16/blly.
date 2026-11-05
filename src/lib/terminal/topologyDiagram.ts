@@ -173,12 +173,13 @@ export const TOPOLOGY_DIAGRAMS: Record<string, TopologyDiagram> = {
     desktop: SPK_GIS_TOPOLOGY_DIAGRAM,
     mobile: SPK_GIS_TOPOLOGY_MOBILE_DIAGRAM,
   },
-  'spk-gis': {
-    desktop: SPK_GIS_TOPOLOGY_DIAGRAM,
-    mobile: SPK_GIS_TOPOLOGY_MOBILE_DIAGRAM,
-  },
   declic: {
     desktop: DECLIC_TOPOLOGY_DIAGRAM,
     mobile: DECLIC_TOPOLOGY_MOBILE_DIAGRAM,
   },
+};
+
+export const TOPOLOGY_ALIASES: Record<string, string> = {
+  'spk-gis': 'spk',
+  'nocap-ai': 'nocap',
 };

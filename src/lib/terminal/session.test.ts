@@ -216,6 +216,24 @@ describe('submit', () => {
     }
   });
 
+  test('topology resolves project aliases transparently', () => {
+    const spkCanonical = submit(createSession(), 'topology spk', ctx);
+    const spkAlias = submit(createSession(), 'topology spk-gis', ctx);
+
+    const [canonOutput] = commandOutputs(spkCanonical.entries);
+    const [aliasOutput] = commandOutputs(spkAlias.entries);
+
+    expect(aliasOutput).toEqual(canonOutput);
+
+    const nocapCanonical = submit(createSession(), 'topology nocap', ctx);
+    const nocapAlias = submit(createSession(), 'topology nocap-ai', ctx);
+
+    const [nocapCanonOutput] = commandOutputs(nocapCanonical.entries);
+    const [nocapAliasOutput] = commandOutputs(nocapAlias.entries);
+
+    expect(nocapAliasOutput).toEqual(nocapCanonOutput);
+  });
+
   test('keeps entry ids unique across replay, submit and clear', () => {
     const replayed = createSession({ script: ['help', 'about'], ctx });
     const afterSubmit = submit(replayed, 'skills', ctx);
@@ -236,6 +254,16 @@ describe('submit', () => {
 describe('suggest', () => {
   test('completes command names', () => {
     expect(suggest('to')).toEqual(['topology']);
+  });
+
+  test('completes topology targets without duplicate aliases', () => {
+    expect(suggest('topology s')).toEqual(['topology spk']);
+    expect(suggest('topology ')).toEqual([
+      'topology nocap',
+      'topology beatwell',
+      'topology spk',
+      'topology declic',
+    ]);
   });
 
   test('completes open scopes and targets', () => {
