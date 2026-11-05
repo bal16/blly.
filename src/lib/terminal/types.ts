@@ -1,6 +1,7 @@
 export type TextOutput = {
   type: 'text';
   lines: string[];
+  mobileLines?: string[];
   tone?: 'default' | 'muted' | 'error' | 'success';
   preserve?: boolean;
 };

@@ -237,7 +237,7 @@ const topologyCommand: CommandDefinition = {
       return err(`No diagram for "${target}". Available: ${available}`);
     }
 
-    return text(diagram, 'default', true);
+    return text(diagram.desktop, 'default', true, diagram.mobile);
   },
   complete: (sub) =>
     Object.keys(TOPOLOGY_DIAGRAMS).filter((option) => option.startsWith(sub)),

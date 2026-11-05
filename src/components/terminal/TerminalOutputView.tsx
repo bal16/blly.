@@ -53,16 +53,28 @@ export function OutputView({ output }: { output: TerminalOutput }) {
     case 'text': {
       const toneClass = TONE_CLASSES[output.tone ?? 'default'];
 
+      const renderLines = (lines: string[]) =>
+        lines.map((line, index) => {
+          const suffix = lines.lastIndexOf(line) === index ? '' : `-${index}`;
+          return (
+            <TerminalLine key={`${line}${suffix}`} preserve={output.preserve}>
+              {line || '\u00A0'}
+            </TerminalLine>
+          );
+        });
+
+      if (output.mobileLines) {
+        return (
+          <div className={cn(output.preserve ? 'space-y-0' : 'space-y-0.5', toneClass)}>
+            <div className="hidden sm:block">{renderLines(output.lines)}</div>
+            <div className="block sm:hidden">{renderLines(output.mobileLines)}</div>
+          </div>
+        );
+      }
+
       return (
         <div className={cn(output.preserve ? 'space-y-0' : 'space-y-0.5', toneClass)}>
-          {output.lines.map((line, index) => {
-            const suffix = output.lines.lastIndexOf(line) === index ? '' : `-${index}`;
-            return (
-              <TerminalLine key={`${line}${suffix}`} preserve={output.preserve}>
-                {line || '\u00A0'}
-              </TerminalLine>
-            );
-          })}
+          {renderLines(output.lines)}
         </div>
       );
     }

@@ -143,13 +143,14 @@ describe('submit', () => {
     // reordered projects array does not silently break this assertion.
     const project = projects.find((item) => item.title === 'NoCap.AI');
     expect(project).toBeDefined();
+    expect(project?.href).toBeDefined();
 
     const session = submit(createSession(), 'open work nocap-ai', ctx);
 
     const [link] = commandOutputs(session.entries);
     expect(link?.type).toBe('link');
     if (link?.type === 'link') {
-      expect(link.href).toBe(project?.href);
+      expect(link.href).toBe(project!.href!);
     }
   });
 
@@ -170,13 +171,14 @@ describe('submit', () => {
       .flatMap((group) => group.items)
       .find((entry) => entry.title === 'declic');
     expect(item).toBeDefined();
+    expect(item?.href).toBeDefined();
 
     const session = submit(createSession(), 'open playground declic', ctx);
 
     const [link] = commandOutputs(session.entries);
     expect(link?.type).toBe('link');
     if (link?.type === 'link') {
-      expect(link.href).toBe(item?.href);
+      expect(link.href).toBe(item!.href!);
     }
   });
 
@@ -192,6 +194,24 @@ describe('submit', () => {
       type: 'link',
       href: 'https://www.skills.google/public_profiles/56da1121-8762-46c4-88d5-f970eb2c172a',
     });
+  });
+
+  test('topology outputs desktop and mobile-responsive diagram lines', () => {
+    const session = submit(createSession(), 'topology beatwell', ctx);
+    const [output] = commandOutputs(session.entries);
+
+    expect(output?.type).toBe('text');
+    if (output?.type === 'text') {
+      expect(output.preserve).toBe(true);
+      expect(output.lines.length).toBeGreaterThan(0);
+      expect(output.mobileLines).toBeDefined();
+      expect(output.mobileLines?.length).toBeGreaterThan(0);
+
+      // Mobile diagram must not exceed 45 chars per line to prevent horizontal scroll on phone screens
+      for (const line of output.mobileLines ?? []) {
+        expect(line.length).toBeLessThanOrEqual(45);
+      }
+    }
   });
 
   test('keeps entry ids unique across replay, submit and clear', () => {
