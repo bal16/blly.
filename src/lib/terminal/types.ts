@@ -36,7 +36,7 @@ export type TerminalOutput =
   | ClearOutput;
 
 export type CommandContext = {
-  setTheme: (theme: 'light' | 'dark' | 'system') => void;
+  setTheme: (theme: 'light' | 'dark') => void;
   openUrl: (href: string) => void;
   /** Empty during server render; only `neofetch` reads it. */
   userAgent: string;

@@ -5,7 +5,7 @@ import { err, text } from './helpers';
 
 import type { CommandDefinition, LinkItem } from '../types';
 
-const THEME_MODES = ['light', 'dark', 'system'] as const;
+const THEME_MODES = ['light', 'dark'] as const;
 
 export function createHelpCommand(
   getCommandList: () => CommandDefinition[],
@@ -24,14 +24,14 @@ export function createHelpCommand(
 
 const themeCommand: CommandDefinition = {
   name: 'theme',
-  description: 'light | dark | system',
+  description: 'light | dark',
   usage: 'theme <mode>',
   effects: true,
   execute: (args, ctx) => {
     const mode = args[0]?.toLowerCase();
 
     if (!mode || !THEME_MODES.includes(mode as (typeof THEME_MODES)[number])) {
-      return err('Usage: theme <light|dark|system>');
+      return err('Usage: theme <light|dark>');
     }
 
     ctx.setTheme(mode as (typeof THEME_MODES)[number]);
