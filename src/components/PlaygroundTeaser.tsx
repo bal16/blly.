@@ -1,4 +1,4 @@
-import { RiArrowRightUpLine } from '@remixicon/react';
+import { RiExternalLinkLine, RiGithubFill } from '@remixicon/react';
 import { m, useReducedMotion } from 'motion/react';
 import { useState } from 'react';
 
@@ -11,15 +11,20 @@ const ALL = 'all';
 const FILTERS = [ALL, ...playground.groups.map((group) => group.label)];
 
 function ExperimentRow({ item }: { item: PlaygroundItem }) {
+  const isDemo = item.hrefKind === 'demo';
   const body = (
     <>
       <div className="flex items-start justify-between gap-3">
         <h4 className="text-base font-semibold text-foreground">{item.title}</h4>
         {item.href ? (
-          <RiArrowRightUpLine
-            aria-hidden="true"
-            className="size-4 shrink-0 text-muted-foreground transition-colors group-hover:text-foreground"
-          />
+          <span className="inline-flex shrink-0 items-center gap-1.5 text-xs font-medium text-muted-foreground transition-colors group-hover:text-foreground">
+            {isDemo ? 'Live demo' : 'Source'}
+            {isDemo ? (
+              <RiExternalLinkLine aria-hidden="true" className="size-4" />
+            ) : (
+              <RiGithubFill aria-hidden="true" className="size-4" />
+            )}
+          </span>
         ) : null}
       </div>
       <p className="mt-0.5 text-base text-muted-foreground">{item.description}</p>

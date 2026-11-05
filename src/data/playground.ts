@@ -4,6 +4,7 @@ export type PlaygroundItem = {
   role?: string;
   tags: string[];
   href?: string;
+  hrefKind?: 'demo' | 'source';
 };
 
 export type PlaygroundGroup = {
@@ -35,6 +36,7 @@ export const playground: Playground = {
             'TanStack Start frontend, NestJS API, an image-processing worker, and S3 storage.',
           tags: ['TanStack Start', 'NestJS', 'S3'],
           href: 'https://github.com/bal16/declic-web',
+          hrefKind: 'source',
         },
         {
           title: 'mysc',
@@ -42,6 +44,7 @@ export const playground: Playground = {
             'A fast, responsive score counter for badminton and other short games, built with React, Vite, and Tailwind CSS.',
           tags: ['React', 'Vite', 'Tailwind CSS'],
           href: 'https://mysc.vercel.app',
+          hrefKind: 'demo',
         },
       ],
     },
@@ -54,6 +57,7 @@ export const playground: Playground = {
             'Learning Vue templating through Nuxt — a small content-driven site built with Nuxt Content, deployed on Vercel.',
           tags: ['Nuxt', 'Vue', 'markdown'],
           href: 'https://markcache.vercel.app',
+          hrefKind: 'demo',
         },
         {
           title: 'ariadm',
@@ -61,6 +65,7 @@ export const playground: Playground = {
             'Learning Go and desktop apps with Wails — a Go core wired to a web-technology UI.',
           tags: ['Go', 'Wails', 'SQLite', 'SolidJS', 'TailwindCSS'],
           href: 'https://github.com/bal16/ariadm',
+          hrefKind: 'source',
         },
         {
           title: 'malash',
@@ -68,6 +73,7 @@ export const playground: Playground = {
             'A tiny web extension that auto-scrolls any page, built with TypeScript and Vite.',
           tags: ['SolidJS', 'TypeScript', 'Web extension', 'Vite', 'TailwindCSS'],
           href: 'https://github.com/bal16/malash',
+          hrefKind: 'source',
         },
       ],
     },
@@ -88,6 +94,7 @@ export const playground: Playground = {
             'Pillow',
           ],
           href: 'https://github.com/bal16/Wave-MusicPlayer',
+          hrefKind: 'source',
         },
         {
           title: 'manganDa',
@@ -105,6 +112,7 @@ export const playground: Playground = {
             'TailwindCSS',
           ],
           href: 'https://github.com/bal16/manganDa',
+          hrefKind: 'source',
         },
       ],
     },
