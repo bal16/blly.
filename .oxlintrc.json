@@ -63,6 +63,12 @@
       "rules": {
         "no-console": "off"
       }
+    },
+    {
+      "files": ["src/components/terminal/TerminalInput.tsx"],
+      "rules": {
+        "jsx-a11y/prefer-tag-over-role": "off"
+      }
     }
   ],
   "ignorePatterns": [

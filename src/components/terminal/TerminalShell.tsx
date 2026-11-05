@@ -62,8 +62,8 @@ export function TerminalShell({ script = [], className }: TerminalShellProps) {
 
       <div className="flex items-center justify-between gap-3 border-t border-border px-4 py-2">
         <p className="hidden text-xs text-muted-foreground sm:block">
-          Type <Kbd>help</Kbd> · <Kbd>Tab</Kbd> to complete · <Kbd>↑</Kbd> <Kbd>↓</Kbd>{' '}
-          for history
+          Type <Kbd>help</Kbd> · <Kbd>Tab</Kbd> complete · <Kbd>→</Kbd> accept ·{' '}
+          <Kbd>↑</Kbd> <Kbd>↓</Kbd> history
         </p>
         <fieldset className="min-w-0 sm:hidden">
           <legend className="sr-only">Quick commands</legend>

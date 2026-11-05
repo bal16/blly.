@@ -128,8 +128,17 @@ const openCommand: CommandDefinition = {
     return err(`Target "${target}" not found. Available: ${available}`);
   },
   complete: (sub) => {
-    const [scope = '', target = ''] = sub.trimStart().split(/\s+/);
-    if (!sub.includes(' ')) {
+    const trimmed = sub.trimStart();
+    const parts = trimmed.split(/\s+/).filter(Boolean);
+
+    // Both arguments are in place (`open work nocap-ai `): nothing left to
+    // complete. A trailing space means a third, empty token.
+    if (parts.length > 2 || (parts.length === 2 && /\s$/.test(trimmed))) {
+      return [];
+    }
+
+    const [scope = '', target = ''] = parts;
+    if (!trimmed.includes(' ')) {
       return OPEN_SCOPES.filter((item) => item.startsWith(scope)).map((item) => item);
     }
     if (!OPEN_SCOPES.includes(scope as OpenScope)) {

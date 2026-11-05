@@ -230,4 +230,8 @@ describe('suggest', () => {
   test('returns nothing for an unknown command name', () => {
     expect(suggest('nope ')).toEqual([]);
   });
+
+  test('returns nothing once both open arguments are complete', () => {
+    expect(suggest('open work nocap-ai ')).toEqual([]);
+  });
 });
