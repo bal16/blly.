@@ -2,6 +2,7 @@ import { describe, expect, test } from 'bun:test';
 
 import {
   acceptFirstWord,
+  describeSuggestion,
   getAutosuggestion,
   getCompletion,
   longestCommonPrefix,
@@ -64,5 +65,19 @@ describe('getAutosuggestion', () => {
 describe('acceptFirstWord', () => {
   test('accepts only the first suggested word', () => {
     expect(acceptFirstWord('open w', 'open work nocap-ai')).toBe('open work ');
+  });
+});
+
+describe('describeSuggestion', () => {
+  test('resolves a full line back to its command description', () => {
+    expect(describeSuggestion('topology nocap')).toBe('Architecture diagram');
+  });
+
+  test('hides easter-egg commands from the menu', () => {
+    expect(describeSuggestion('sudo hire-me')).toBeUndefined();
+  });
+
+  test('has nothing for an unknown command', () => {
+    expect(describeSuggestion('nope')).toBeUndefined();
   });
 });

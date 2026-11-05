@@ -1,5 +1,6 @@
 import { useEffect, useId, useRef, useState } from 'react';
 
+import { describeSuggestion } from '#/lib/terminal';
 import { cn } from '#/lib/utils';
 
 import { TerminalPrompt } from './terminal';
@@ -38,6 +39,11 @@ export function TerminalInput({
   const activeOptionRef = useRef<HTMLDivElement | null>(null);
   const activeIndex = menu?.index ?? -1;
 
+  // Show per-candidate descriptions only when they differ; every `open work …`
+  // target shares one description, so it would just repeat four times.
+  const showDescriptions =
+    menu !== null && new Set(menu.matches.map(describeSuggestion)).size > 1;
+
   // Keep the highlighted candidate visible while Tab cycles through the list.
   useEffect(
     function followHighlight() {
@@ -58,7 +64,18 @@ export function TerminalInput({
             style={{ transform: `translateX(-${scrollLeft}px)` }}
           >
             <span className="invisible">{value}</span>
-            <span>{ghost.suffix}</span>
+            {/* Tap target so touch users can accept the suggestion: Tab is
+                rarely available on a virtual keyboard. */}
+            <span
+              className="pointer-events-auto cursor-pointer"
+              onPointerDown={(event) => {
+                event.preventDefault();
+                inputRef.current?.focus();
+                setInput(ghost.value);
+              }}
+            >
+              {ghost.suffix}
+            </span>
           </div>
         ) : null}
 
@@ -130,12 +147,19 @@ export function TerminalInput({
                       }}
                       onPointerMove={() => highlightMenu(index)}
                       className={cn(
-                        'cursor-pointer rounded px-2 py-1',
+                        'flex cursor-pointer items-center gap-1 rounded px-2 py-1',
                         active ? 'bg-muted text-foreground' : 'text-muted-foreground',
                       )}
                     >
-                      <span className="text-muted-foreground">{typed}</span>
-                      <span>{item.slice(typed.length)}</span>
+                      <span className="min-w-0 truncate">
+                        <span className="text-muted-foreground">{typed}</span>
+                        <span>{item.slice(typed.length)}</span>
+                      </span>
+                      {showDescriptions ? (
+                        <span className="ml-auto hidden truncate pl-3 text-[10px] text-muted-foreground/90 sm:inline">
+                          {describeSuggestion(item)}
+                        </span>
+                      ) : null}
                     </div>
                   );
                 })

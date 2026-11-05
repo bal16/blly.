@@ -1,4 +1,4 @@
-import { suggest } from './commands';
+import { findCommand, parseCommand, suggest } from './commands';
 
 export type Autosuggestion = {
   /** Full line used when the suggestion is accepted. */
@@ -89,4 +89,14 @@ export function acceptFirstWord(value: string, suggestion: string): string {
   const rest = suggestion.slice(value.length);
   const word = rest.match(/^\S+\s*/);
   return word ? `${value}${word[0]}` : suggestion;
+}
+
+/** Description shown next to a menu candidate; hidden for easter eggs. */
+export function describeSuggestion(value: string): string | undefined {
+  const { name } = parseCommand(value);
+  const command = findCommand(name);
+  if (!command || command.hidden) {
+    return undefined;
+  }
+  return command.description;
 }

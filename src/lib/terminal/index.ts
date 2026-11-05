@@ -1,6 +1,7 @@
 export { COMMAND_LIST, findCommand, parseCommand, runCommand, suggest } from './commands';
 export {
   acceptFirstWord,
+  describeSuggestion,
   getAutosuggestion,
   getCompletion,
   longestCommonPrefix,
