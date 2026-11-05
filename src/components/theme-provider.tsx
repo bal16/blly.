@@ -7,7 +7,7 @@ import {
   useSyncExternalStore,
 } from 'react';
 
-export type Theme = 'dark' | 'light' | 'system';
+export type Theme = 'dark' | 'light';
 
 type ThemeProviderProps = {
   children: React.ReactNode;
@@ -48,15 +48,15 @@ function subscribeToTheme(storageKey: string, onStoreChange: () => void) {
 }
 
 function isTheme(value: string | null): value is Theme {
-  return value === 'light' || value === 'dark' || value === 'system';
+  return value === 'light' || value === 'dark';
 }
 
 function readStoredTheme(storageKey: string, defaultTheme: Theme): Theme {
   const stored = window.localStorage.getItem(storageKey);
 
-  // "auto" was the value used before switching to the shadcn "system" naming.
-  if (stored === 'auto') {
-    return 'system';
+  // Legacy automatic modes intentionally collapse to the dark default.
+  if (stored === 'auto' || stored === 'system') {
+    return 'dark';
   }
 
   return isTheme(stored) ? stored : defaultTheme;
@@ -69,7 +69,7 @@ function getThemeScript(storageKey: string, defaultTheme: Theme) {
   const key = JSON.stringify(storageKey);
   const fallback = JSON.stringify(defaultTheme);
 
-  return `(function(){try{var t=localStorage.getItem(${key});if(t==='auto'){t='system'}if(t!=='light'&&t!=='dark'&&t!=='system'){t=${fallback}}var d=matchMedia('(prefers-color-scheme: dark)').matches;var r=t==='system'?(d?'dark':'light'):t;var e=document.documentElement;e.classList.add(r);e.style.colorScheme=r}catch(e){}})();`;
+  return `(function(){try{var t=localStorage.getItem(${key});if(t==='auto'||t==='system'){t='dark'}if(t!=='light'&&t!=='dark'){t=${fallback}}var e=document.documentElement;e.classList.add(t);e.style.colorScheme=t}catch(e){}})();`;
 }
 
 function applyTheme(theme: Theme, crossfade = true) {
@@ -85,15 +85,8 @@ function applyTheme(theme: Theme, crossfade = true) {
 
   root.classList.remove('light', 'dark');
 
-  const resolved =
-    theme === 'system'
-      ? window.matchMedia('(prefers-color-scheme: dark)').matches
-        ? 'dark'
-        : 'light'
-      : theme;
-
-  root.classList.add(resolved);
-  root.style.colorScheme = resolved;
+  root.classList.add(theme);
+  root.style.colorScheme = theme;
 
   if (crossfade) {
     window.clearTimeout(clearTimer);
@@ -132,9 +125,17 @@ function playRipple(
   });
 }
 
+function isTypingTarget(target: EventTarget | null): boolean {
+  return (
+    target instanceof HTMLElement &&
+    (target.matches('input, textarea, select, button, [contenteditable="true"]') ||
+      target.closest('[data-terminal-input]') !== null)
+  );
+}
+
 export function ThemeProvider({
   children,
-  defaultTheme = 'system',
+  defaultTheme = 'dark',
   storageKey = 'theme',
 }: ThemeProviderProps) {
   const subscribe = useCallback(
@@ -158,8 +159,9 @@ export function ThemeProvider({
   );
 
   useEffect(() => {
-    if (window.localStorage.getItem(storageKey) === 'auto') {
-      window.localStorage.setItem(storageKey, 'system');
+    const stored = window.localStorage.getItem(storageKey);
+    if (stored === 'auto' || stored === 'system') {
+      window.localStorage.setItem(storageKey, 'dark');
     }
   }, [storageKey]);
 
@@ -169,20 +171,6 @@ export function ThemeProvider({
     }
 
     applyTheme(theme);
-  }, [theme, hydrated]);
-
-  useEffect(() => {
-    if (!hydrated || theme !== 'system') {
-      return;
-    }
-
-    const media = window.matchMedia('(prefers-color-scheme: dark)');
-    const onChange = () => applyTheme('system');
-
-    media.addEventListener('change', onChange);
-    return () => {
-      media.removeEventListener('change', onChange);
-    };
   }, [theme, hydrated]);
 
   const setTheme = useCallback(
@@ -209,6 +197,31 @@ export function ThemeProvider({
     },
     [storageKey],
   );
+
+  useEffect(() => {
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (
+        !event.shiftKey ||
+        event.key.toLowerCase() !== 'd' ||
+        event.ctrlKey ||
+        event.metaKey ||
+        event.altKey ||
+        event.repeat ||
+        isTypingTarget(event.target)
+      ) {
+        return;
+      }
+
+      event.preventDefault();
+      setTheme(theme === 'dark' ? 'light' : 'dark', {
+        x: window.innerWidth / 2,
+        y: window.innerHeight / 2,
+      });
+    };
+
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [setTheme, theme]);
 
   return (
     <ThemeProviderContext value={{ theme, setTheme }}>

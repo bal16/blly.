@@ -96,6 +96,7 @@ export function TerminalInput({
           onCompositionStart={handleCompositionStart}
           onCompositionEnd={handleCompositionEnd}
           role="combobox"
+          data-terminal-input
           aria-autocomplete="both"
           aria-expanded={menu !== null}
           aria-controls={listId}
