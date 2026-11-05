@@ -8,6 +8,7 @@ import {
 import { useRef } from 'react';
 
 import Dither from '#/components/Dither';
+import HeroPrompt from '#/components/HeroPrompt';
 import { Button } from '#/components/ui/button';
 import { FRAME_EXIT_SHARE, RELEASE } from '#/lib/frame-collapse';
 
@@ -96,6 +97,7 @@ export default function Hero() {
                 className="backdrop-blur-2xl transition hover:backdrop-blur-none"
               />
             </div>
+            <HeroPrompt />
           </div>
         </m.div>
       </div>
