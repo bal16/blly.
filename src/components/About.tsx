@@ -11,6 +11,7 @@ import { m, useReducedMotion } from 'motion/react';
 
 import { BrandIcon, getCertIcon, getSkillIcon } from '#/components/icons';
 import Reveal from '#/components/Reveal';
+import { Tooltip, TooltipContent, TooltipTrigger } from '#/components/ui/tooltip';
 import { sectionsById } from '#/data/sections';
 import { site } from '#/data/site';
 import { skills } from '#/data/skills';
@@ -36,9 +37,31 @@ export default function About() {
   const chipDelay = (groupIndex: number, itemIndex: number) =>
     Math.min((bases[groupIndex] + itemIndex) * 0.04, 0.4);
 
-  const chipClass = 'rounded-full border px-3 py-1 text-sm text-foreground';
-  const learningChipClass =
-    'rounded-full border border-dashed px-3 py-1 text-sm text-muted-foreground';
+  const iconChipClass =
+    'inline-flex size-8 cursor-help items-center justify-center rounded-full border text-foreground transition-colors hover:bg-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring';
+  const learningIconChipClass =
+    'inline-flex size-8 cursor-help items-center justify-center rounded-full border border-dashed text-muted-foreground transition-colors hover:bg-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring';
+
+  const renderSkillIcon = (item: string) => {
+    const skillIcon = getSkillIcon(item);
+    return skillIcon ? (
+      <BrandIcon name={skillIcon} className="size-3.5" />
+    ) : (
+      <RiLightbulbLine aria-hidden="true" className="size-3.5" />
+    );
+  };
+
+  const renderSkillChip = (item: string, learningChip = false) => (
+    <Tooltip>
+      <TooltipTrigger
+        aria-label={item}
+        className={learningChip ? learningIconChipClass : iconChipClass}
+      >
+        {renderSkillIcon(item)}
+      </TooltipTrigger>
+      <TooltipContent>{item}</TooltipContent>
+    </Tooltip>
+  );
 
   return (
     <section id={sectionsById.about.id} className="scroll-mt-24 py-16 sm:py-24">
@@ -50,7 +73,7 @@ export default function About() {
             </h2>
           </div>
         </div>
-        <div className="grid grid-cols-[minmax(0,1fr)] gap-10 sm:gap-12 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-14">
+        <div className="grid grid-cols-[minmax(0,1fr)] gap-10 sm:gap-12 lg:grid-cols-[minmax(0,6fr)_minmax(0,6fr)] lg:gap-14">
           <div className="flex flex-col items-start">
             <Reveal delay={0.06}>
               <p className="max-w-xl text-lg leading-relaxed text-foreground">
@@ -142,22 +165,8 @@ export default function About() {
                             <ul className="flex flex-wrap gap-2">
                               {group.items.map((item, itemIndex) => {
                                 const delay = chipDelay(groupIndex, itemIndex);
-                                const skillIcon = getSkillIcon(item);
-                                const chipContent = (
-                                  <>
-                                    {skillIcon ? (
-                                      <BrandIcon
-                                        name={skillIcon}
-                                        className="mr-1.5 size-3.5"
-                                      />
-                                    ) : null}
-                                    {item}
-                                  </>
-                                );
                                 return reduce ? (
-                                  <li key={item} className={chipClass}>
-                                    {chipContent}
-                                  </li>
+                                  <li key={item}>{renderSkillChip(item)}</li>
                                 ) : (
                                   <m.li
                                     key={item}
@@ -169,9 +178,8 @@ export default function About() {
                                       delay,
                                       ease: 'easeOut',
                                     }}
-                                    className={chipClass}
                                   >
-                                    {chipContent}
+                                    {renderSkillChip(item)}
                                   </m.li>
                                 );
                               })}
@@ -196,22 +204,8 @@ export default function About() {
                     <ul className="flex flex-wrap gap-2">
                       {learning.map((item, itemIndex) => {
                         const delay = Math.min((totalFilled + itemIndex) * 0.04, 0.4);
-                        const learningIcon = getSkillIcon(item);
-                        const chipContent = (
-                          <>
-                            {learningIcon ? (
-                              <BrandIcon
-                                name={learningIcon}
-                                className="mr-1.5 size-3.5"
-                              />
-                            ) : null}
-                            {item}
-                          </>
-                        );
                         return reduce ? (
-                          <li key={item} className={learningChipClass}>
-                            {chipContent}
-                          </li>
+                          <li key={item}>{renderSkillChip(item, true)}</li>
                         ) : (
                           <m.li
                             key={item}
@@ -219,9 +213,8 @@ export default function About() {
                             whileInView={{ opacity: 1, y: 0 }}
                             viewport={{ once: true, margin: '0px 0px -40px 0px' }}
                             transition={{ duration: 0.35, delay, ease: 'easeOut' }}
-                            className={learningChipClass}
                           >
-                            {chipContent}
+                            {renderSkillChip(item, true)}
                           </m.li>
                         );
                       })}

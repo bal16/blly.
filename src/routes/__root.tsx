@@ -7,6 +7,7 @@ import Header from '#/components/Header';
 import NotFound from '#/components/NotFound';
 import ScrollTop from '#/components/ScrollTop';
 import { ThemeProvider } from '#/components/theme-provider';
+import { TooltipProvider } from '#/components/ui/tooltip';
 import { site } from '#/data/site';
 import { fetchGithubActivity } from '#/lib/github';
 
@@ -91,10 +92,12 @@ function RootDocument({ children }: { children: React.ReactNode }) {
       </head>
       <body className="bg-background font-sans wrap-anywhere antialiased">
         <ThemeProvider defaultTheme="dark" storageKey="theme">
-          <Header />
-          {children}
-          <Footer githubActivity={githubActivity} />
-          <ScrollTop />
+          <TooltipProvider>
+            <Header />
+            {children}
+            <Footer githubActivity={githubActivity} />
+            <ScrollTop />
+          </TooltipProvider>
         </ThemeProvider>
         <TanStackDevtools
           config={{

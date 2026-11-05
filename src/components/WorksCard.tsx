@@ -61,7 +61,7 @@ export function WorkCard({
     <div
       id={`work-panel-${index}`}
       className={cn(
-        'relative flex min-h-0 min-w-0 flex-1 basis-0 flex-col overflow-hidden rounded-3xl bg-accent',
+        'relative flex min-h-0 min-w-0 flex-1 basis-0 flex-col overflow-hidden rounded-3xl border border-border/60 bg-card',
         'transition-[flex-grow] duration-700 ease-[cubic-bezier(0.32,0.72,0,1)] motion-reduce:transition-none',
         'lg:min-h-[75svh]',
         open && 'flex-6 lg:flex-12',
@@ -79,7 +79,7 @@ export function WorkCard({
               className={cn(
                 'absolute inset-0 h-full w-full',
                 thumbnailFit === 'contain'
-                  ? 'bg-accent object-contain p-2'
+                  ? 'bg-card object-contain p-2'
                   : 'object-cover',
               )}
             />
@@ -103,7 +103,7 @@ export function WorkCard({
           alt=""
           loading="lazy"
           onError={() => setShotFailed(true)}
-          className="absolute inset-0 h-full w-full object-cover opacity-30"
+          className="absolute inset-0 h-full w-full object-cover opacity-40"
         />
       ) : null}
       <button
