@@ -3,7 +3,7 @@ import { projects } from '#/data/projects';
 import { site } from '#/data/site';
 import { skills } from '#/data/skills';
 
-import { NOCAP_TOPOLOGY_DIAGRAM } from '../topologyDiagram';
+import { TOPOLOGY_DIAGRAMS } from '../topologyDiagram';
 import { err, text } from './helpers';
 
 import type {
@@ -68,7 +68,7 @@ const projectsCommand: CommandDefinition = {
       p.summary.length > 60 ? `${p.summary.slice(0, 57)}…` : p.summary,
     ]);
     const hint = text(
-      'Use `open work <slug>` to open a selected work (e.g. open work nocap-ai)',
+      'Use `open work <slug>` to open one, `topology <slug>` to draw its infra',
       'muted',
     );
     return [{ type: 'table', rows }, hint];
@@ -223,20 +223,24 @@ const contactCommand: CommandDefinition = {
 const topologyCommand: CommandDefinition = {
   name: 'topology',
   description: 'Architecture diagram',
-  usage: 'topology [nocap]',
+  usage: 'topology [project]',
   execute: (args) => {
-    const nocap = args.includes('nocap');
+    const [target] = args.map((arg) => arg.toLowerCase());
+    const available = Object.keys(TOPOLOGY_DIAGRAMS).join(', ');
 
-    if (!nocap) {
-      return [
-        text('Try: topology nocap', 'muted'),
-        text('(Shows the NoCap.AI architecture diagram)'),
-      ];
+    if (!target) {
+      return [text(`Try: topology <${available}>`, 'muted')];
     }
 
-    return text(NOCAP_TOPOLOGY_DIAGRAM, 'default', true);
+    const diagram = TOPOLOGY_DIAGRAMS[target];
+    if (!diagram) {
+      return err(`No diagram for "${target}". Available: ${available}`);
+    }
+
+    return text(diagram, 'default', true);
   },
-  complete: (sub) => ['nocap'].filter((s) => s.startsWith(sub)),
+  complete: (sub) =>
+    Object.keys(TOPOLOGY_DIAGRAMS).filter((option) => option.startsWith(sub)),
 };
 
 export const portfolioCommands: CommandDefinition[] = [
