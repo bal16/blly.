@@ -22,13 +22,13 @@ function ExperimentRow({ item }: { item: PlaygroundItem }) {
           />
         ) : null}
       </div>
-      <p className="mt-0.5 text-sm text-muted-foreground">{item.description}</p>
+      <p className="mt-0.5 text-base text-muted-foreground">{item.description}</p>
       {item.role ? <p className="mt-1 text-sm text-foreground/80">{item.role}</p> : null}
       <ul className="mt-2 flex flex-wrap gap-1.5">
         {item.tags.map((tag) => (
           <li
             key={tag}
-            className="rounded-full border px-2.5 py-0.5 text-xs text-muted-foreground"
+            className="rounded-full border px-2.5 py-0.5 text-[13px] text-muted-foreground"
           >
             {tag}
           </li>
@@ -38,14 +38,14 @@ function ExperimentRow({ item }: { item: PlaygroundItem }) {
   );
 
   if (!item.href) {
-    return <div className="block rounded-xl p-3">{body}</div>;
+    return <div className="block rounded-xl p-2.5">{body}</div>;
   }
   return (
     <a
       href={item.href}
       target="_blank"
       rel="noreferrer"
-      className="group block rounded-xl p-3 transition-colors hover:bg-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground"
+      className="group block rounded-xl p-2.5 transition-colors hover:bg-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground"
     >
       {body}
     </a>
@@ -75,9 +75,6 @@ export default function PlaygroundTeaser() {
         <div className="mt-10 grid gap-8 lg:grid-cols-[7fr_5fr] lg:gap-10">
           <div className="min-w-0">
             <TerminalShell script={playground.terminalScript} />
-            <p className="mt-3 text-sm text-muted-foreground">
-              {'A small shell over the same data as the rest of the site.'}
-            </p>
           </div>
 
           <div className="min-w-0">
@@ -103,10 +100,10 @@ export default function PlaygroundTeaser() {
               </div>
             </fieldset>
 
-            <div className="mt-4 max-h-124 max-w-full scrollbar-thin overflow-y-auto pr-1 sm:max-h-112">
+            <div className="mt-4 max-w-full pr-1 lg:max-h-[22rem] lg:scrollbar-thin lg:overflow-y-auto">
               {groups.map((group, groupIndex) => (
                 <div key={group.label} className="mt-5 first:mt-0">
-                  <h3 className="text-xs font-semibold tracking-widest text-muted-foreground uppercase">
+                  <h3 className="text-sm font-medium text-muted-foreground">
                     {group.label}
                   </h3>
                   <ul className="mt-2 flex flex-col">

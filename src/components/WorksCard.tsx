@@ -8,11 +8,14 @@ export type WorkCardProps = {
   title: string;
   /** One-line impact statement — body of the open panel. */
   summary: string;
-  /** Honest attribution: team project, thesis, capstone, plus the contribution focus. Optional. */
+  /** The infra or cross-service claim behind the summary — the card's strongest line. */
+  opsNote?: string;
+  /** Honest attribution: team project, thesis, capstone, plus the contribution focus. */
   role?: string;
   tags: string[];
   /** Public repo or live demo — linked from the open panel body. */
   href?: string;
+  /** Screenshot of the work; cards without a thumbnail rest on the skeleton. */
   thumbnail: string;
   open: boolean;
   onSelect: () => void;
@@ -27,15 +30,17 @@ const ARROW_STEPS: Record<string, 1 | -1> = {
   ArrowUp: -1,
 };
 
-// Collapsed: a narrow strip on desktop, a short row on mobile. Open: a wide
-// panel with the backdrop photo (or skeleton) and the summary/role/tags/link
-// stacked bottom-left. The full-surface button stays the toggle; the open
-// body sits above it (z-20) and only its content column catches the pointer,
-// so the rest of the panel can still be tapped to collapse.
+// Collapsed: a narrow strip on desktop, a short row on mobile. Open: an
+// illustration zone on top and the text on its own solid surface below —
+// text never overlays the image, so contrast survives every subject.
+// The full-surface button stays the toggle; it sits between the illustration
+// (z-0) and the text surface (z-20), so a tap on the illustration collapses
+// and taps on text reach links.
 export function WorkCard({
   index,
   title,
   summary,
+  opsNote,
   role,
   tags,
   href,
@@ -45,7 +50,6 @@ export function WorkCard({
   onArrow,
   buttonRef,
 }: WorkCardProps) {
-  const number = String(index + 1).padStart(2, '0');
   // The shot may not exist in public/shots/ yet — a failed load falls back
   // to the skeleton instead of showing a broken-image icon.
   const [shotFailed, setShotFailed] = useState(false);
@@ -55,7 +59,7 @@ export function WorkCard({
     <div
       id={`work-panel-${index}`}
       className={cn(
-        'relative min-h-0 min-w-0 flex-1 basis-0 overflow-hidden rounded-3xl bg-accent',
+        'relative flex min-h-0 min-w-0 flex-1 basis-0 flex-col overflow-hidden rounded-3xl bg-accent',
         'transition-[flex-grow] duration-700 ease-[cubic-bezier(0.32,0.72,0,1)] motion-reduce:transition-none',
         'lg:min-h-[75svh]',
         open && 'flex-6 lg:flex-12',
@@ -63,9 +67,8 @@ export function WorkCard({
     >
       {open &&
         (hasShot ? (
-          // Backdrop photo with a scrim: text stays readable, image visible
-          // toward the top.
-          <div aria-hidden="true" className="absolute inset-0 z-0">
+          // Screenshot as the illustration only: nothing renders over it.
+          <div aria-hidden="true" className="relative min-h-56 flex-1">
             <img
               src={thumbnail}
               alt=""
@@ -73,18 +76,29 @@ export function WorkCard({
               onError={() => setShotFailed(true)}
               className="absolute inset-0 h-full w-full object-cover"
             />
-            <div className="absolute inset-0 bg-linear-to-t from-background via-background/60 to-background/15" />
           </div>
         ) : (
           <div
             aria-hidden="true"
-            className="absolute inset-0 z-0 flex flex-col gap-4 p-5 pt-16"
+            className="relative flex min-h-56 flex-1 flex-col gap-4 p-5 pt-10"
           >
             <div className="h-3 w-1/3 rounded-full bg-foreground/10" />
             <div className="h-3 w-1/4 rounded-full bg-foreground/10" />
             <div className="min-h-0 flex-1 rounded-2xl bg-foreground/5" />
           </div>
         ))}
+      {!open && hasShot ? (
+        // Collapsed: the work's own screenshot as a veil over the accent —
+        // the shot stays in the DOM and the page even when the card is closed.
+        <img
+          aria-hidden="true"
+          src={thumbnail}
+          alt=""
+          loading="lazy"
+          onError={() => setShotFailed(true)}
+          className="absolute inset-0 h-full w-full object-cover opacity-30"
+        />
+      ) : null}
       <button
         ref={buttonRef}
         type="button"
@@ -104,12 +118,9 @@ export function WorkCard({
           !open && 'lg:flex-col lg:items-center lg:justify-between lg:px-2.5',
         )}
       >
-        <span className="font-display text-xs whitespace-nowrap text-muted-foreground">
-          {number}
-        </span>
         <span
           className={cn(
-            'text-sm font-semibold tracking-widest uppercase',
+            'text-sm font-medium whitespace-nowrap',
             !open && 'lg:rotate-180 lg:[writing-mode:vertical-rl]',
             open && 'hidden',
           )}
@@ -125,34 +136,33 @@ export function WorkCard({
         />
       </button>
       {open && (
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 z-20 p-5 lg:p-8">
-          <div className="pointer-events-auto max-w-xl">
-            <p className="text-sm text-balance text-foreground/90 sm:text-base">
-              {summary}
-            </p>
-            {role ? <p className="mt-1.5 text-sm text-muted-foreground">{role}</p> : null}
-            <ul className="mt-3 flex flex-wrap gap-1.5">
-              {tags.map((tag) => (
-                <li
-                  key={tag}
-                  className="rounded-full border px-2.5 py-0.5 text-xs text-muted-foreground"
-                >
-                  {tag}
-                </li>
-              ))}
-            </ul>
-            {href ? (
-              <a
-                href={href}
-                target="_blank"
-                rel="noreferrer"
-                className="mt-4 inline-flex items-center gap-1.5 text-sm font-medium underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground"
+        <div className="relative z-20 bg-background px-5 py-5 lg:px-6 lg:py-6">
+          <p className="text-base text-balance text-foreground">{summary}</p>
+          {opsNote ? (
+            <p className="mt-2 text-base font-medium text-foreground">{opsNote}</p>
+          ) : null}
+          {role ? <p className="mt-2 text-sm text-muted-foreground">{role}</p> : null}
+          <ul className="mt-3 flex flex-wrap gap-1.5">
+            {tags.map((tag) => (
+              <li
+                key={tag}
+                className="rounded-full border px-2.5 py-0.5 text-[13px] text-muted-foreground"
               >
-                {'View repository'}
-                <RiArrowRightUpLine aria-hidden="true" className="size-4" />
-              </a>
-            ) : null}
-          </div>
+                {tag}
+              </li>
+            ))}
+          </ul>
+          {href ? (
+            <a
+              href={href}
+              target="_blank"
+              rel="noreferrer"
+              className="mt-4 inline-flex items-center gap-1.5 text-sm font-medium underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground"
+            >
+              {'View repository'}
+              <RiArrowRightUpLine aria-hidden="true" className="size-4" />
+            </a>
+          ) : null}
         </div>
       )}
     </div>

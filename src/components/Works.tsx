@@ -111,8 +111,8 @@ export default function Works() {
                   'px-5 py-4 lg:min-w-0 lg:flex-1 lg:basis-0 lg:justify-center lg:px-0 lg:py-0',
                 )}
               >
-                <span className="text-sm font-semibold tracking-widest uppercase lg:rotate-180 lg:[writing-mode:vertical-rl]">
-                  Selected Work
+                <span className="text-sm font-semibold lg:rotate-180 lg:[writing-mode:vertical-rl]">
+                  Selected work
                 </span>
               </h2>
               {projects.map((project, index) => (
@@ -121,6 +121,7 @@ export default function Works() {
                   index={index}
                   title={project.title}
                   summary={project.summary}
+                  opsNote={project.opsNote}
                   role={project.role}
                   tags={project.tags}
                   href={project.href}

@@ -42,7 +42,7 @@ export function TerminalShell({ script = [], className }: TerminalShellProps) {
         aria-relevant="additions"
         aria-label="Terminal output"
         revision={entries.at(-1)?.id ?? -1}
-        className="max-h-80 min-h-76 px-4 pt-4 pb-0 sm:max-h-88 sm:min-h-84"
+        className="max-h-72 min-h-64 px-4 pt-4 pb-0 sm:max-h-76 sm:min-h-72"
       >
         <div className="space-y-1 pb-2">
           {entries.map((entry) => (
