@@ -43,17 +43,17 @@ export default function About() {
   return (
     <section id={sectionsById.about.id} className="scroll-mt-24 py-16 sm:py-24">
       <div className="mx-auto w-full max-w-7xl px-6 sm:px-10">
-        <div className="mb-12 flex items-end justify-between gap-6 sm:mb-16">
+        <div className="mb-8 flex items-end justify-between gap-6 sm:mb-12">
           <div>
             <h2 className="max-w-xl text-3xl font-semibold tracking-tight text-foreground sm:text-5xl">
               {'Build software. Keep it running.'}
             </h2>
           </div>
         </div>
-        <div className="grid grid-cols-[minmax(0,1fr)] gap-12 sm:gap-14 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-16">
+        <div className="grid grid-cols-[minmax(0,1fr)] gap-10 sm:gap-12 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-14">
           <div className="flex flex-col items-start">
             <Reveal delay={0.06}>
-              <p className="mt-6 max-w-xl text-lg leading-relaxed text-foreground">
+              <p className="max-w-xl text-lg leading-relaxed text-foreground">
                 {about.lead}
               </p>
             </Reveal>
@@ -115,7 +115,7 @@ export default function About() {
           </div>
 
           {hasLedger ? (
-            <div>
+            <div className="lg:border-l lg:border-border lg:pl-10">
               <Reveal delay={0.12}>
                 <h3 className="text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
                   {'Skills & stack'}
@@ -124,9 +124,9 @@ export default function About() {
                   {skills.intro}
                 </p>
               </Reveal>
-              <div className="mt-8 py-6 sm:py-8">
+              <div className="mt-6 py-0 sm:mt-7">
                 {filled.length > 0 && (
-                  <dl className="grid gap-6 sm:gap-7">
+                  <dl className="grid gap-5 sm:gap-6">
                     {filled.map((group, groupIndex) => {
                       const GroupIcon = GROUP_ICONS[group.label];
                       return (
@@ -186,7 +186,7 @@ export default function About() {
                 {learning ? (
                   <div
                     className={
-                      filled.length > 0 ? 'mt-8 grid gap-2.5 sm:mt-10' : 'grid gap-2.5'
+                      filled.length > 0 ? 'mt-6 grid gap-2.5 sm:mt-8' : 'grid gap-2.5'
                     }
                   >
                     <p className="flex items-center gap-1.5 text-sm font-medium text-muted-foreground">
