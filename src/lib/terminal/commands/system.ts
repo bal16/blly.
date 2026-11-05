@@ -72,7 +72,10 @@ const neofetchCommand: CommandDefinition = {
   hidden: true,
   execute: (args, ctx) => {
     const result = fastfetchCommand.execute(args, ctx);
-    const notice = text('neofetch is archived/deprecated. Use `fastfetch` instead.', 'muted');
+    const notice = text(
+      'neofetch is archived/deprecated. Use `fastfetch` instead.',
+      'muted',
+    );
     return Array.isArray(result) ? [notice, ...result] : [notice, result];
   },
 };

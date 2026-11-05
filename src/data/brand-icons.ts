@@ -2,6 +2,8 @@
 // Most marks come from simple-icons (CC0); Dicoding, Elysia, Amazon S3 and
 // LinkedIn use public paths that the exact same package no longer ships.
 // Generated once by a script - edit entries directly, not regenerating here.
+import { siDrizzle, siNuxt, siSolid, siSupabase, siTanstack } from 'simple-icons';
+
 export type BrandIconData = {
   viewBox: string;
   // Potrace traces with the y axis pointing up: the Dicoding wrapper flips and
@@ -131,6 +133,17 @@ export const brandIcons: Record<string, BrandIconData> = {
     viewBox: '0 0 24 24',
     paths: [
       'M12.19 2.38a9.344 9.344 0 0 0-9.234 6.893c.053-.02-.055.013 0 0-3.875 2.551-3.922 8.11-.247 10.941l.006-.007-.007.03a6.717 6.717 0 0 0 4.077 1.356h5.173l.03.03h5.192c6.687.053 9.376-8.605 3.835-12.35a9.365 9.365 0 0 0-2.821-4.552l-.043.043.006-.05A9.344 9.344 0 0 0 12.19 2.38zm-.358 4.146c1.244-.04 2.518.368 3.486 1.15a5.186 5.186 0 0 1 1.862 4.078v.518c3.53-.07 3.53 5.262 0 5.193h-5.193l-.008.009v-.04H6.785a2.59 2.59 0 0 1-1.067-.23h.001a2.597 2.597 0 1 1 3.437-3.437l3.013-3.012A6.747 6.747 0 0 0 8.11 8.24c.018-.01.04-.026.054-.023a5.186 5.186 0 0 1 3.67-1.69z',
+    ],
+  },
+  supabase: { viewBox: '0 0 24 24', paths: [siSupabase.path] },
+  tanstack: { viewBox: '0 0 24 24', paths: [siTanstack.path] },
+  drizzle: { viewBox: '0 0 24 24', paths: [siDrizzle.path] },
+  nuxt: { viewBox: '0 0 24 24', paths: [siNuxt.path] },
+  solid: { viewBox: '0 0 24 24', paths: [siSolid.path] },
+  reactnative: {
+    viewBox: '0 0 24 24',
+    paths: [
+      'M7 1.5h10c1.105 0 2 .895 2 2v17c0 1.105-.895 2-2 2H7c-1.105 0-2-.895-2-2v-17c0-1.105.895-2 2-2Zm0 1.5a.5.5 0 0 0-.5.5v17a.5.5 0 0 0 .5.5h10a.5.5 0 0 0 .5-.5v-17a.5.5 0 0 0-.5-.5H7Zm5 3a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3Zm0 1a.5.5 0 1 0 0 1 .5.5 0 0 0 0-1Zm-3.5 5.5h7a.5.5 0 1 1 0 1h-7a.5.5 0 1 1 0-1Zm0 2h7a.5.5 0 1 1 0 1h-7a.5.5 0 1 1 0-1Zm0 2h4a.5.5 0 1 1 0 1h-4a.5.5 0 1 1 0-1Z',
     ],
   },
   s3: {

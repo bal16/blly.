@@ -41,6 +41,8 @@ const SKILL_ICON_BY_LABEL: LabelToIcon = {
   // Cloud & infrastructure
   Vercel: 'vercel',
   S3: 's3',
+  'Google Cloud Platform': 'googlecloud',
+  Supabase: 'supabase',
   // DevOps tooling
   'Git & GitHub': 'github',
   Git: 'git',
@@ -48,11 +50,14 @@ const SKILL_ICON_BY_LABEL: LabelToIcon = {
   Bun: 'bun',
   // Frameworks & libraries
   React: 'react',
+  'TanStack Start': 'tanstack',
   'Next.js': 'nextjs',
   NestJS: 'nestjs',
   Elysia: 'elysia',
   Prisma: 'prisma',
+  Drizzle: 'drizzle',
   Vue: 'vue',
+  Nuxt: 'nuxt',
   Laravel: 'laravel',
   'Tailwind CSS': 'tailwindcss',
   // Currently learning
@@ -60,6 +65,8 @@ const SKILL_ICON_BY_LABEL: LabelToIcon = {
   Terraform: 'terraform',
   'GitHub Actions': 'githubactions',
   Go: 'go',
+  'React Native': 'reactnative',
+  SolidJS: 'solid',
 };
 
 // Certification link label -> brand icon.
