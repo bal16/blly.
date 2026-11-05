@@ -40,26 +40,40 @@ const themeCommand: CommandDefinition = {
   complete: (sub) => THEME_MODES.filter((m) => m.startsWith(sub)),
 };
 
-const neofetchCommand: CommandDefinition = {
-  name: 'neofetch',
+const fastfetchCommand: CommandDefinition = {
+  name: 'fastfetch',
   description: 'System info, terminal-style',
   execute: (_args, ctx) => {
     const handle = site.contact.github.split('/').filter(Boolean).pop() ?? 'user';
     const stack = ['React', 'TypeScript', 'TanStack Start', 'Tailwind CSS v4'];
     const allSkills = skills.groups.flatMap((g) => g.items);
+    const browser = ctx.userAgent.match(/Firefox|Chrome|Safari|Edge/)?.[0] ?? 'Browser';
 
     const lines: string[] = [
       `${handle}@portfolio`,
       '─'.repeat(22),
-      `Name   : ${site.name}`,
-      `Role   : ${site.role}`,
-      `Shell  : /bin/terminal`,
-      `Stack  : ${stack.join(', ')}`,
-      `Skills : ${allSkills.slice(0, 5).join(', ')}…`,
-      `OS     : Browser ${ctx.userAgent.match(/Firefox|Chrome|Safari|Edge/)?.[0] ?? 'Unknown'}`,
+      `OS      : ${browser} (${site.role})`,
+      `Host    : ${site.name}'s Portfolio`,
+      `Kernel  : TanStack Start`,
+      `Uptime  : Session active`,
+      `Shell   : /bin/terminal`,
+      `Stack   : ${stack.join(', ')}`,
+      `Skills  : ${allSkills.slice(0, 5).join(', ')}…`,
+      `Palette : ● ● ● ● ● ● ● ●`,
     ];
 
     return text(lines, 'default', false);
+  },
+};
+
+const neofetchCommand: CommandDefinition = {
+  name: 'neofetch',
+  description: 'Deprecated alias for fastfetch',
+  hidden: true,
+  execute: (args, ctx) => {
+    const result = fastfetchCommand.execute(args, ctx);
+    const notice = text('neofetch is archived/deprecated. Use `fastfetch` instead.', 'muted');
+    return Array.isArray(result) ? [notice, ...result] : [notice, result];
   },
 };
 
@@ -102,6 +116,7 @@ const sudoCommand: CommandDefinition = {
 
 export const systemCommands: CommandDefinition[] = [
   themeCommand,
+  fastfetchCommand,
   neofetchCommand,
   clearCommand,
   sudoCommand,

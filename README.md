@@ -34,7 +34,7 @@ Project shots go in `public/shots/`. A missing image falls back to a skeleton, s
 
 ## The terminal
 
-The playground embeds a small shell that reads the same data as the page. It answers `help`, `about`, `projects`, `open <project>`, `skills`, `contact`, `topology`, `theme`, `neofetch`, `clear`, and a polite refusal for `sudo`. Adding a command means adding a definition in `src/components/terminal/commands`.
+The playground embeds a small shell that reads the same data as the page. It answers `help`, `about`, `projects`, `open <project>`, `skills`, `contact`, `topology`, `theme`, `fastfetch`, `clear`, and a polite refusal for `sudo`. Adding a command means adding a definition in `src/components/terminal/commands`.
 
 ## Layout
 

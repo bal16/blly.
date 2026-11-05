@@ -39,7 +39,7 @@ export type TerminalOutput =
 export type CommandContext = {
   setTheme: (theme: 'light' | 'dark') => void;
   openUrl: (href: string) => void;
-  /** Empty during server render; only `neofetch` reads it. */
+  /** Empty during server render; only `fastfetch` reads it. */
   userAgent: string;
 };
 

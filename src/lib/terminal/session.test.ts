@@ -127,6 +127,26 @@ describe('submit', () => {
     expect(session.history).toEqual(['about', 'clear']);
   });
 
+  test('fastfetch outputs system information and neofetch provides a deprecation notice', () => {
+    const session = submit(createSession(), 'fastfetch', ctx);
+    const [output] = commandOutputs(session.entries);
+
+    expect(output?.type).toBe('text');
+    if (output?.type === 'text') {
+      expect(output.lines.some((l) => l.includes('OS'))).toBe(true);
+      expect(output.lines.some((l) => l.includes('Shell'))).toBe(true);
+    }
+
+    const legacySession = submit(createSession(), 'neofetch', ctx);
+    const legacyOutputs = commandOutputs(legacySession.entries);
+
+    expect(legacyOutputs.length).toBeGreaterThanOrEqual(2);
+    expect(legacyOutputs[0]?.type).toBe('text');
+    if (legacyOutputs[0]?.type === 'text') {
+      expect(legacyOutputs[0].lines[0]).toContain('fastfetch');
+    }
+  });
+
   test('an unknown command points back at help', () => {
     const session = submit(createSession(), 'nope', ctx);
 
