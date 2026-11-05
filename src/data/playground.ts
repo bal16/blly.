@@ -22,7 +22,8 @@ export type Playground = {
 
 export const playground: Playground = {
   intro:
-    "Coursework rebuilds, tech I'm learning, and small tools I run for fun. Try the terminal.",
+    "Coursework rebuilds, tech I'm learning, and small tools I run for fun — drawn from " +
+    'the same data as the rest of the site, through one small shell. Try it: nothing here is a screenshot.',
   groups: [
     {
       label: 'Work in progress',
