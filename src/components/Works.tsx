@@ -41,7 +41,7 @@ export default function Works() {
   )`;
 
   // Pinned progress spans exactly the pin: 0 when the track top reaches the
-  // viewport top, 1 when its bottom leaves. Each quarter owns one open panel —
+  // viewport top, 1 when its bottom leaves. Each third owns one open panel —
   // the entry progress above is already saturated (1) by then and must not
   // drive the panels.
   const { scrollYProgress: pinProgress } = useScroll({
@@ -98,13 +98,13 @@ export default function Works() {
       className={cn('scroll-mt-24 bg-hero-canvas', pinActive && 'scroll-mt-0')}
     >
       {/* Tall track: 100svh per panel while pinned (motion-ok only) */}
-      <div ref={trackRef} className="h-[500svh] motion-reduce:h-auto">
-        <div className="sticky top-0 flex h-svh flex-col justify-center motion-reduce:static motion-reduce:h-auto">
+      <div ref={trackRef} className="h-[300svh] motion-reduce:h-auto">
+        <div className="sticky top-0 flex h-dvh flex-col justify-center motion-reduce:static motion-reduce:h-auto">
           <m.div
             style={reduce ? undefined : { clipPath }}
-            className="flex min-h-[calc(100dvh+2px)] w-full flex-col justify-center bg-background px-6 py-0 motion-reduce:py-16"
+            className="flex min-h-dvh w-full flex-col justify-center bg-background px-6 py-0 motion-reduce:py-16"
           >
-            <div className="mx-auto flex h-[80svh] w-full max-w-7xl flex-col gap-3 motion-reduce:h-auto lg:h-[78svh] lg:flex-row lg:gap-8">
+            <div className="mx-auto flex h-dvh w-full max-w-7xl flex-col gap-3 pt-24 pb-6 motion-reduce:h-auto lg:h-[78svh] lg:flex-row lg:gap-8 lg:py-0">
               <h2
                 className={cn(
                   'flex items-center justify-center rounded-3xl bg-accent',
