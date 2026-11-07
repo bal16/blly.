@@ -1,5 +1,5 @@
 import { m, useReducedMotion } from 'motion/react';
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 
 import { runCommand } from '#/lib/terminal/commands';
 
@@ -9,6 +9,9 @@ import type { CommandContext, TerminalOutput } from '#/lib/terminal/types';
 // presented as one prompt line plus a short honest answer. Chips are the
 // touch affordance; typing lives in the Playground shell.
 const COMMANDS = ['about', 'projects'] as const;
+const TYPE_DELAY_MS = 85;
+const OUTPUT_SCROLL_DELAY_MS = 900;
+const COMMAND_HOLD_MS = 8000;
 type MiniCommand = (typeof COMMANDS)[number];
 
 const CONTEXT: CommandContext = {
@@ -40,55 +43,87 @@ function toLines(command: MiniCommand): string[] {
 }
 
 export default function HeroPrompt() {
+  const promptRef = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState<MiniCommand>('about');
+  const [typedCommand, setTypedCommand] = useState<MiniCommand | ''>('');
+  const [showOutput, setShowOutput] = useState(false);
   const reduce = useReducedMotion() ?? false;
   const lines = useMemo(() => toLines(active), [active]);
+  const visibleCommand = reduce ? active : typedCommand;
+  const outputVisible = reduce || showOutput;
 
   useEffect(() => {
     if (reduce) {
       return;
     }
 
-    const timer = window.setInterval(() => {
-      setActive((current) => (current === 'about' ? 'projects' : 'about'));
-    }, 4500);
+    let position = 0;
+    let timer: number;
 
-    return () => window.clearInterval(timer);
-  }, [reduce]);
+    const typeCommand = () => {
+      position += 1;
+      setTypedCommand(active.slice(0, position) as MiniCommand);
+
+      if (position < active.length) {
+        timer = window.setTimeout(typeCommand, TYPE_DELAY_MS);
+      } else {
+        setShowOutput(true);
+        timer = window.setTimeout(() => {
+          setActive((current) => (current === 'about' ? 'projects' : 'about'));
+        }, COMMAND_HOLD_MS);
+      }
+    };
+
+    timer = window.setTimeout(() => {
+      setTypedCommand('');
+      setShowOutput(false);
+      typeCommand();
+    }, 300);
+
+    return () => window.clearTimeout(timer);
+  }, [active, reduce]);
+
+  useEffect(() => {
+    if (!showOutput) return;
+
+    const timer = window.setTimeout(
+      () => {
+        promptRef.current?.scrollTo({
+          top: promptRef.current.scrollHeight,
+          behavior: reduce ? 'auto' : 'smooth',
+        });
+      },
+      reduce ? 0 : OUTPUT_SCROLL_DELAY_MS,
+    );
+
+    return () => window.clearTimeout(timer);
+  }, [active, reduce, showOutput]);
 
   return (
     // A real interface fragment: the prompt line is a command line (`samp`),
-    // the chips are keys to press (`kbd`), and the answer is program output
-    // (`pre`) — so the mono the shell needs stays literal code.
+    // the answer is program output (`pre`) — so the mono the shell needs stays
+    // literal code.
     <div
       data-ui
-      className="mt-8 inline-flex max-h-36 max-w-xl flex-col items-start gap-2 overflow-y-auto overscroll-contain rounded-xl bg-muted/50 px-4 py-3 sm:max-h-none sm:overflow-visible"
+      ref={promptRef}
+      className="mt-8 inline-flex max-h-36 min-h-36 max-w-xl min-w-64 flex-col items-start gap-2 overflow-y-auto overscroll-contain rounded-xl bg-muted/50 px-4 py-3 sm:max-h-none sm:min-h-0 sm:min-w-0 sm:overflow-visible"
     >
-      <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5">
-        <samp className="text-[13px] text-foreground/90">$ {active}</samp>
-        <span className="text-[13px] text-muted-foreground">swap:</span>
-        {COMMANDS.filter((command) => command !== active).map((command) => (
-          <button
-            key={command}
-            type="button"
-            onClick={() => setActive(command)}
-            className="cursor-pointer rounded-full border px-2.5 py-0.5 transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground"
-          >
-            <kbd className="font-mono text-[13px] text-muted-foreground">{command}</kbd>
-          </button>
-        ))}
+      <div className="flex items-center">
+        <samp className="text-[13px] text-foreground/90">$ {visibleCommand}</samp>
       </div>
-      <m.pre
-        key={active}
-        initial={reduce ? false : { opacity: 0, y: 8 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.25, ease: 'easeOut' }}
-        aria-live="polite"
-        aria-label={`Short answer to ${active}`}
-        className="font-mono text-[13px] leading-snug whitespace-pre-wrap text-muted-foreground"
-      >
-        {lines.join('\n')}
-      </m.pre>
+      {outputVisible ? (
+        <m.pre
+          key={active}
+          initial={reduce ? false : { opacity: 0, y: 8 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.25, ease: 'easeOut' }}
+          aria-live="polite"
+          aria-label={`Short answer to ${active}`}
+          className="font-mono text-[13px] leading-snug whitespace-pre-wrap text-muted-foreground"
+        >
+          {lines.join('\n')}
+        </m.pre>
+      ) : null}
     </div>
   );
 }
