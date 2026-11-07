@@ -62,7 +62,7 @@ export default function HeroPrompt() {
     // (`pre`) — so the mono the shell needs stays literal code.
     <div
       data-ui
-      className="mt-8 inline-flex max-w-xl flex-col items-start gap-2 rounded-xl bg-muted/50 px-4 py-3"
+      className="mt-8 inline-flex max-h-36 max-w-xl flex-col items-start gap-2 overflow-y-auto overscroll-contain rounded-xl bg-muted/50 px-4 py-3 sm:max-h-none sm:overflow-visible"
     >
       <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5">
         <samp className="text-[13px] text-foreground/90">$ {active}</samp>
