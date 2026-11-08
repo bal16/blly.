@@ -55,6 +55,7 @@ export function WorkCard({
   // The shot may not exist in public/shots/ yet — a failed load falls back
   // to the skeleton instead of showing a broken-image icon.
   const [shotFailed, setShotFailed] = useState(false);
+  const [expanded, setExpanded] = useState(false);
   const hasShot = thumbnail !== '' && !shotFailed;
 
   return (
@@ -65,6 +66,7 @@ export function WorkCard({
         'transition-[flex-grow] duration-700 ease-[cubic-bezier(0.32,0.72,0,1)] motion-reduce:transition-none',
         'lg:min-h-[75svh]',
         open && 'flex-6 lg:flex-12',
+        expanded && 'overflow-y-auto lg:overflow-hidden',
       )}
     >
       {open &&
@@ -109,7 +111,12 @@ export function WorkCard({
       <button
         ref={buttonRef}
         type="button"
-        onClick={onSelect}
+        onClick={() => {
+          if (!open) {
+            setExpanded(false);
+            onSelect();
+          }
+        }}
         onKeyDown={(event) => {
           const step = ARROW_STEPS[event.key];
           if (step) {
@@ -117,12 +124,13 @@ export function WorkCard({
             onArrow(step);
           }
         }}
-        aria-expanded={open}
+        aria-expanded={open && expanded}
         aria-controls={`work-panel-${index}`}
         className={cn(
           'absolute inset-0 z-10 flex cursor-pointer items-center justify-between p-5 text-left',
           'focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none focus-visible:ring-inset',
           !open && 'lg:flex-col lg:items-center lg:justify-between lg:px-2.5',
+          open && 'pointer-events-none',
         )}
       >
         <span
@@ -144,32 +152,51 @@ export function WorkCard({
       </button>
       {open && (
         <div className="relative z-20 bg-background px-5 py-5 lg:px-6 lg:py-6">
-          <p className="text-base text-balance text-foreground">{summary}</p>
-          {opsNote ? (
-            <p className="mt-2 text-base font-medium text-foreground">{opsNote}</p>
-          ) : null}
-          {role ? <p className="mt-2 text-sm text-muted-foreground">{role}</p> : null}
-          <ul className="mt-3 flex flex-wrap gap-1.5">
-            {tags.map((tag) => (
-              <li
-                key={tag}
-                className="rounded-full border px-2.5 py-0.5 text-[13px] text-muted-foreground"
-              >
-                {tag}
-              </li>
-            ))}
-          </ul>
-          {href ? (
-            <a
-              href={href}
-              target="_blank"
-              rel="noreferrer"
-              className="mt-4 inline-flex items-center gap-1.5 text-sm font-medium underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground"
+          {!expanded ? (
+            <button
+              type="button"
+              onClick={() => setExpanded(true)}
+              aria-label="Expand project details"
+              className="block w-full text-left text-base text-balance text-foreground lg:hidden"
             >
-              {'View repository'}
-              <RiArrowRightUpLine aria-hidden="true" className="size-4" />
-            </a>
+              {summary} {'...'}
+            </button>
           ) : null}
+          <p
+            className={cn(
+              'text-base text-balance text-foreground',
+              !expanded && 'hidden lg:block',
+            )}
+          >
+            {summary}
+          </p>
+          <div className={cn(!expanded && 'hidden lg:block')}>
+            {opsNote ? (
+              <p className="mt-2 text-base font-medium text-foreground">{opsNote}</p>
+            ) : null}
+            {role ? <p className="mt-2 text-sm text-muted-foreground">{role}</p> : null}
+            <ul className="mt-3 flex flex-wrap gap-1.5">
+              {tags.map((tag) => (
+                <li
+                  key={tag}
+                  className="rounded-full border px-2.5 py-0.5 text-[13px] text-muted-foreground"
+                >
+                  {tag}
+                </li>
+              ))}
+            </ul>
+            {href ? (
+              <a
+                href={href}
+                target="_blank"
+                rel="noreferrer"
+                className="mt-4 inline-flex items-center gap-1.5 text-sm font-medium underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground"
+              >
+                {'View repository'}
+                <RiArrowRightUpLine aria-hidden="true" className="size-4" />
+              </a>
+            ) : null}
+          </div>
         </div>
       )}
     </div>
