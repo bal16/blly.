@@ -11,7 +11,7 @@ import type { CommandContext, TerminalOutput } from '#/lib/terminal/types';
 const COMMANDS = ['about', 'projects'] as const;
 const TYPE_DELAY_MS = 85;
 const OUTPUT_SCROLL_DELAY_MS = 900;
-const COMMAND_HOLD_MS = 8000;
+const COMMAND_HOLD_MS = 5000;
 type MiniCommand = (typeof COMMANDS)[number];
 
 const CONTEXT: CommandContext = {
@@ -69,6 +69,10 @@ export default function HeroPrompt() {
       } else {
         setShowOutput(true);
         timer = window.setTimeout(() => {
+          // Hide the current answer immediately so it doesn't flash into the
+          // next command's output during the swap/typing phase.
+          setTypedCommand('');
+          setShowOutput(false);
           setActive((current) => (current === 'about' ? 'projects' : 'about'));
         }, COMMAND_HOLD_MS);
       }
