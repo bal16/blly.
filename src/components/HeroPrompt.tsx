@@ -106,7 +106,7 @@ export default function HeroPrompt() {
     <div
       data-ui
       ref={promptRef}
-      className="mt-8 inline-flex max-h-36 min-h-36 max-w-xl min-w-64 flex-col items-start gap-2 overflow-y-auto overscroll-contain rounded-xl bg-muted/50 px-4 py-3 sm:max-h-none sm:min-h-0 sm:min-w-0 sm:overflow-visible"
+      className="mt-8 flex max-h-36 min-h-36 w-full flex-col items-start gap-2 overflow-y-auto overscroll-contain rounded-xl bg-muted/50 px-4 py-3 sm:max-h-[13.5rem] sm:min-h-[13.5rem] sm:max-w-xl sm:min-w-[min(36rem,100%)] sm:overflow-visible"
     >
       <div className="flex items-center">
         <samp className="text-[13px] text-foreground/90">$ {visibleCommand}</samp>
