@@ -1,0 +1,56 @@
+import { describe, expect, test } from 'bun:test';
+
+import {
+  featuredProjects,
+  findProjectBySlug,
+  playgroundGroups,
+  playgroundProjects,
+  projects,
+} from '#/data/projects';
+
+describe('unified project model', () => {
+  test('contains all projects in one master collection', () => {
+    expect(projects.length).toBe(10);
+    expect(featuredProjects.length).toBe(3);
+    expect(playgroundProjects.length).toBe(7);
+  });
+
+  test('ensures every project has a unique slug', () => {
+    const slugs = projects.map((p) => p.slug);
+    const uniqueSlugs = new Set(slugs);
+    expect(uniqueSlugs.size).toBe(slugs.length);
+  });
+
+  test('featured projects have required showcase fields', () => {
+    for (const project of featuredProjects) {
+      expect(project.tier).toBe('featured');
+      expect(project.thumbnail).toBeDefined();
+      expect(project.opsNote).toBeDefined();
+      expect(project.summary.length).toBeGreaterThan(0);
+    }
+  });
+
+  test('playground items derive canonical groups preserving order', () => {
+    const labels = playgroundGroups.map((g) => g.label);
+    expect(labels).toEqual(['Work in progress', 'Learning', 'Coursework']);
+
+    const totalItemsInGroups = playgroundGroups.reduce(
+      (sum, g) => sum + g.items.length,
+      0,
+    );
+    expect(totalItemsInGroups).toBe(playgroundProjects.length);
+  });
+
+  test('findProjectBySlug resolves both featured and playground projects', () => {
+    const spk = findProjectBySlug('spk-gis');
+    expect(spk?.title).toBe('SPK GIS');
+    expect(spk?.tier).toBe('featured');
+
+    const declic = findProjectBySlug('declic');
+    expect(declic?.title).toBe('declic');
+    expect(declic?.tier).toBe('playground');
+
+    const nonExistent = findProjectBySlug('unknown-project');
+    expect(nonExistent).toBeUndefined();
+  });
+});

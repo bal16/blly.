@@ -8,14 +8,14 @@ import {
 } from 'motion/react';
 import { useRef, useState } from 'react';
 
-import { projects } from '#/data/projects';
+import { featuredProjects } from '#/data/projects';
 import { sectionsById } from '#/data/sections';
 import { FRAME_EXIT_SHARE } from '#/lib/frame-collapse';
 import { cn } from '#/lib/utils';
 
 import { WorkCard } from './WorksCard';
 
-const WORK_COUNT = projects.length;
+const WORK_COUNT = featuredProjects.length;
 
 export default function Works() {
   const sectionRef = useRef<HTMLElement>(null);
@@ -115,7 +115,7 @@ export default function Works() {
                   Selected work
                 </span>
               </h2>
-              {projects.map((project, index) => (
+              {featuredProjects.map((project, index) => (
                 <WorkCard
                   key={project.title}
                   index={index}
@@ -125,7 +125,7 @@ export default function Works() {
                   role={project.role}
                   tags={project.tags}
                   href={project.href}
-                  thumbnail={project.thumbnail}
+                  thumbnail={project.thumbnail ?? ''}
                   thumbnailFit={project.thumbnailFit}
                   open={openIndex === index}
                   onSelect={() => select(index)}

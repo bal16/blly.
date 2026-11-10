@@ -1,5 +1,4 @@
-import { playground } from '#/data/playground';
-import { projects } from '#/data/projects';
+import { featuredProjects, playgroundProjects } from '#/data/projects';
 import { site } from '#/data/site';
 import { skills } from '#/data/skills';
 import { contactChannels } from '#/lib/contact';
@@ -25,9 +24,8 @@ function slugFor(value: string): string {
     .replace(/^-+|-+$/g, '');
 }
 
-const PROJECT_SLUGS = projects.map((project) => slugFor(project.title));
-const PLAYGROUND_ITEMS = playground.groups.flatMap((group) => group.items);
-const PLAYGROUND_SLUGS = PLAYGROUND_ITEMS.map((item) => slugFor(item.title));
+const PROJECT_SLUGS = featuredProjects.map((project) => project.slug);
+const PLAYGROUND_SLUGS = playgroundProjects.map((item) => item.slug);
 
 const PROFILE_LINKS: LinkItem[] = contactChannels.map(({ label, href }) => ({
   label,
@@ -61,7 +59,7 @@ const projectsCommand: CommandDefinition = {
   name: 'projects',
   description: 'List my projects',
   execute: () => {
-    const rows: [string, string][] = projects.map((p) => [
+    const rows: [string, string][] = featuredProjects.map((p) => [
       p.title,
       p.summary.length > 60 ? `${p.summary.slice(0, 57)}…` : p.summary,
     ]);
@@ -91,7 +89,9 @@ const openCommand: CommandDefinition = {
     }
 
     if (scope === 'work') {
-      const project = projects[PROJECT_SLUGS.indexOf(target)];
+      const project = featuredProjects.find(
+        (p) => p.slug === target || slugFor(p.title) === target,
+      );
       if (project) {
         return project.href
           ? openLink(ctx, `Open ${project.title} →`, project.href)
@@ -100,7 +100,9 @@ const openCommand: CommandDefinition = {
     }
 
     if (scope === 'playground') {
-      const item = PLAYGROUND_ITEMS[PLAYGROUND_SLUGS.indexOf(target)];
+      const item = playgroundProjects.find(
+        (p) => p.slug === target || slugFor(p.title) === target,
+      );
       if (item) {
         return item.href
           ? openLink(ctx, `Open ${item.title} →`, item.href)
