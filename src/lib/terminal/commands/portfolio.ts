@@ -2,6 +2,7 @@ import { playground } from '#/data/playground';
 import { projects } from '#/data/projects';
 import { site } from '#/data/site';
 import { skills } from '#/data/skills';
+import { contactChannels } from '#/lib/contact';
 
 import { TOPOLOGY_ALIASES, TOPOLOGY_DIAGRAMS } from '../topologyDiagram';
 import { err, text } from './helpers';
@@ -28,13 +29,10 @@ const PROJECT_SLUGS = projects.map((project) => slugFor(project.title));
 const PLAYGROUND_ITEMS = playground.groups.flatMap((group) => group.items);
 const PLAYGROUND_SLUGS = PLAYGROUND_ITEMS.map((item) => slugFor(item.title));
 
-const PROFILE_LINKS: LinkItem[] = [
-  { label: 'GitHub', href: site.contact.github },
-  ...(site.contact.linkedin ? [{ label: 'LinkedIn', href: site.contact.linkedin }] : []),
-  ...(site.contact.email
-    ? [{ label: 'Email', href: `mailto:${site.contact.email}` }]
-    : []),
-];
+const PROFILE_LINKS: LinkItem[] = contactChannels.map(({ label, href }) => ({
+  label,
+  href,
+}));
 
 const CERTIFICATION_LINKS = site.certifications.map((certification) => ({
   ...certification,
@@ -200,23 +198,14 @@ const contactCommand: CommandDefinition = {
   name: 'contact',
   description: 'How to reach me',
   execute: () => {
-    const items: LinkItem[] = [];
-
-    if (site.contact.github) {
-      items.push({ label: 'GitHub', href: site.contact.github });
-    }
-    if (site.contact.email) {
-      items.push({ label: 'Email', href: `mailto:${site.contact.email}` });
-    }
-    if (site.contact.linkedin) {
-      items.push({ label: 'LinkedIn', href: site.contact.linkedin });
-    }
-
-    if (items.length === 0) {
+    if (contactChannels.length === 0) {
       return text('No contact info configured yet.', 'muted');
     }
 
-    return { type: 'links', items };
+    return {
+      type: 'links',
+      items: contactChannels.map(({ label, href }) => ({ label, href })),
+    };
   },
 };
 

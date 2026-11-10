@@ -1,5 +1,6 @@
 import { site } from '#/data/site';
 import { skills } from '#/data/skills';
+import { contactChannels, githubHandle } from '#/lib/contact';
 
 import { err, text } from './helpers';
 
@@ -44,7 +45,7 @@ const fastfetchCommand: CommandDefinition = {
   name: 'fastfetch',
   description: 'System info, terminal-style',
   execute: (_args, ctx) => {
-    const handle = site.contact.github.split('/').filter(Boolean).pop() ?? 'user';
+    const handle = githubHandle;
     const stack = ['React', 'TypeScript', 'TanStack Start', 'Tailwind CSS v4'];
     const allSkills = skills.groups.flatMap((g) => g.items);
     const browser = ctx.userAgent.match(/Firefox|Chrome|Safari|Edge/)?.[0] ?? 'Browser';
@@ -95,16 +96,10 @@ const sudoCommand: CommandDefinition = {
     const sub = args.join(' ').trim().toLowerCase();
 
     if (sub === 'hire-me' || sub === 'hire me') {
-      const items: LinkItem[] = [];
-      if (site.contact.email) {
-        items.push({ label: 'Email me', href: `mailto:${site.contact.email}` });
-      }
-      if (site.contact.linkedin) {
-        items.push({ label: 'LinkedIn', href: site.contact.linkedin });
-      }
-      if (site.contact.github) {
-        items.push({ label: 'GitHub', href: site.contact.github });
-      }
+      const items: LinkItem[] = contactChannels.map(({ id, label, href }) => ({
+        label: id === 'email' ? 'Email me' : label,
+        href,
+      }));
 
       return [
         text(`sudo hire-me: permission granted.`, 'success'),

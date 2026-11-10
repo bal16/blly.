@@ -7,16 +7,28 @@ import {
 } from '@remixicon/react';
 
 import { type SectionId, sections } from '#/data/sections';
-import { site } from '#/data/site';
+import { type ContactChannelId, contactChannels } from '#/lib/contact';
 import { cn } from '#/lib/utils';
 
 import ThemeToggle from '../ThemeToggle';
 import { Button } from '../ui/button';
 import { Sheet, SheetClose, SheetContent, SheetTitle, SheetTrigger } from '../ui/sheet';
 
-export default function MobileNav({ activeId }: { activeId: SectionId | null }) {
-  const { contact } = site;
+import type { ReactNode } from 'react';
 
+const CHANNEL_ICONS: Record<ContactChannelId, ReactNode> = {
+  email: <RiMailLine aria-hidden="true" className="size-5" />,
+  github: <RiGithubFill aria-hidden="true" className="size-5" />,
+  linkedin: <RiLinkedinFill aria-hidden="true" className="size-5" />,
+};
+
+const SR_LABELS: Record<ContactChannelId, string> = {
+  email: 'Send an email',
+  github: 'Go to My GitHub',
+  linkedin: 'Go to my LinkedIn',
+};
+
+export default function MobileNav({ activeId }: { activeId: SectionId | null }) {
   return (
     <div className="sm:hidden">
       <Sheet>
@@ -75,46 +87,25 @@ export default function MobileNav({ activeId }: { activeId: SectionId | null }) 
           </nav>
           <div className="mt-auto flex items-center gap-1.5 border-t border-border/60 px-3 py-3">
             <ThemeToggle />
-            {contact.email ? (
+            {contactChannels.map((channel) => (
               <Button
+                key={channel.id}
                 variant="ghost"
                 size="icon-lg"
                 className="rounded-full"
                 nativeButton={false}
                 render={
-                  <a href={`mailto:${contact.email}`}>
-                    <span className="sr-only">Send an email</span>
-                    <RiMailLine aria-hidden="true" className="size-5" />
+                  <a
+                    href={channel.href}
+                    target={channel.external ? '_blank' : undefined}
+                    rel={channel.external ? 'noreferrer' : undefined}
+                  >
+                    <span className="sr-only">{SR_LABELS[channel.id]}</span>
+                    {CHANNEL_ICONS[channel.id]}
                   </a>
                 }
               />
-            ) : null}
-            <Button
-              variant="ghost"
-              size="icon-lg"
-              className="rounded-full"
-              nativeButton={false}
-              render={
-                <a href={contact.github} target="_blank" rel="noreferrer">
-                  <span className="sr-only">Go to My GitHub</span>
-                  <RiGithubFill aria-hidden="true" className="size-5" />
-                </a>
-              }
-            />
-            {contact.linkedin ? (
-              <Button
-                variant="ghost"
-                size="icon-lg"
-                className="rounded-full"
-                nativeButton={false}
-                render={
-                  <a href={contact.linkedin} target="_blank" rel="noreferrer">
-                    <span className="sr-only">Go to my LinkedIn</span>
-                    <RiLinkedinFill aria-hidden="true" className="size-5" />
-                  </a>
-                }
-              />
-            ) : null}
+            ))}
           </div>
         </SheetContent>
       </Sheet>

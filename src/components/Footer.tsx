@@ -6,14 +6,26 @@ import {
   RiMailLine,
 } from '@remixicon/react';
 
-import { site } from '#/data/site';
+import { type ContactChannelId, contactChannels } from '#/lib/contact';
 
 import type { GithubActivity } from '#/lib/github';
+import type { ReactNode } from 'react';
 
 const currentYear = new Date().getFullYear();
 
+const CHANNEL_ICONS: Record<ContactChannelId, ReactNode> = {
+  email: <RiMailLine aria-hidden="true" className="size-5" />,
+  github: <RiGithubFill aria-hidden="true" className="size-5" />,
+  linkedin: <RiLinkedinFill aria-hidden="true" className="size-5" />,
+};
+
+const SR_LABELS: Record<ContactChannelId, string> = {
+  email: 'Send an email',
+  github: 'Go to my GitHub',
+  linkedin: 'Go to my LinkedIn',
+};
+
 export default function Footer({ githubActivity }: { githubActivity: GithubActivity }) {
-  const { contact } = site;
   const commit = githubActivity.latestCommit;
 
   return (
@@ -80,35 +92,18 @@ export default function Footer({ githubActivity }: { githubActivity: GithubActiv
             </p>
           </div>
           <div className="flex gap-1.5">
-            {contact.email ? (
+            {contactChannels.map((channel) => (
               <a
-                href={`mailto:${contact.email}`}
+                key={channel.id}
+                href={channel.href}
+                target={channel.external ? '_blank' : undefined}
+                rel={channel.external ? 'noreferrer' : undefined}
                 className="rounded-xl p-2 transition hover:bg-background/10 hover:text-background"
               >
-                <span className="sr-only">Send an email</span>
-                <RiMailLine aria-hidden="true" className="size-5" />
+                <span className="sr-only">{SR_LABELS[channel.id]}</span>
+                {CHANNEL_ICONS[channel.id]}
               </a>
-            ) : null}
-            <a
-              href={contact.github}
-              target="_blank"
-              rel="noreferrer"
-              className="rounded-xl p-2 transition hover:bg-background/10 hover:text-background"
-            >
-              <span className="sr-only">Go to my GitHub</span>
-              <RiGithubFill aria-hidden="true" className="size-5" />
-            </a>
-            {contact.linkedin ? (
-              <a
-                href={contact.linkedin}
-                target="_blank"
-                rel="noreferrer"
-                className="rounded-xl p-2 transition hover:bg-background/10 hover:text-background"
-              >
-                <span className="sr-only">Go to my LinkedIn</span>
-                <RiLinkedinFill aria-hidden="true" className="size-5" />
-              </a>
-            ) : null}
+            ))}
           </div>
         </div>
       </div>

@@ -1,4 +1,4 @@
-import { site } from '#/data/site';
+import { githubHandle } from '#/lib/contact';
 import { suggest } from '#/lib/terminal';
 import { cn } from '#/lib/utils';
 
@@ -28,13 +28,11 @@ function Kbd({ children }: { children: ReactNode }) {
 export function TerminalShell({ script = [], className }: TerminalShellProps) {
   const { entries, history, run } = useTerminalSession({ script });
 
-  const handle = site.contact.github.split('/').filter(Boolean).pop() ?? 'portfolio';
-
   return (
     <Terminal
       className={cn('dark max-w-full rounded-2xl scheme-dark shadow-sm', className)}
     >
-      <TerminalHeader>{`${handle}@portfolio ~`}</TerminalHeader>
+      <TerminalHeader>{`${githubHandle}@portfolio ~`}</TerminalHeader>
 
       <TerminalBody
         role="log"

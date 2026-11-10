@@ -9,6 +9,7 @@ import ScrollTop from '#/components/ScrollTop';
 import { ThemeProvider } from '#/components/theme-provider';
 import { TooltipProvider } from '#/components/ui/tooltip';
 import { site } from '#/data/site';
+import { channelsById, contactChannels } from '#/lib/contact';
 import { fetchGithubActivity } from '#/lib/github';
 
 import appCss from '#/styles.css?url';
@@ -27,11 +28,8 @@ const JSON_LD = {
   image: `${SITE_URL}/og.png`,
   description: DESCRIPTION,
   jobTitle: site.role,
-  email: site.contact.email,
-  sameAs: [
-    site.contact.github,
-    ...(site.contact.linkedin ? [site.contact.linkedin] : []),
-  ],
+  email: channelsById.email?.display,
+  sameAs: contactChannels.filter((c) => c.external).map((c) => c.href),
 };
 
 export const Route = createRootRoute({

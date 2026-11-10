@@ -7,11 +7,18 @@ import {
   RiMailLine,
 } from '@remixicon/react';
 import { m, useReducedMotion } from 'motion/react';
-import { useEffect, useRef, useState } from 'react';
+import { type ReactNode, useEffect, useRef, useState } from 'react';
 
 import Reveal from '#/components/Reveal';
 import { sectionsById } from '#/data/sections';
 import { site } from '#/data/site';
+import { type ContactChannelId, contactChannels } from '#/lib/contact';
+
+const CHANNEL_ICONS: Record<ContactChannelId, ReactNode> = {
+  email: <RiMailLine className="size-5" />,
+  github: <RiGithubFill className="size-5" />,
+  linkedin: <RiLinkedinFill className="size-5" />,
+};
 
 function ContactRow({
   href,
@@ -102,15 +109,6 @@ export default function Contact() {
     }
   };
 
-  const detailOf = (url: string) => {
-    try {
-      const parsed = new URL(url);
-      return `${parsed.host}${parsed.pathname}`;
-    } catch {
-      return undefined;
-    }
-  };
-
   return (
     <section id={sectionsById.contact.id} className="scroll-mt-24 py-16 sm:py-24">
       <div className="mx-auto w-full max-w-7xl px-6 sm:px-10">
@@ -161,35 +159,18 @@ export default function Contact() {
 
           <div className="order-3 min-w-0 lg:order-none lg:col-start-2 lg:row-start-1">
             <ul className="flex flex-col gap-1">
-              {contact.email ? (
+              {contactChannels.map((channel, index) => (
                 <ContactRow
-                  href={`mailto:${contact.email}`}
-                  label="Send an email"
-                  icon={<RiMailLine className="size-5" />}
-                  delay={0.12}
+                  key={channel.id}
+                  href={channel.href}
+                  label={channel.id === 'email' ? 'Send an email' : channel.label}
+                  detail={channel.id === 'email' ? undefined : channel.display}
+                  icon={CHANNEL_ICONS[channel.id]}
+                  external={channel.external}
+                  delay={0.12 + index * 0.06}
                   reduce={reduce}
                 />
-              ) : null}
-              <ContactRow
-                href={contact.github}
-                label="GitHub"
-                detail={detailOf(contact.github)}
-                icon={<RiGithubFill className="size-5" />}
-                external
-                delay={0.18}
-                reduce={reduce}
-              />
-              {contact.linkedin ? (
-                <ContactRow
-                  href={contact.linkedin}
-                  label="LinkedIn"
-                  detail={detailOf(contact.linkedin)}
-                  icon={<RiLinkedinFill className="size-5" />}
-                  external
-                  delay={0.24}
-                  reduce={reduce}
-                />
-              ) : null}
+              ))}
             </ul>
           </div>
         </div>

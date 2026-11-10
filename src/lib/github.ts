@@ -1,5 +1,7 @@
 import { createServerFn } from '@tanstack/react-start';
 
+import { channelsById, githubHandle } from '#/lib/contact';
+
 export type GithubEvent = {
   type?: string;
   repo?: { name?: string };
@@ -29,7 +31,7 @@ export type GithubActivity = {
   recentPushes: number;
 };
 
-const GITHUB_USERNAME = 'bal16';
+const GITHUB_USERNAME = githubHandle;
 const GITHUB_EVENTS_URL = `https://api.github.com/users/${GITHUB_USERNAME}/events/public?per_page=30`;
 const CACHE_TTL_MS = 5 * 60 * 1000;
 
@@ -122,7 +124,7 @@ export const fetchGithubActivity = createServerFn({ method: 'GET' }).handler(
 
     const fallback: GithubActivity = {
       username: GITHUB_USERNAME,
-      profileUrl: `https://github.com/${GITHUB_USERNAME}`,
+      profileUrl: channelsById.github?.href ?? `https://github.com/${GITHUB_USERNAME}`,
       latestCommit: null,
       recentPushes: 0,
     };
