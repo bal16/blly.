@@ -11,6 +11,7 @@ import {
 import { BrandIcon, getCertIcon, getSkillIcon } from '#/components/icons';
 import Reveal, { RevealItem } from '#/components/Reveal';
 import { Tooltip, TooltipContent, TooltipTrigger } from '#/components/ui/tooltip';
+import { certifications } from '#/data/certifications';
 import { sectionsById } from '#/data/sections';
 import { site } from '#/data/site';
 import { skills } from '#/data/skills';
@@ -23,7 +24,7 @@ const GROUP_ICONS: Record<string, typeof RiCodeLine> = {
 };
 
 export default function About() {
-  const { about, certifications } = site;
+  const { about } = site;
   const filled = skills.groups.filter((group) => group.items.length > 0);
   const learning = skills.currently?.length ? skills.currently : undefined;
   const hasLedger = filled.length > 0 || learning !== undefined;

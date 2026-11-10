@@ -1,3 +1,4 @@
+import { certifications } from '#/data/certifications';
 import { featuredProjects, playgroundProjects } from '#/data/projects';
 import { site } from '#/data/site';
 import { skills } from '#/data/skills';
@@ -32,7 +33,7 @@ const PROFILE_LINKS: LinkItem[] = contactChannels.map(({ label, href }) => ({
   href,
 }));
 
-const CERTIFICATION_LINKS = site.certifications.map((certification) => ({
+const CERTIFICATION_LINKS = certifications.map((certification) => ({
   ...certification,
   slug:
     certification.label === 'Google Cloud Skills Boost'

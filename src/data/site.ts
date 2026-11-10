@@ -1,7 +1,6 @@
-export type CertificationLink = {
-  label: string;
-  href: string;
-};
+import { type Certification, certifications } from '#/data/certifications';
+
+export type CertificationLink = Certification;
 
 export type Site = {
   name: string;
@@ -11,7 +10,7 @@ export type Site = {
     currently?: string;
     open_to?: string;
   };
-  certifications: CertificationLink[];
+  certifications: Certification[];
   contact: {
     email?: string;
     github: string;
@@ -32,24 +31,7 @@ export const site: Site = {
       "and CI/CD — and putting them to work on this site's own deployment.",
     open_to: 'Open to junior software, cloud, and DevOps roles.',
   },
-  certifications: [
-    {
-      label: 'Credly',
-      href: 'https://www.credly.com/users/ahmad-hamid-balya/badges/credly',
-    },
-    {
-      label: 'Google Cloud Skills Boost',
-      href: 'https://www.skills.google/public_profiles/56da1121-8762-46c4-88d5-f970eb2c172a',
-    },
-    {
-      label: 'Dicoding',
-      href: 'https://www.dicoding.com/users/bal-balyaaa',
-    },
-    {
-      label: 'Others',
-      href: 'https://www.linkedin.com/in/ahmad-hamid-balya-17313b327/details/certifications',
-    },
-  ],
+  certifications,
   contact: {
     email: 'ahmadhamidbalya@gmail.com',
     github: 'https://github.com/bal16',

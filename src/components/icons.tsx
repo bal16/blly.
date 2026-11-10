@@ -1,4 +1,4 @@
-import { brandIcons } from '#/data/brand-icons';
+import { brandIcons } from './brand-icons';
 
 import type { FC } from 'react';
 
