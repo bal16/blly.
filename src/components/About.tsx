@@ -7,10 +7,9 @@ import {
   RiTerminalBoxLine,
   RiVerifiedBadgeLine,
 } from '@remixicon/react';
-import { m, useReducedMotion } from 'motion/react';
 
 import { BrandIcon, getCertIcon, getSkillIcon } from '#/components/icons';
-import Reveal from '#/components/Reveal';
+import Reveal, { RevealItem } from '#/components/Reveal';
 import { Tooltip, TooltipContent, TooltipTrigger } from '#/components/ui/tooltip';
 import { sectionsById } from '#/data/sections';
 import { site } from '#/data/site';
@@ -28,14 +27,11 @@ export default function About() {
   const filled = skills.groups.filter((group) => group.items.length > 0);
   const learning = skills.currently?.length ? skills.currently : undefined;
   const hasLedger = filled.length > 0 || learning !== undefined;
-  const reduce = useReducedMotion();
 
   const bases = filled.map((_, index) =>
     filled.slice(0, index).reduce((sum, group) => sum + group.items.length, 0),
   );
   const totalFilled = filled.reduce((sum, group) => sum + group.items.length, 0);
-  const chipDelay = (groupIndex: number, itemIndex: number) =>
-    Math.min((bases[groupIndex] + itemIndex) * 0.04, 0.4);
 
   const iconChipClass =
     'inline-flex size-8 cursor-help items-center justify-center rounded-full border text-foreground transition-colors hover:bg-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring';
@@ -163,26 +159,14 @@ export default function About() {
                           </dt>
                           <dd>
                             <ul className="flex flex-wrap gap-2">
-                              {group.items.map((item, itemIndex) => {
-                                const delay = chipDelay(groupIndex, itemIndex);
-                                return reduce ? (
-                                  <li key={item}>{renderSkillChip(item)}</li>
-                                ) : (
-                                  <m.li
-                                    key={item}
-                                    initial={{ opacity: 0, y: 12 }}
-                                    whileInView={{ opacity: 1, y: 0 }}
-                                    viewport={{ once: true, margin: '0px 0px -40px 0px' }}
-                                    transition={{
-                                      duration: 0.35,
-                                      delay,
-                                      ease: 'easeOut',
-                                    }}
-                                  >
-                                    {renderSkillChip(item)}
-                                  </m.li>
-                                );
-                              })}
+                              {group.items.map((item, itemIndex) => (
+                                <RevealItem
+                                  key={item}
+                                  index={bases[groupIndex] + itemIndex}
+                                >
+                                  {renderSkillChip(item)}
+                                </RevealItem>
+                              ))}
                             </ul>
                           </dd>
                         </div>
@@ -202,22 +186,11 @@ export default function About() {
                       {'Currently learning'}
                     </p>
                     <ul className="flex flex-wrap gap-2">
-                      {learning.map((item, itemIndex) => {
-                        const delay = Math.min((totalFilled + itemIndex) * 0.04, 0.4);
-                        return reduce ? (
-                          <li key={item}>{renderSkillChip(item, true)}</li>
-                        ) : (
-                          <m.li
-                            key={item}
-                            initial={{ opacity: 0, y: 12 }}
-                            whileInView={{ opacity: 1, y: 0 }}
-                            viewport={{ once: true, margin: '0px 0px -40px 0px' }}
-                            transition={{ duration: 0.35, delay, ease: 'easeOut' }}
-                          >
-                            {renderSkillChip(item, true)}
-                          </m.li>
-                        );
-                      })}
+                      {learning.map((item, itemIndex) => (
+                        <RevealItem key={item} index={totalFilled + itemIndex}>
+                          {renderSkillChip(item, true)}
+                        </RevealItem>
+                      ))}
                     </ul>
                   </div>
                 ) : null}

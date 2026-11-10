@@ -1,7 +1,7 @@
 import { RiExternalLinkLine, RiGithubFill } from '@remixicon/react';
-import { m, useReducedMotion } from 'motion/react';
 import { useState } from 'react';
 
+import { RevealItem } from '#/components/Reveal';
 import { TerminalShell } from '#/components/terminal';
 import { playground, type PlaygroundItem } from '#/data/playground';
 import { sectionsById } from '#/data/sections';
@@ -64,7 +64,6 @@ export default function PlaygroundTeaser() {
       ? playground.groups
       : playground.groups.filter((group) => group.label === filter);
 
-  const reduce = useReducedMotion();
   const bases = groups.map((_, index) =>
     groups.slice(0, index).reduce((sum, group) => sum + group.items.length, 0),
   );
@@ -112,24 +111,11 @@ export default function PlaygroundTeaser() {
                     {group.label}
                   </h3>
                   <ul className="mt-2 flex flex-col">
-                    {group.items.map((item, itemIndex) => {
-                      const delay = Math.min((bases[groupIndex] + itemIndex) * 0.06, 0.3);
-                      return reduce ? (
-                        <li key={item.title}>
-                          <ExperimentRow item={item} />
-                        </li>
-                      ) : (
-                        <m.li
-                          key={item.title}
-                          initial={{ opacity: 0, y: 12 }}
-                          whileInView={{ opacity: 1, y: 0 }}
-                          viewport={{ once: true, margin: '0px 0px -40px 0px' }}
-                          transition={{ duration: 0.35, delay, ease: 'easeOut' }}
-                        >
-                          <ExperimentRow item={item} />
-                        </m.li>
-                      );
-                    })}
+                    {group.items.map((item, itemIndex) => (
+                      <RevealItem key={item.title} index={bases[groupIndex] + itemIndex}>
+                        <ExperimentRow item={item} />
+                      </RevealItem>
+                    ))}
                   </ul>
                 </div>
               ))}

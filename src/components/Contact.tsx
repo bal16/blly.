@@ -6,10 +6,9 @@ import {
   RiLinkedinFill,
   RiMailLine,
 } from '@remixicon/react';
-import { m, useReducedMotion } from 'motion/react';
 import { type ReactNode, useEffect, useRef, useState } from 'react';
 
-import Reveal from '#/components/Reveal';
+import Reveal, { RevealItem } from '#/components/Reveal';
 import { sectionsById } from '#/data/sections';
 import { site } from '#/data/site';
 import { type ContactChannelId, contactChannels } from '#/lib/contact';
@@ -26,16 +25,14 @@ function ContactRow({
   detail,
   icon,
   external,
-  delay,
-  reduce,
+  index,
 }: {
   href: string;
   label: string;
   detail?: string;
   icon: React.ReactNode;
   external?: boolean;
-  delay: number;
-  reduce: boolean;
+  index: number;
 }) {
   const body = (
     <>
@@ -60,8 +57,8 @@ function ContactRow({
   const cls =
     'group flex items-center gap-4 rounded-xl px-4 py-3.5 transition-colors hover:bg-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground';
 
-  return reduce ? (
-    <li>
+  return (
+    <RevealItem as="li" index={index} baseDelay={0.12} step={0.06}>
       <a
         href={href}
         {...(external ? { target: '_blank', rel: 'noreferrer' } : {})}
@@ -69,22 +66,7 @@ function ContactRow({
       >
         {body}
       </a>
-    </li>
-  ) : (
-    <m.li
-      initial={{ opacity: 0, y: 12 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: '0px 0px -40px 0px' }}
-      transition={{ duration: 0.35, delay, ease: 'easeOut' }}
-    >
-      <a
-        href={href}
-        {...(external ? { target: '_blank', rel: 'noreferrer' } : {})}
-        className={cls}
-      >
-        {body}
-      </a>
-    </m.li>
+    </RevealItem>
   );
 }
 
@@ -92,7 +74,6 @@ export default function Contact() {
   const { contact } = site;
   const [copied, setCopied] = useState(false);
   const timer = useRef<number | undefined>(undefined);
-  const reduce = useReducedMotion() ?? false;
 
   useEffect(() => () => window.clearTimeout(timer.current), []);
 
@@ -167,8 +148,7 @@ export default function Contact() {
                   detail={channel.id === 'email' ? undefined : channel.display}
                   icon={CHANNEL_ICONS[channel.id]}
                   external={channel.external}
-                  delay={0.12 + index * 0.06}
-                  reduce={reduce}
+                  index={index}
                 />
               ))}
             </ul>
