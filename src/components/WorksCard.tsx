@@ -1,7 +1,9 @@
-import { RiAddLine, RiArrowRightUpLine } from '@remixicon/react';
+import { RiAddLine, RiArrowRightUpLine, RiExternalLinkLine } from '@remixicon/react';
 import { useState } from 'react';
 
 import { cn } from '#/lib/utils';
+
+import type { ProjectLinkKind } from '#/data/projects';
 
 export type WorkCardProps = {
   index: number;
@@ -15,6 +17,9 @@ export type WorkCardProps = {
   tags: string[];
   /** Public repo or live demo — linked from the open panel body. */
   href?: string;
+  hrefKind?: ProjectLinkKind;
+  /** Live demo URL if available alongside or instead of the repository */
+  demoHref?: string;
   /** Screenshot of the work; cards without a thumbnail rest on the skeleton. */
   thumbnail: string;
   thumbnailFit?: 'cover' | 'contain';
@@ -45,6 +50,8 @@ export function WorkCard({
   role,
   tags,
   href,
+  hrefKind,
+  demoHref,
   thumbnail,
   thumbnailFit = 'cover',
   open,
@@ -185,16 +192,34 @@ export function WorkCard({
                 </li>
               ))}
             </ul>
-            {href ? (
-              <a
-                href={href}
-                target="_blank"
-                rel="noreferrer"
-                className="mt-4 inline-flex items-center gap-1.5 text-sm font-medium underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground"
-              >
-                {'View repository'}
-                <RiArrowRightUpLine aria-hidden="true" className="size-4" />
-              </a>
+            {demoHref || href ? (
+              <div className="mt-4 flex flex-wrap items-center gap-4">
+                {demoHref ? (
+                  <a
+                    href={demoHref}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-1.5 text-sm font-medium underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground"
+                  >
+                    {'Live demo'}
+                    <RiExternalLinkLine aria-hidden="true" className="size-4" />
+                  </a>
+                ) : null}
+                {href ? (
+                  <a
+                    href={href}
+                    target="_blank"
+                    rel="noreferrer"
+                    className={cn(
+                      'inline-flex items-center gap-1.5 text-sm font-medium underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground',
+                      demoHref && 'text-muted-foreground hover:text-foreground',
+                    )}
+                  >
+                    {hrefKind === 'demo' ? 'Live demo' : 'View repository'}
+                    <RiArrowRightUpLine aria-hidden="true" className="size-4" />
+                  </a>
+                ) : null}
+              </div>
             ) : null}
           </div>
         </div>

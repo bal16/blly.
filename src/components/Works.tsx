@@ -125,6 +125,8 @@ export default function Works() {
                   role={project.role}
                   tags={project.tags}
                   href={project.href}
+                  hrefKind={project.hrefKind}
+                  demoHref={project.demoHref}
                   thumbnail={project.thumbnail ?? ''}
                   thumbnailFit={project.thumbnailFit}
                   open={openIndex === index}
