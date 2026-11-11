@@ -174,6 +174,28 @@ describe('submit', () => {
     }
   });
 
+  test('open resolves a work with both demo and source to live demo and repo links', () => {
+    const opened: string[] = [];
+    const session = submit(createSession(), 'open work spk-gis', {
+      ...ctx,
+      openUrl: (url) => opened.push(url),
+    });
+
+    expect(opened).toEqual(['https://spk-gis.vercel.app']);
+    const outputs = commandOutputs(session.entries);
+    expect(outputs.length).toBe(2);
+    expect(outputs[0]).toMatchObject({
+      type: 'link',
+      label: 'Open SPK GIS (Live demo) →',
+      href: 'https://spk-gis.vercel.app',
+    });
+    expect(outputs[1]).toMatchObject({
+      type: 'link',
+      label: 'Open SPK GIS (Source) →',
+      href: 'https://github.com/bal16/SPK-GIS',
+    });
+  });
+
   test('open opens the URL while keeping its clickable link output', () => {
     const opened: string[] = [];
     const session = submit(createSession(), 'open profile github', {
@@ -200,6 +222,28 @@ describe('submit', () => {
     if (link?.type === 'link') {
       expect(link.href).toBe(item!.href!);
     }
+  });
+
+  test('open resolves a playground item with both demo and source', () => {
+    const opened: string[] = [];
+    const session = submit(createSession(), 'open playground mysc', {
+      ...ctx,
+      openUrl: (url) => opened.push(url),
+    });
+
+    expect(opened).toEqual(['https://mysc.vercel.app']);
+    const outputs = commandOutputs(session.entries);
+    expect(outputs.length).toBe(2);
+    expect(outputs[0]).toMatchObject({
+      type: 'link',
+      label: 'Open mysc (Live demo) →',
+      href: 'https://mysc.vercel.app',
+    });
+    expect(outputs[1]).toMatchObject({
+      type: 'link',
+      label: 'Open mysc (Source) →',
+      href: 'https://github.com/bal16/mysc',
+    });
   });
 
   test('open resolves profile and certification links', () => {

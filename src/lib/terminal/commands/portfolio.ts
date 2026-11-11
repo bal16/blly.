@@ -94,8 +94,24 @@ const openCommand: CommandDefinition = {
         (p) => p.slug === target || slugFor(p.title) === target,
       );
       if (project) {
-        return project.href
-          ? openLink(ctx, `Open ${project.title} →`, project.href)
+        if (project.demoHref && project.href) {
+          ctx.openUrl(project.demoHref);
+          return [
+            {
+              type: 'link',
+              label: `Open ${project.title} (Live demo) →`,
+              href: project.demoHref,
+            },
+            {
+              type: 'link',
+              label: `Open ${project.title} (Source) →`,
+              href: project.href,
+            },
+          ];
+        }
+        const primaryHref = project.demoHref ?? project.href;
+        return primaryHref
+          ? openLink(ctx, `Open ${project.title} →`, primaryHref)
           : text(`${project.title} — repo not public yet.`, 'muted');
       }
     }
@@ -105,8 +121,24 @@ const openCommand: CommandDefinition = {
         (p) => p.slug === target || slugFor(p.title) === target,
       );
       if (item) {
-        return item.href
-          ? openLink(ctx, `Open ${item.title} →`, item.href)
+        if (item.demoHref && item.href) {
+          ctx.openUrl(item.demoHref);
+          return [
+            {
+              type: 'link',
+              label: `Open ${item.title} (Live demo) →`,
+              href: item.demoHref,
+            },
+            {
+              type: 'link',
+              label: `Open ${item.title} (Source) →`,
+              href: item.href,
+            },
+          ];
+        }
+        const primaryHref = item.demoHref ?? item.href;
+        return primaryHref
+          ? openLink(ctx, `Open ${item.title} →`, primaryHref)
           : text(`${item.title} — repo not public yet.`, 'muted');
       }
     }
