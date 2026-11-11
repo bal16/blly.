@@ -11,21 +11,56 @@ const ALL = 'all';
 const FILTERS = [ALL, ...playground.groups.map((group) => group.label)];
 
 function ExperimentRow({ item }: { item: PlaygroundItem }) {
-  const isDemo = item.hrefKind === 'demo';
-  const body = (
-    <>
-      <div className="flex items-start justify-between gap-3">
+  const demoUrl = item.demoHref ?? (item.hrefKind === 'demo' ? item.href : undefined);
+  const sourceUrl =
+    item.href && (item.hrefKind !== 'demo' || item.demoHref) ? item.href : undefined;
+  const isClickable = Boolean(demoUrl || sourceUrl);
+
+  return (
+    <div
+      className={cn(
+        'group relative block rounded-xl p-2.5 transition-colors',
+        isClickable && 'hover:bg-accent',
+      )}
+    >
+      <div className="flex flex-wrap items-start justify-between gap-x-3 gap-y-1">
         <h4 className="text-base font-semibold text-foreground">{item.title}</h4>
-        {item.href ? (
-          <span className="inline-flex shrink-0 items-center gap-1.5 text-xs font-medium text-muted-foreground transition-colors group-hover:text-foreground">
-            {isDemo ? 'Live demo' : 'Source'}
-            {isDemo ? (
+        <div className="flex shrink-0 items-center gap-3">
+          {demoUrl ? (
+            <a
+              href={demoUrl}
+              target="_blank"
+              rel="noreferrer"
+              aria-label={`${item.title} live demo`}
+              className={cn(
+                'inline-flex items-center gap-1.5 text-xs font-medium text-muted-foreground transition-colors group-hover:text-foreground',
+                'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground',
+                'after:absolute after:inset-0 after:rounded-xl after:content-[""]',
+              )}
+            >
+              {'Live demo'}
               <RiExternalLinkLine aria-hidden="true" className="size-4" />
-            ) : (
+            </a>
+          ) : null}
+          {sourceUrl ? (
+            <a
+              href={sourceUrl}
+              target="_blank"
+              rel="noreferrer"
+              aria-label={`${item.title} source code`}
+              className={cn(
+                'inline-flex items-center gap-1.5 text-xs font-medium text-muted-foreground transition-colors group-hover:text-foreground',
+                'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground',
+                demoUrl
+                  ? 'relative z-10 hover:underline'
+                  : 'after:absolute after:inset-0 after:rounded-xl after:content-[""]',
+              )}
+            >
+              {'Source'}
               <RiGithubFill aria-hidden="true" className="size-4" />
-            )}
-          </span>
-        ) : null}
+            </a>
+          ) : null}
+        </div>
       </div>
       <p className="mt-0.5 text-base text-muted-foreground">{item.description}</p>
       {item.role ? <p className="mt-1 text-sm text-foreground/80">{item.role}</p> : null}
@@ -39,21 +74,7 @@ function ExperimentRow({ item }: { item: PlaygroundItem }) {
           </li>
         ))}
       </ul>
-    </>
-  );
-
-  if (!item.href) {
-    return <div className="block rounded-xl p-2.5">{body}</div>;
-  }
-  return (
-    <a
-      href={item.href}
-      target="_blank"
-      rel="noreferrer"
-      className="group block rounded-xl p-2.5 transition-colors hover:bg-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground"
-    >
-      {body}
-    </a>
+    </div>
   );
 }
 
