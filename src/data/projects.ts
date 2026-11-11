@@ -17,6 +17,7 @@ export type Project = {
   thumbnailFit?: 'cover' | 'contain';
   href?: string;
   hrefKind?: ProjectLinkKind;
+  demoHref?: string;
 };
 
 export const projects: Project[] = [
@@ -42,6 +43,7 @@ export const projects: Project[] = [
     thumbnail: '/shots/spk-gis.webp',
     href: 'https://github.com/bal16/SPK-GIS',
     hrefKind: 'source',
+    demoHref: 'https://spk-gis.vercel.app',
     tier: 'featured',
   },
   {
@@ -114,8 +116,9 @@ export const projects: Project[] = [
     summary:
       'A fast, responsive score counter for badminton and other short games, built with React, Vite, and Tailwind CSS.',
     tags: ['React', 'Vite', 'Tailwind CSS'],
-    href: 'https://mysc.vercel.app',
-    hrefKind: 'demo',
+    href: 'https://github.com/bal16/mysc',
+    hrefKind: 'source',
+    demoHref: 'https://mysc.vercel.app',
     tier: 'playground',
     group: 'Work in progress',
   },
@@ -127,8 +130,9 @@ export const projects: Project[] = [
     summary:
       'Learning Vue templating through Nuxt — a small content-driven site built with Nuxt Content, deployed on Vercel.',
     tags: ['Nuxt', 'Vue', 'markdown'],
-    href: 'https://markcache.vercel.app',
-    hrefKind: 'demo',
+    href: 'https://github.com/bal16/markcache',
+    hrefKind: 'source',
+    demoHref: 'https://markcache.vercel.app',
     tier: 'playground',
     group: 'Learning',
   },

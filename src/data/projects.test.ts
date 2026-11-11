@@ -45,10 +45,19 @@ describe('unified project model', () => {
     const spk = findProjectBySlug('spk-gis');
     expect(spk?.title).toBe('SPK GIS');
     expect(spk?.tier).toBe('featured');
+    expect(spk?.demoHref).toBe('https://spk-gis.vercel.app');
 
     const declic = findProjectBySlug('declic');
     expect(declic?.title).toBe('declic');
     expect(declic?.tier).toBe('playground');
+
+    const mysc = findProjectBySlug('mysc');
+    expect(mysc?.demoHref).toBe('https://mysc.vercel.app');
+    expect(mysc?.href).toBe('https://github.com/bal16/mysc');
+
+    const markcache = findProjectBySlug('markcache');
+    expect(markcache?.demoHref).toBe('https://markcache.vercel.app');
+    expect(markcache?.href).toBe('https://github.com/bal16/markcache');
 
     const nonExistent = findProjectBySlug('unknown-project');
     expect(nonExistent).toBeUndefined();
