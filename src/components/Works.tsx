@@ -102,16 +102,16 @@ export default function Works() {
         <div className="sticky top-0 flex h-dvh flex-col justify-center motion-reduce:static motion-reduce:h-auto">
           <m.div
             style={reduce ? undefined : { clipPath }}
-            className="flex min-h-dvh w-full flex-col justify-center bg-background px-6 py-0 motion-reduce:py-16"
+            className="flex min-h-dvh w-full flex-col justify-center bg-background px-4 py-0 motion-reduce:py-16 sm:px-6"
           >
-            <div className="mx-auto flex h-dvh w-full max-w-7xl flex-col gap-2.5 pt-18 pb-4 motion-reduce:h-auto lg:h-[78svh] lg:flex-row lg:gap-8 lg:py-0">
+            <div className="mx-auto flex h-dvh w-full max-w-7xl flex-col gap-2.5 pt-24 pb-4 motion-reduce:h-auto sm:gap-3 lg:h-[78svh] lg:flex-row lg:gap-8 lg:py-0">
               <h2
                 className={cn(
                   'flex items-center justify-center rounded-2xl bg-accent lg:rounded-3xl',
-                  'px-4 py-2 lg:min-w-0 lg:flex-1 lg:basis-0 lg:justify-center lg:px-0 lg:py-0',
+                  'px-5 py-3 sm:py-3.5 lg:min-w-0 lg:flex-1 lg:basis-0 lg:justify-center lg:px-0 lg:py-0',
                 )}
               >
-                <span className="text-xs font-semibold sm:text-sm lg:rotate-180 lg:[writing-mode:vertical-rl]">
+                <span className="text-sm font-semibold lg:rotate-180 lg:[writing-mode:vertical-rl]">
                   Selected work
                 </span>
               </h2>

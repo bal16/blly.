@@ -76,10 +76,10 @@ export function WorkCard({
     >
       {open &&
         (hasShot ? (
-          // Screenshot as the illustration only: nothing renders over it.
+          // Screenshot as the illustration only: takes remaining flexible space.
           <div
             aria-hidden="true"
-            className="relative h-32 shrink-0 sm:h-40 lg:h-auto lg:min-h-56 lg:flex-1"
+            className="relative min-h-36 flex-1 sm:min-h-48 lg:min-h-56"
           >
             <img
               src={thumbnail}
@@ -97,7 +97,7 @@ export function WorkCard({
         ) : (
           <div
             aria-hidden="true"
-            className="relative flex h-32 shrink-0 flex-col gap-3 p-4 sm:h-40 sm:p-5 lg:h-auto lg:min-h-56 lg:flex-1 lg:gap-4 lg:pt-10"
+            className="relative flex min-h-36 flex-1 flex-col gap-3 p-4 sm:min-h-48 sm:p-5 lg:min-h-56 lg:gap-4 lg:pt-10"
           >
             <div className="h-2.5 w-1/3 rounded-full bg-foreground/10" />
             <div className="h-2.5 w-1/4 rounded-full bg-foreground/10" />
@@ -164,7 +164,7 @@ export function WorkCard({
         />
       </button>
       {open && (
-        <div className="relative z-20 flex min-h-0 flex-1 flex-col justify-between overflow-y-auto bg-background p-4 sm:p-5 lg:overflow-visible lg:p-6">
+        <div className="relative z-20 flex shrink-0 flex-col gap-2.5 overflow-y-auto bg-background p-4 sm:gap-3 sm:p-5 lg:gap-3.5 lg:p-6">
           <div>
             <h3 className="text-base font-semibold text-foreground sm:text-lg">
               {title}
@@ -182,7 +182,7 @@ export function WorkCard({
             ) : null}
           </div>
 
-          <div className="mt-2.5 sm:mt-3">
+          <div>
             <ul className="flex flex-wrap gap-1.5">
               {tags.map((tag) => (
                 <li
@@ -194,7 +194,7 @@ export function WorkCard({
               ))}
             </ul>
             {demoHref || href ? (
-              <div className="mt-3 flex flex-wrap items-center gap-3 sm:gap-4">
+              <div className="mt-2.5 flex flex-wrap items-center gap-3 sm:mt-3 sm:gap-4">
                 {demoHref ? (
                   <a
                     href={demoHref}
