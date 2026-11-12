@@ -261,7 +261,7 @@ describe('submit', () => {
   });
 
   test('topology outputs desktop and mobile-responsive diagram lines', () => {
-    for (const target of ['beatwell', 'nocap', 'spk', 'declic']) {
+    for (const target of ['beatwell', 'nocap', 'spk', 'declic', 'satpol']) {
       const session = submit(createSession(), `topology ${target}`, ctx);
       const [output] = commandOutputs(session.entries);
 
@@ -321,12 +321,13 @@ describe('suggest', () => {
   });
 
   test('completes topology targets without duplicate aliases', () => {
-    expect(suggest('topology s')).toEqual(['topology spk']);
+    expect(suggest('topology s')).toEqual(['topology spk', 'topology satpol']);
     expect(suggest('topology ')).toEqual([
       'topology nocap',
       'topology beatwell',
       'topology spk',
       'topology declic',
+      'topology satpol',
     ]);
   });
 

@@ -122,6 +122,19 @@ export const projects: Project[] = [
     tier: 'playground',
     group: 'Work in progress',
   },
+  {
+    slug: 'satpol',
+    title: 'Satpol PP',
+    summary:
+      'A public-profile and information portal for Satpol PP Kota Semarang — news, galleries, ' +
+      'services, and public documents, all editable from an admin panel.',
+    tags: ['Laravel', 'PHP', 'Blade', 'Tailwind CSS', 'Vite', 'Postgres', 'Docker', 'S3'],
+    href: 'https://github.com/bal16/satpol',
+    hrefKind: 'source',
+    demoHref: 'https://satpol.vercel.app',
+    tier: 'playground',
+    group: 'Work in progress',
+  },
 
   // --- Playground Items (Learning) ---
   {

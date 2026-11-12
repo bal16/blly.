@@ -160,6 +160,47 @@ export const DECLIC_TOPOLOGY_MOBILE_DIAGRAM = [
   'declic — photo-exhibition & gallery platform.',
 ];
 
+export const SATPOL_TOPOLOGY_DIAGRAM = [
+  '                    GitHub push',
+  '                         │',
+  '                         ▼',
+  '           ┌───────────────────────────┐',
+  '           │  Vercel build             │',
+  '           │  Vite assets + Composer   │',
+  '           └─────────────┬─────────────┘',
+  '                         │ container (FrankenPHP)',
+  '                         ▼',
+  '┌────────────┐   HTTP   ┌────────────────────────┐   SQL    ┌──────────────────┐',
+  '│  Browser   │─────────▶│  FrankenPHP (Caddy)    │─────────▶│  PostgreSQL      │',
+  '│  Blade UI  │◀─────────│  Laravel 12 app        │◀─────────│  (Neon / local)  │',
+  '└────────────┘   HTML   └───────────┬────────────┘          └──────────────────┘',
+  '                                    │ S3 API (images)',
+  '                        ┌───────────▼────────────┐',
+  '                        │  Object storage        │',
+  '                        │  Neon / Silo (S3)      │',
+  '                        └────────────────────────┘',
+  '',
+  'satpol — Laravel 12 profile site for Satpol PP Semarang.',
+];
+
+export const SATPOL_TOPOLOGY_MOBILE_DIAGRAM = [
+  '┌─────────────────────────┐',
+  '│ Browser (Blade + Vite)  │',
+  '└────────────┬────────────┘',
+  '             │ HTTP',
+  '┌────────────▼────────────┐',
+  '│ FrankenPHP (Caddy)      │',
+  '│ Laravel 12 app          │',
+  '└─────┬─────────────┬─────┘',
+  '      │ SQL         │ S3 API',
+  '┌─────▼───────┐┌────▼────────┐',
+  '│ PostgreSQL  ││Object Store │',
+  '│(Neon/local) ││(Neon/Silo)  │',
+  '└─────────────┘└─────────────┘',
+  '',
+  'satpol — Laravel on FrankenPHP.',
+];
+
 export const TOPOLOGY_DIAGRAMS: Record<string, TopologyDiagram> = {
   nocap: {
     desktop: NOCAP_TOPOLOGY_DIAGRAM,
@@ -176,6 +217,10 @@ export const TOPOLOGY_DIAGRAMS: Record<string, TopologyDiagram> = {
   declic: {
     desktop: DECLIC_TOPOLOGY_DIAGRAM,
     mobile: DECLIC_TOPOLOGY_MOBILE_DIAGRAM,
+  },
+  satpol: {
+    desktop: SATPOL_TOPOLOGY_DIAGRAM,
+    mobile: SATPOL_TOPOLOGY_MOBILE_DIAGRAM,
   },
 };
 
