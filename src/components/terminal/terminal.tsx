@@ -157,7 +157,10 @@ export const TerminalBody = forwardRef<HTMLDivElement, TerminalBodyProps>(
             ref.current = node;
           }
         }}
-        className={cn('flex-1 scrollbar-thin overflow-x-auto overflow-y-auto', className)}
+        className={cn(
+          '@container flex-1 scrollbar-thin overflow-x-auto overflow-y-auto',
+          className,
+        )}
         {...rest}
       >
         {children}

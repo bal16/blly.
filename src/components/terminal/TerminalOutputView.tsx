@@ -66,8 +66,13 @@ export function OutputView({ output }: { output: TerminalOutput }) {
       if (output.mobileLines) {
         return (
           <div className={cn(output.preserve ? 'space-y-0' : 'space-y-0.5', toneClass)}>
-            <div className="hidden sm:block">{renderLines(output.lines)}</div>
-            <div className="block sm:hidden">{renderLines(output.mobileLines)}</div>
+            {/* Pick by terminal width, not viewport: the ASCII diagram must fit
+                its column, and the terminal is narrower than the page in grids.
+                Desktop diagrams are capped at 80 chars (topologyDiagram.ts). */}
+            <div className="hidden @min-[80ch]:block">{renderLines(output.lines)}</div>
+            <div className="block @min-[80ch]:hidden">
+              {renderLines(output.mobileLines)}
+            </div>
           </div>
         );
       }
