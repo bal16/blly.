@@ -64,13 +64,20 @@ export function OutputView({ output }: { output: TerminalOutput }) {
         });
 
       if (output.mobileLines) {
+        // The widest line determines the font size needed to fit the terminal
+        // column. 0.6 is JetBrains Mono's advance width; 1em caps it at the
+        // terminal's own text size, so diagrams only shrink when they must.
+        const widestLine = Math.max(...output.lines.map((line) => line.length));
+        const fitFontSize = `min(1em, calc(100cqw / ${(widestLine * 0.6).toFixed(2)}))`;
+
         return (
           <div className={cn(output.preserve ? 'space-y-0' : 'space-y-0.5', toneClass)}>
             {/* Pick by terminal width, not viewport: the ASCII diagram must fit
-                its column, and the terminal is narrower than the page in grids.
-                Desktop diagrams are capped at 80 chars (topologyDiagram.ts). */}
-            <div className="hidden @min-[80ch]:block">{renderLines(output.lines)}</div>
-            <div className="block @min-[80ch]:hidden">
+                its column, and the terminal is narrower than the page in grids. */}
+            <div className="hidden @min-[36rem]:block" style={{ fontSize: fitFontSize }}>
+              {renderLines(output.lines)}
+            </div>
+            <div className="block @min-[36rem]:hidden">
               {renderLines(output.mobileLines)}
             </div>
           </div>

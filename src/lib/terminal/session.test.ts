@@ -272,8 +272,8 @@ describe('submit', () => {
         expect(output.mobileLines).toBeDefined();
         expect(output.mobileLines?.length).toBeGreaterThan(0);
 
-        // Desktop diagrams must fit the 80ch container-query threshold in
-        // TerminalOutputView, otherwise their column scrolls horizontally.
+        // Desktop diagrams must stay within 80 columns: TerminalOutputView
+        // shrinks the diagram font to fit, and wider output becomes unreadable.
         const widestLine = Math.max(...output.lines.map((line) => line.length));
         expect(widestLine).toBeLessThanOrEqual(80);
 

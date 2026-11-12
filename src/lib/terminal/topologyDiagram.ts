@@ -3,9 +3,9 @@ export type TopologyDiagram = {
   mobile: string[];
 };
 
-// Desktop diagrams are capped at 80 chars: the terminal output switches to the
-// mobile variant below an 80ch-wide container (TerminalOutputView), so a wider
-// desktop drawing would overflow its column.
+// Desktop diagrams are capped at 80 chars. TerminalOutputView shows the mobile
+// variant below a 36rem container and auto-shrinks the font above it, so a wider
+// desktop drawing would become uncomfortably small to read.
 export const NOCAP_TOPOLOGY_DIAGRAM = [
   '┌───────────────┐  presign API  ┌───────────────┐   analyze   ┌────────────────┐',
   '│ Next.js       │◀─────────────▶│ Elysia + Bun  │────────────▶│ FastAPI        │',
