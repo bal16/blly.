@@ -3,18 +3,21 @@ export type TopologyDiagram = {
   mobile: string[];
 };
 
+// Desktop diagrams are capped at 80 chars: the terminal output switches to the
+// mobile variant below an 80ch-wide container (TerminalOutputView), so a wider
+// desktop drawing would overflow its column.
 export const NOCAP_TOPOLOGY_DIAGRAM = [
-  '┌─────────────────┐   presign API   ┌─────────────────┐   analyze    ┌──────────────────┐',
-  '│  Next.js        │◀───────────────▶│  Elysia + Bun   │─────────────▶│  FastAPI         │',
-  '│  Frontend       │    analytics    │  API Gateway    │◀─────────────│  ML Service      │',
-  '└────────┬────────┘                 └────────┬────────┘  prediction  └──────────────────┘',
-  '         │                                   │',
-  '         │ direct S3 PUT                     │ metadata',
-  '         ▼                                   ▼',
-  '┌─────────────────┐                 ┌─────────────────┐',
-  '│   Supabase S3   │◀─ reads image ──│    Supabase     │',
-  '│(Storage Bucket) │                 │   (Postgres)    │',
-  '└─────────────────┘                 └─────────────────┘',
+  '┌───────────────┐  presign API  ┌───────────────┐   analyze   ┌────────────────┐',
+  '│ Next.js       │◀─────────────▶│ Elysia + Bun  │────────────▶│ FastAPI        │',
+  '│ Frontend      │  analytics    │ API Gateway   │◀────────────│ ML Service     │',
+  '└───────┬───────┘               └───────┬───────┘ prediction  └────────────────┘',
+  '        │                               │',
+  '        │ direct S3 PUT                 │ metadata',
+  '        ▼                               ▼',
+  '┌───────────────┐             ┌───────────────┐',
+  '│ Supabase S3   │◀── reads ───│ Supabase      │',
+  '│ (Storage)     │             │ (Postgres)    │',
+  '└───────────────┘             └───────────────┘',
   '',
   'NoCap.AI — social-media post analytics for small businesses.',
 ];
@@ -43,10 +46,10 @@ export const BEATWELL_TOPOLOGY_DIAGRAM = [
   '             │ Cloud Build │── deploys ──┐',
   '             └─────────────┘             │',
   '                                         ▼',
-  '┌────────────┐   request    ┌────────────────────┐  read/write  ┌───────────────┐',
-  '│ Mobile App │◀────────────▶│     Cloud Run      │◀────────────▶│ Cloud Storage │',
-  '│ (End User) │   response   │  API & AI Service  │              │ (model+image) │',
-  '└────────────┘              └─────────┬──────────┘              └───────────────┘',
+  '┌────────────┐   request    ┌────────────────────┐  read/write  ┌──────────────┐',
+  '│ Mobile App │◀────────────▶│     Cloud Run      │◀────────────▶│Cloud Storage │',
+  '│ (End User) │   response   │  API & AI Service  │              │(model+image) │',
+  '└────────────┘              └─────────┬──────────┘              └──────────────┘',
   '                                      │ SQL',
   '                             ┌────────▼─────────┐    logs, alerts',
   '                             │ Compute Engine   │──────────────▶┌──────────────┐',
