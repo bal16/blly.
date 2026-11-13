@@ -10,9 +10,9 @@ import {
 
 describe('unified project model', () => {
   test('contains all projects in one master collection', () => {
-    expect(projects.length).toBe(11);
+    expect(projects.length).toBe(12);
     expect(featuredProjects.length).toBe(3);
-    expect(playgroundProjects.length).toBe(8);
+    expect(playgroundProjects.length).toBe(9);
   });
 
   test('ensures every project has a unique slug', () => {
@@ -64,6 +64,12 @@ describe('unified project model', () => {
     expect(satpol?.tier).toBe('playground');
     expect(satpol?.demoHref).toBe('https://satpol.vercel.app');
     expect(satpol?.href).toBe('https://github.com/bal16/satpol');
+
+    const statibin = findProjectBySlug('statibin');
+    expect(statibin?.title).toBe('Statibin');
+    expect(statibin?.tier).toBe('playground');
+    expect(statibin?.demoHref).toBe('https://statibin.vercel.app');
+    expect(statibin?.href).toBe('https://github.com/bal16/statibin');
 
     const nonExistent = findProjectBySlug('unknown-project');
     expect(nonExistent).toBeUndefined();

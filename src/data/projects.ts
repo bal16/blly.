@@ -171,6 +171,19 @@ export const projects: Project[] = [
     tier: 'playground',
     group: 'Learning',
   },
+  {
+    slug: 'statibin',
+    title: 'Statibin',
+    summary:
+      'A serverless pastebin where the link is the database — Markdown is compressed and ' +
+      'encrypted in the browser, so no server ever stores the paste.',
+    tags: ['React', 'Vite', 'TypeScript', 'Tailwind CSS', 'Web Crypto', 'Argon2id'],
+    href: 'https://github.com/bal16/statibin',
+    hrefKind: 'source',
+    demoHref: 'https://statibin.vercel.app',
+    tier: 'playground',
+    group: 'Learning',
+  },
 
   // --- Playground Items (Coursework) ---
   {
