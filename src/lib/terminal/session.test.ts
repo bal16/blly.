@@ -246,6 +246,28 @@ describe('submit', () => {
     });
   });
 
+  test('open picks up newly added playground items from project data', () => {
+    const opened: string[] = [];
+    const session = submit(createSession(), 'open playground statibin', {
+      ...ctx,
+      openUrl: (url) => opened.push(url),
+    });
+
+    expect(opened).toEqual(['https://statibin.vercel.app']);
+    const outputs = commandOutputs(session.entries);
+    expect(outputs.length).toBe(2);
+    expect(outputs[0]).toMatchObject({
+      type: 'link',
+      label: 'Open Statibin (Live demo) →',
+      href: 'https://statibin.vercel.app',
+    });
+    expect(outputs[1]).toMatchObject({
+      type: 'link',
+      label: 'Open Statibin (Source) →',
+      href: 'https://github.com/bal16/statibin',
+    });
+  });
+
   test('open resolves profile and certification links', () => {
     const profileSession = submit(createSession(), 'open profile github', ctx);
     const certSession = submit(createSession(), 'open cert gcsb', ctx);
