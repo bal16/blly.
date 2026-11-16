@@ -204,6 +204,38 @@ export const SATPOL_TOPOLOGY_MOBILE_DIAGRAM = [
   'satpol — Laravel on FrankenPHP.',
 ];
 
+export const MEMOS_TOPOLOGY_DIAGRAM = [
+  '┌──────────────────┐   HTTPS / Connect   ┌────────────────────────┐',
+  '│ Linux CLI        │◀───────────────────▶│ Memos API              │',
+  '│ quick capture    │   push / pull sync  │ Vercel Container       │',
+  '│ local .md mirror │                     └───────────┬────────────┘',
+  '└──────────────────┘                                 │ SQL + S3',
+  '                                         ┌───────────▼────────────┐',
+  '                                         │ Neon Postgres          │',
+  '                                         │ + Object Storage (S3)  │',
+  '                                         └────────────────────────┘',
+  '',
+  'Memos — self-hosted notes; web/PWA/Android are clients.',
+];
+
+export const MEMOS_TOPOLOGY_MOBILE_DIAGRAM = [
+  '┌───────────────────────────┐',
+  '│ Linux CLI (capture)       │',
+  '│ local .md mirror          │',
+  '└────────────┬──────────────┘',
+  '             │ HTTPS sync',
+  '┌────────────▼──────────────┐',
+  '│ Memos API                 │',
+  '│ Vercel Container          │',
+  '└─────┬─────────────┬───────┘',
+  '      │ SQL         │ S3',
+  '┌─────▼───────┐┌────▼────────┐',
+  '│Neon Postgres││Neon Storage │',
+  '└─────────────┘└─────────────┘',
+  '',
+  'Memos — self-hosted notes + Linux sync.',
+];
+
 export const TOPOLOGY_DIAGRAMS: Record<string, TopologyDiagram> = {
   nocap: {
     desktop: NOCAP_TOPOLOGY_DIAGRAM,
@@ -224,6 +256,10 @@ export const TOPOLOGY_DIAGRAMS: Record<string, TopologyDiagram> = {
   satpol: {
     desktop: SATPOL_TOPOLOGY_DIAGRAM,
     mobile: SATPOL_TOPOLOGY_MOBILE_DIAGRAM,
+  },
+  memos: {
+    desktop: MEMOS_TOPOLOGY_DIAGRAM,
+    mobile: MEMOS_TOPOLOGY_MOBILE_DIAGRAM,
   },
 };
 
