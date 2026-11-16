@@ -10,9 +10,9 @@ import {
 
 describe('unified project model', () => {
   test('contains all projects in one master collection', () => {
-    expect(projects.length).toBe(12);
+    expect(projects.length).toBe(13);
     expect(featuredProjects.length).toBe(3);
-    expect(playgroundProjects.length).toBe(9);
+    expect(playgroundProjects.length).toBe(10);
   });
 
   test('ensures every project has a unique slug', () => {
@@ -70,6 +70,14 @@ describe('unified project model', () => {
     expect(statibin?.tier).toBe('playground');
     expect(statibin?.demoHref).toBe('https://statibin.vercel.app');
     expect(statibin?.href).toBe('https://github.com/bal16/statibin');
+
+    const memos = findProjectBySlug('memos');
+    expect(memos?.title).toBe('Memos');
+    expect(memos?.tier).toBe('playground');
+    expect(memos?.demoHref).toBe(
+      'https://memos-note.vercel.app/memos/shares/58m5cE2nF3gkeRhvc7ByDi',
+    );
+    expect(memos?.href).toBe('https://github.com/bal16/memos');
 
     const nonExistent = findProjectBySlug('unknown-project');
     expect(nonExistent).toBeUndefined();
