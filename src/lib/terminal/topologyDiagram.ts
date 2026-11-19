@@ -207,7 +207,7 @@ export const SATPOL_TOPOLOGY_MOBILE_DIAGRAM = [
 export const MEMOS_TOPOLOGY_DIAGRAM = [
   '┌──────────────────┐   HTTPS / Connect   ┌────────────────────────┐',
   '│ Linux CLI        │◀───────────────────▶│ Memos API              │',
-  '│ quick capture    │   push / pull sync  │ Vercel Container       │',
+  '│ quick capture    │   push / pull sync  │ CasaOS personal server │',
   '│ local .md mirror │                     └───────────┬────────────┘',
   '└──────────────────┘                                 │ SQL + S3',
   '                                         ┌───────────▼────────────┐',
@@ -215,7 +215,7 @@ export const MEMOS_TOPOLOGY_DIAGRAM = [
   '                                         │ + Object Storage (S3)  │',
   '                                         └────────────────────────┘',
   '',
-  'Memos — self-hosted notes; web/PWA/Android are clients.',
+  'Memos — self-hosted on CasaOS; web/PWA/Android are clients.',
 ];
 
 export const MEMOS_TOPOLOGY_MOBILE_DIAGRAM = [
@@ -226,14 +226,14 @@ export const MEMOS_TOPOLOGY_MOBILE_DIAGRAM = [
   '             │ HTTPS sync',
   '┌────────────▼──────────────┐',
   '│ Memos API                 │',
-  '│ Vercel Container          │',
+  '│ CasaOS personal server    │',
   '└─────┬─────────────┬───────┘',
   '      │ SQL         │ S3',
   '┌─────▼───────┐┌────▼────────┐',
   '│Neon Postgres││Neon Storage │',
   '└─────────────┘└─────────────┘',
   '',
-  'Memos — self-hosted notes + Linux sync.',
+  'Memos — self-hosted on CasaOS + Linux sync.',
 ];
 
 export const TOPOLOGY_DIAGRAMS: Record<string, TopologyDiagram> = {
