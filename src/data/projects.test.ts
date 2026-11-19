@@ -74,9 +74,7 @@ describe('unified project model', () => {
     const memos = findProjectBySlug('memos');
     expect(memos?.title).toBe('Memos');
     expect(memos?.tier).toBe('playground');
-    expect(memos?.demoHref).toBe(
-      'https://memos-note.vercel.app/memos/shares/58m5cE2nF3gkeRhvc7ByDi',
-    );
+    expect(memos?.demoHref).toBe('https://memos.blly.my.id/memos/LoruvoBxU5wutP3rR7wrEp');
     expect(memos?.href).toBe('https://github.com/bal16/memos');
 
     const nonExistent = findProjectBySlug('unknown-project');

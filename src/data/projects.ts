@@ -188,13 +188,13 @@ export const projects: Project[] = [
     slug: 'memos',
     title: 'Memos',
     summary:
-      'Self-hosted Memos with a local-first Markdown mirror — Vercel container + Neon ' +
-      'Postgres/S3, plus a Linux CLI for two-way sync and quick capture.',
+      'Self-hosted Memos with a local-first Markdown mirror — CasaOS personal server ' +
+      '(Docker) + Neon Postgres/S3, plus a Linux CLI for two-way sync and quick capture.',
     role: 'Self-hosting project — deployment, local CLI, and two-way sync are mine; the Memos app itself is upstream.',
-    tags: ['Memos', 'Docker', 'Vercel', 'Neon', 'Postgres', 'S3', 'Bash', 'systemd'],
+    tags: ['Memos', 'Docker', 'CasaOS', 'Neon', 'Postgres', 'S3', 'Bash', 'systemd'],
     href: 'https://github.com/bal16/memos',
     hrefKind: 'source',
-    demoHref: 'https://memos-note.vercel.app/memos/shares/58m5cE2nF3gkeRhvc7ByDi',
+    demoHref: 'https://memos.blly.my.id/memos/LoruvoBxU5wutP3rR7wrEp',
     tier: 'playground',
     group: 'Learning',
   },
