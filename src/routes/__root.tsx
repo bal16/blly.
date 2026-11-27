@@ -58,6 +58,10 @@ export const Route = createRootRoute({
       },
       { name: 'twitter:card', content: 'summary_large_image' },
       { name: 'theme-color', content: '#1e1e2e' },
+      {
+        name: 'google-site-verification',
+        content: '_8yYa7KYYQgP4bVxXP4bdprWFaSpFUUcF4VroA-sV-Y',
+      },
     ],
     links: [
       { rel: 'canonical', href: SITE_URL },
