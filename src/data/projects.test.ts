@@ -1,12 +1,16 @@
 import { describe, expect, test } from 'bun:test';
 
+import { projects } from '#/data/projects';
 import {
-  featuredProjects,
   findProjectBySlug,
-  playgroundGroups,
-  playgroundProjects,
-  projects,
-} from '#/data/projects';
+  getFeaturedProjects,
+  getPlaygroundGroups,
+  getPlaygroundProjects,
+} from '#/data/selectors';
+
+const featuredProjects = getFeaturedProjects(projects);
+const playgroundProjects = getPlaygroundProjects(projects);
+const playgroundGroups = getPlaygroundGroups(projects);
 
 describe('unified project model', () => {
   test('contains all projects in one master collection', () => {
@@ -42,42 +46,42 @@ describe('unified project model', () => {
   });
 
   test('findProjectBySlug resolves both featured and playground projects', () => {
-    const spk = findProjectBySlug('spk-gis');
+    const spk = findProjectBySlug(projects, 'spk-gis');
     expect(spk?.title).toBe('SPK GIS');
     expect(spk?.tier).toBe('featured');
     expect(spk?.demoHref).toBe('https://spk-gis.vercel.app');
 
-    const declic = findProjectBySlug('declic');
+    const declic = findProjectBySlug(projects, 'declic');
     expect(declic?.title).toBe('declic');
     expect(declic?.tier).toBe('playground');
 
-    const mysc = findProjectBySlug('mysc');
+    const mysc = findProjectBySlug(projects, 'mysc');
     expect(mysc?.demoHref).toBe('https://mysc.vercel.app');
     expect(mysc?.href).toBe('https://github.com/bal16/mysc');
 
-    const markcache = findProjectBySlug('markcache');
+    const markcache = findProjectBySlug(projects, 'markcache');
     expect(markcache?.demoHref).toBe('https://markcache.vercel.app');
     expect(markcache?.href).toBe('https://github.com/bal16/markcache');
 
-    const satpol = findProjectBySlug('satpol');
+    const satpol = findProjectBySlug(projects, 'satpol');
     expect(satpol?.title).toBe('Satpol PP');
     expect(satpol?.tier).toBe('playground');
     expect(satpol?.demoHref).toBe('https://satpol.vercel.app');
     expect(satpol?.href).toBe('https://github.com/bal16/satpol');
 
-    const statibin = findProjectBySlug('statibin');
+    const statibin = findProjectBySlug(projects, 'statibin');
     expect(statibin?.title).toBe('Statibin');
     expect(statibin?.tier).toBe('playground');
     expect(statibin?.demoHref).toBe('https://statibin.vercel.app');
     expect(statibin?.href).toBe('https://github.com/bal16/statibin');
 
-    const memos = findProjectBySlug('memos');
+    const memos = findProjectBySlug(projects, 'memos');
     expect(memos?.title).toBe('Memos');
     expect(memos?.tier).toBe('playground');
     expect(memos?.demoHref).toBe('https://memos.blly.my.id/memos/LoruvoBxU5wutP3rR7wrEp');
     expect(memos?.href).toBe('https://github.com/bal16/memos');
 
-    const nonExistent = findProjectBySlug('unknown-project');
+    const nonExistent = findProjectBySlug(projects, 'unknown-project');
     expect(nonExistent).toBeUndefined();
   });
 });

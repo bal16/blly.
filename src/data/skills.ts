@@ -1,13 +1,6 @@
-export type SkillGroup = {
-  label: string;
-  items: string[];
-};
+import type { Skills } from '#/data/types';
 
-export type Skills = {
-  intro: string;
-  groups: SkillGroup[];
-  currently?: string[];
-};
+export type { SkillGroup, Skills } from '#/data/types';
 
 export const skills: Skills = {
   intro: "The tools I use most, and what I'm learning next.",

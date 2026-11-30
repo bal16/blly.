@@ -1,24 +1,13 @@
-export type ProjectTier = 'featured' | 'playground';
-export type ProjectLinkKind = 'demo' | 'source';
+import type { Project } from '#/data/types';
 
-export type Project = {
-  slug: string;
-  title: string;
-  summary: string;
-  /** Backward-compatible alias for playground item description */
-  description?: string;
-  tags: string[];
-  tier: ProjectTier;
-  group?: 'Work in progress' | 'Learning' | 'Coursework';
-  role?: string;
-  /** The claim beyond the summary: the infra or cross-service decision behind it. */
-  opsNote?: string;
-  thumbnail?: string;
-  thumbnailFit?: 'cover' | 'contain';
-  href?: string;
-  hrefKind?: ProjectLinkKind;
-  demoHref?: string;
-};
+export type {
+  PlaygroundGroup,
+  PlaygroundGroupLabel,
+  Project,
+  ProjectLinkKind,
+  ProjectTier,
+} from '#/data/types';
+export { PLAYGROUND_GROUP_LABELS } from '#/data/types';
 
 export const projects: Project[] = [
   // --- Featured Works (Selected Works) ---
@@ -233,38 +222,3 @@ export const projects: Project[] = [
     group: 'Coursework',
   },
 ];
-
-// Populate description alias for backward compatibility
-for (const p of projects) {
-  if (!p.description) {
-    p.description = p.summary;
-  }
-}
-
-export const featuredProjects = projects.filter((p) => p.tier === 'featured');
-export const playgroundProjects = projects.filter((p) => p.tier === 'playground');
-
-export type PlaygroundGroup = {
-  label: string;
-  items: Project[];
-};
-
-export const PLAYGROUND_GROUP_LABELS = [
-  'Work in progress',
-  'Learning',
-  'Coursework',
-] as const;
-
-export const playgroundGroups: PlaygroundGroup[] = PLAYGROUND_GROUP_LABELS.map(
-  (label) => ({
-    label,
-    items: playgroundProjects.filter((p) => p.group === label),
-  }),
-).filter((g) => g.items.length > 0);
-
-export function findProjectBySlug(slug: string): Project | undefined {
-  const normalized = slug.toLowerCase().trim();
-  return projects.find(
-    (p) => p.slug === normalized || p.title.toLowerCase() === normalized,
-  );
-}

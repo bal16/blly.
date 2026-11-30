@@ -1,8 +1,6 @@
-export type Certification = {
-  label: string;
-  href: string;
-  issuer?: string;
-};
+import type { Certification } from '#/data/types';
+
+export type { Certification };
 
 export const certifications: Certification[] = [
   {

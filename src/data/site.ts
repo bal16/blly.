@@ -1,24 +1,8 @@
-import { type Certification, certifications } from '#/data/certifications';
+import type { SiteConfig } from '#/data/types';
 
-export type CertificationLink = Certification;
+export type { Certification, Site, SiteConfig } from '#/data/types';
 
-export type Site = {
-  name: string;
-  role: string;
-  about: {
-    lead: string;
-    currently?: string;
-    open_to?: string;
-  };
-  certifications: Certification[];
-  contact: {
-    email?: string;
-    github: string;
-    linkedin?: string;
-  };
-};
-
-export const site: Site = {
+export const siteConfig: SiteConfig = {
   name: 'Ahmad Hamid Balya',
   role: 'Software developer and Cloud & DevOps engineer',
   about: {
@@ -31,7 +15,6 @@ export const site: Site = {
       "and CI/CD — and putting them to work on this site's own deployment.",
     open_to: 'Open to junior software, cloud, and DevOps roles.',
   },
-  certifications,
   contact: {
     email: 'ahmadhamidbalya@gmail.com',
     github: 'https://github.com/bal16',
