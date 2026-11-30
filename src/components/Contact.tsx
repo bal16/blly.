@@ -10,8 +10,10 @@ import { type ReactNode, useEffect, useRef, useState } from 'react';
 
 import Reveal, { RevealItem } from '#/components/Reveal';
 import { sectionsById } from '#/data/sections';
-import { site } from '#/data/site';
 import { type ContactChannelId, contactChannels } from '#/lib/contact';
+import { staticContent } from '#/lib/content';
+
+const { site } = staticContent;
 
 const CHANNEL_ICONS: Record<ContactChannelId, ReactNode> = {
   email: <RiMailLine className="size-5" />,

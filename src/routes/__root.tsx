@@ -8,9 +8,11 @@ import NotFound from '#/components/NotFound';
 import ScrollTop from '#/components/ScrollTop';
 import { ThemeProvider } from '#/components/theme-provider';
 import { TooltipProvider } from '#/components/ui/tooltip';
-import { site } from '#/data/site';
 import { channelsById, contactChannels } from '#/lib/contact';
+import { staticContent } from '#/lib/content';
 import { fetchGithubActivity } from '#/lib/github';
+
+const { site } = staticContent;
 
 import appCss from '#/styles.css?url';
 

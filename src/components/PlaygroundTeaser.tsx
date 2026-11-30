@@ -3,9 +3,11 @@ import { useState } from 'react';
 
 import { RevealItem } from '#/components/Reveal';
 import { TerminalShell } from '#/components/terminal';
-import { playground, type PlaygroundItem } from '#/data/playground';
 import { sectionsById } from '#/data/sections';
+import { type PlaygroundItem, staticContent } from '#/lib/content';
 import { cn } from '#/lib/utils';
+
+const { playground } = staticContent;
 
 const ALL = 'all';
 const FILTERS = [ALL, ...playground.groups.map((group) => group.label)];
@@ -62,7 +64,7 @@ function ExperimentRow({ item }: { item: PlaygroundItem }) {
           ) : null}
         </div>
       </div>
-      <p className="mt-0.5 text-base text-muted-foreground">{item.description}</p>
+      <p className="mt-0.5 text-base text-muted-foreground">{item.summary}</p>
       {item.role ? <p className="mt-1 text-sm text-foreground/80">{item.role}</p> : null}
       <ul className="mt-2 flex flex-wrap gap-1.5">
         {item.tags.map((tag) => (

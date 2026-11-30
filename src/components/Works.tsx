@@ -8,12 +8,14 @@ import {
 } from 'motion/react';
 import { useRef, useState } from 'react';
 
-import { featuredProjects } from '#/data/projects';
 import { sectionsById } from '#/data/sections';
+import { staticContent } from '#/lib/content';
 import { FRAME_EXIT_SHARE } from '#/lib/frame-collapse';
 import { cn } from '#/lib/utils';
 
 import { WorkCard } from './WorksCard';
+
+const { featuredProjects } = staticContent;
 
 const WORK_COUNT = featuredProjects.length;
 
