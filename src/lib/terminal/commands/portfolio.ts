@@ -1,8 +1,8 @@
-import { certifications } from '#/data/certifications';
-import { featuredProjects, playgroundProjects } from '#/data/projects';
-import { site } from '#/data/site';
-import { skills } from '#/data/skills';
 import { contactChannels } from '#/lib/contact';
+import { staticContent } from '#/lib/content';
+
+const { certifications, featuredProjects, playgroundProjects, site, skills } =
+  staticContent;
 
 import { TOPOLOGY_ALIASES, TOPOLOGY_DIAGRAMS } from '../topologyDiagram';
 import { err, text } from './helpers';

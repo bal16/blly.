@@ -1,6 +1,5 @@
 import { describe, expect, test } from 'bun:test';
 
-import { site } from '#/data/site';
 import {
   buildContactChannels,
   contactChannels,
@@ -8,6 +7,9 @@ import {
   formatWebDisplay,
   githubHandle,
 } from '#/lib/contact';
+import { staticContent } from '#/lib/content';
+
+const { site } = staticContent;
 
 describe('contact channels', () => {
   test('derives default channels in canonical order: Email -> GitHub -> LinkedIn', () => {

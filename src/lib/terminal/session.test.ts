@@ -1,8 +1,6 @@
 import { describe, expect, spyOn, test } from 'bun:test';
 
-import { playground } from '#/data/playground';
-import { projects } from '#/data/projects';
-import { site } from '#/data/site';
+import { staticContent } from '#/lib/content';
 import {
   COMMAND_LIST,
   type CommandContext,
@@ -12,6 +10,8 @@ import {
   type TerminalEntry,
   type TerminalOutput,
 } from '#/lib/terminal';
+
+const { playground, projects, site } = staticContent;
 
 const ctx: CommandContext = {
   setTheme: () => {},

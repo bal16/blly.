@@ -1,6 +1,7 @@
-import { site } from '#/data/site';
-import { skills } from '#/data/skills';
 import { contactChannels, githubHandle } from '#/lib/contact';
+import { staticContent } from '#/lib/content';
+
+const { site, skills } = staticContent;
 
 import { err, text } from './helpers';
 

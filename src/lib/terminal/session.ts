@@ -1,4 +1,6 @@
-import { site } from '#/data/site';
+import { staticContent } from '#/lib/content';
+
+const { site } = staticContent;
 
 import { findCommand, parseCommand, runCommand } from './commands';
 

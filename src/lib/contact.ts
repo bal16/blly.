@@ -1,4 +1,6 @@
-import { site, type Site } from '#/data/site';
+import { type Site, staticContent } from '#/lib/content';
+
+const { site } = staticContent;
 
 export type ContactChannelId = 'email' | 'github' | 'linkedin';
 
