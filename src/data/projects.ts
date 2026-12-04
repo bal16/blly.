@@ -10,7 +10,6 @@ export type {
 export { PLAYGROUND_GROUP_LABELS } from '#/data/types';
 
 export const projects: Project[] = [
-  // --- Featured Works (Selected Works) ---
   {
     slug: 'spk-gis',
     title: 'SPK GIS',
@@ -86,7 +85,6 @@ export const projects: Project[] = [
     tier: 'featured',
   },
 
-  // --- Playground Items (Work in progress) ---
   {
     slug: 'declic',
     title: 'declic',
@@ -125,7 +123,6 @@ export const projects: Project[] = [
     group: 'Work in progress',
   },
 
-  // --- Playground Items (Learning) ---
   {
     slug: 'markcache',
     title: 'markcache',
@@ -188,7 +185,6 @@ export const projects: Project[] = [
     group: 'Learning',
   },
 
-  // --- Playground Items (Coursework) ---
   {
     slug: 'wave-musicplayer',
     title: 'Wave MusicPlayer',
