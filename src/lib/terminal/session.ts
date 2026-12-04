@@ -19,14 +19,14 @@ const inertContext: CommandContext = {
   userAgent: '',
 };
 
-function welcomeEntry(): TerminalEntry {
+function welcomeEntry(siteName: string): TerminalEntry {
   return {
     id: 0,
     kind: 'output',
     output: {
       type: 'text',
       lines: [
-        `Welcome to ${site.name}'s terminal.`,
+        `Welcome to ${siteName}'s terminal.`,
         'Type `help` to see what you can do.',
         '',
       ],
@@ -39,17 +39,23 @@ export type CreateSessionOptions = {
   /** Commands to replay before the visitor types, e.g. the Playground teaser. */
   script?: string[];
   ctx?: CommandContext;
+  siteName?: string;
+  find?: typeof findCommand;
+  run?: typeof runCommand;
 };
 
 export function createSession({
   script = [],
   ctx = inertContext,
+  siteName = site.name,
+  find = findCommand,
+  run = runCommand,
 }: CreateSessionOptions = {}): Session {
-  let session: Session = { entries: [welcomeEntry()], history: [] };
+  let session: Session = { entries: [welcomeEntry(siteName)], history: [] };
 
   for (const line of script) {
     const { name } = parseCommand(line);
-    const command = findCommand(name);
+    const command = find(name);
 
     if (!command) {
       console.warn(`Terminal script: unknown command "${name}" — skipped.`);
@@ -61,20 +67,25 @@ export function createSession({
       continue;
     }
 
-    session = submit(session, line, ctx);
+    session = submit(session, line, ctx, run);
   }
 
   return session;
 }
 
-export function submit(session: Session, raw: string, ctx: CommandContext): Session {
+export function submit(
+  session: Session,
+  raw: string,
+  ctx: CommandContext,
+  run: typeof runCommand = runCommand,
+): Session {
   const command = raw.trim();
   if (!command) {
     return session;
   }
 
   const history = [...session.history, command];
-  const outputs = runCommand(command, ctx);
+  const outputs = run(command, ctx);
 
   if (outputs.some((output) => output.type === 'clear')) {
     return { entries: [], history };

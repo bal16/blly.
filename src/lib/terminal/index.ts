@@ -1,4 +1,11 @@
-export { COMMAND_LIST, findCommand, parseCommand, runCommand, suggest } from './commands';
+export {
+  COMMAND_LIST,
+  createTerminalRegistry,
+  findCommand,
+  parseCommand,
+  runCommand,
+  suggest,
+} from './commands';
 export {
   acceptFirstWord,
   describeSuggestion,
