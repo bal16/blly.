@@ -2,17 +2,16 @@ import { TanStackDevtools } from '@tanstack/react-devtools';
 import { createRootRoute, HeadContent, Scripts } from '@tanstack/react-router';
 import { TanStackRouterDevtoolsPanel } from '@tanstack/react-router-devtools';
 
+import { ContentProvider } from '#/components/ContentProvider';
 import Footer from '#/components/Footer';
 import Header from '#/components/Header';
 import NotFound from '#/components/NotFound';
 import ScrollTop from '#/components/ScrollTop';
 import { ThemeProvider } from '#/components/theme-provider';
 import { TooltipProvider } from '#/components/ui/tooltip';
-import { channelsById, contactChannels } from '#/lib/contact';
-import { staticContent } from '#/lib/content';
+import { buildContactChannels } from '#/lib/contact';
+import { getPortfolioContent, type Site, staticContent } from '#/lib/content';
 import { fetchGithubActivity } from '#/lib/github';
-
-const { site } = staticContent;
 
 import appCss from '#/styles.css?url';
 
@@ -22,23 +21,31 @@ const DESCRIPTION =
   'Portfolio of Ahmad Hamid Balya — software developer and Cloud & DevOps engineer. ' +
   'I build software, then figure out how to ship and run it reliably.';
 
-const JSON_LD = {
-  '@context': 'https://schema.org',
-  '@type': 'Person',
-  name: site.name,
-  url: SITE_URL,
-  image: `${SITE_URL}/og.png`,
-  description: DESCRIPTION,
-  jobTitle: site.role,
-  email: channelsById.email?.display,
-  sameAs: contactChannels.filter((c) => c.external).map((c) => c.href),
-};
+function buildJsonLd(site: Site) {
+  const channels = buildContactChannels(site.contact);
+  const emailChannel = channels.find((c) => c.id === 'email');
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Person',
+    name: site.name,
+    url: SITE_URL,
+    image: `${SITE_URL}/og.png`,
+    description: DESCRIPTION,
+    jobTitle: site.role,
+    email: emailChannel?.display,
+    sameAs: channels.filter((c) => c.external).map((c) => c.href),
+  };
+}
 
 export const Route = createRootRoute({
-  loader: async () => ({
-    githubActivity: await fetchGithubActivity(),
-  }),
-  head: () => ({
+  loader: async () => {
+    const [githubActivity, content] = await Promise.all([
+      fetchGithubActivity(),
+      getPortfolioContent(),
+    ]);
+    return { githubActivity, content };
+  },
+  head: ({ loaderData }) => ({
     meta: [
       { charSet: 'utf-8' },
       { name: 'viewport', content: 'width=device-width, initial-scale=1' },
@@ -82,7 +89,9 @@ export const Route = createRootRoute({
     scripts: [
       {
         type: 'application/ld+json',
-        children: JSON.stringify(JSON_LD),
+        children: JSON.stringify(
+          buildJsonLd(loaderData?.content.site ?? staticContent.site),
+        ),
       },
     ],
   }),
@@ -91,7 +100,7 @@ export const Route = createRootRoute({
 });
 
 function RootDocument({ children }: { children: React.ReactNode }) {
-  const { githubActivity } = Route.useLoaderData();
+  const { githubActivity, content } = Route.useLoaderData();
 
   return (
     <html lang="en" suppressHydrationWarning>
@@ -100,12 +109,14 @@ function RootDocument({ children }: { children: React.ReactNode }) {
       </head>
       <body className="bg-background font-sans wrap-anywhere antialiased">
         <ThemeProvider defaultTheme="dark" storageKey="theme">
-          <TooltipProvider>
-            <Header />
-            {children}
-            <Footer githubActivity={githubActivity} />
-            <ScrollTop />
-          </TooltipProvider>
+          <ContentProvider value={content}>
+            <TooltipProvider>
+              <Header />
+              {children}
+              <Footer githubActivity={githubActivity} />
+              <ScrollTop />
+            </TooltipProvider>
+          </ContentProvider>
         </ThemeProvider>
         <TanStackDevtools
           config={{
