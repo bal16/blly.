@@ -8,13 +8,11 @@ import {
   RiVerifiedBadgeLine,
 } from '@remixicon/react';
 
+import { useContent } from '#/components/ContentProvider';
 import { BrandIcon, getCertIcon, getSkillIcon } from '#/components/icons';
 import Reveal, { RevealItem } from '#/components/Reveal';
 import { Tooltip, TooltipContent, TooltipTrigger } from '#/components/ui/tooltip';
 import { sectionsById } from '#/data/sections';
-import { staticContent } from '#/lib/content';
-
-const { certifications, site, skills } = staticContent;
 
 const GROUP_ICONS: Record<string, typeof RiCodeLine> = {
   Languages: RiCodeLine,
@@ -24,6 +22,7 @@ const GROUP_ICONS: Record<string, typeof RiCodeLine> = {
 };
 
 export default function About() {
+  const { certifications, site, skills } = useContent();
   const { about } = site;
   const filled = skills.groups.filter((group) => group.items.length > 0);
   const learning = skills.currently?.length ? skills.currently : undefined;

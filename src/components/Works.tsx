@@ -8,18 +8,16 @@ import {
 } from 'motion/react';
 import { useRef, useState } from 'react';
 
+import { useContent } from '#/components/ContentProvider';
 import { sectionsById } from '#/data/sections';
-import { staticContent } from '#/lib/content';
 import { FRAME_EXIT_SHARE } from '#/lib/frame-collapse';
 import { cn } from '#/lib/utils';
 
 import { WorkCard } from './WorksCard';
 
-const { featuredProjects } = staticContent;
-
-const WORK_COUNT = featuredProjects.length;
-
 export default function Works() {
+  const { featuredProjects } = useContent();
+  const workCount = featuredProjects.length;
   const sectionRef = useRef<HTMLElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
   const buttonRefs = useRef<(HTMLButtonElement | null)[]>([]);
@@ -54,8 +52,8 @@ export default function Works() {
   const [openIndex, setOpenIndex] = useState(0);
 
   useMotionValueEvent(pinProgress, 'change', (value) => {
-    if (!pinActive) return;
-    const next = Math.min(WORK_COUNT - 1, Math.floor(value * WORK_COUNT));
+    if (!pinActive || workCount === 0) return;
+    const next = Math.min(workCount - 1, Math.floor(value * workCount));
     setOpenIndex(next);
   });
 
@@ -68,19 +66,20 @@ export default function Works() {
       return;
     }
     const track = trackRef.current;
-    if (!track) return;
+    if (!track || workCount === 0) return;
     const total = track.offsetHeight - window.innerHeight;
     const top =
       track.getBoundingClientRect().top +
       window.scrollY +
-      ((index + 0.5) / WORK_COUNT) * total;
+      ((index + 0.5) / workCount) * total;
     window.scrollTo({ top });
   };
 
   // Arrow keys move the open panel, wrapping at both ends (design.md 4.2).
   // In drive mode the glide carries the panel; focus stays put.
   const move = (from: number, step: 1 | -1) => {
-    const next = (from + step + WORK_COUNT) % WORK_COUNT;
+    if (workCount === 0) return;
+    const next = (from + step + workCount) % workCount;
     if (pinActive) {
       select(next);
       return;

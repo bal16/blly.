@@ -8,12 +8,10 @@ import {
 } from '@remixicon/react';
 import { type ReactNode, useEffect, useRef, useState } from 'react';
 
+import { useContent } from '#/components/ContentProvider';
 import Reveal, { RevealItem } from '#/components/Reveal';
 import { sectionsById } from '#/data/sections';
-import { type ContactChannelId, contactChannels } from '#/lib/contact';
-import { staticContent } from '#/lib/content';
-
-const { site } = staticContent;
+import { buildContactChannels, type ContactChannelId } from '#/lib/contact';
 
 const CHANNEL_ICONS: Record<ContactChannelId, ReactNode> = {
   email: <RiMailLine className="size-5" />,
@@ -73,7 +71,9 @@ function ContactRow({
 }
 
 export default function Contact() {
+  const { site } = useContent();
   const { contact } = site;
+  const channels = buildContactChannels(site.contact);
   const [copied, setCopied] = useState(false);
   const timer = useRef<number | undefined>(undefined);
 
@@ -142,7 +142,7 @@ export default function Contact() {
 
           <div className="order-3 min-w-0 lg:order-none lg:col-start-2 lg:row-start-1">
             <ul className="flex flex-col gap-1">
-              {contactChannels.map((channel, index) => (
+              {channels.map((channel, index) => (
                 <ContactRow
                   key={channel.id}
                   href={channel.href}

@@ -1,5 +1,5 @@
-import { githubHandle } from '#/lib/contact';
-import { suggest } from '#/lib/terminal';
+import { useContent } from '#/components/ContentProvider';
+import { extractGithubHandle } from '#/lib/contact';
 import { cn } from '#/lib/utils';
 
 import { Terminal, TerminalBody, TerminalHeader } from './terminal';
@@ -26,13 +26,15 @@ function Kbd({ children }: { children: ReactNode }) {
 }
 
 export function TerminalShell({ script = [], className }: TerminalShellProps) {
-  const { entries, history, run } = useTerminalSession({ script });
+  const { site } = useContent();
+  const handle = extractGithubHandle(site.contact.github);
+  const { entries, history, run, suggest } = useTerminalSession({ script });
 
   return (
     <Terminal
       className={cn('dark max-w-full rounded-2xl scheme-dark shadow-sm', className)}
     >
-      <TerminalHeader>{`${githubHandle}@portfolio ~`}</TerminalHeader>
+      <TerminalHeader>{`${handle}@portfolio ~`}</TerminalHeader>
 
       <TerminalBody
         role="log"

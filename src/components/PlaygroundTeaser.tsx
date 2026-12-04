@@ -1,16 +1,15 @@
 import { RiExternalLinkLine, RiGithubFill } from '@remixicon/react';
 import { useState } from 'react';
 
+import { useContent } from '#/components/ContentProvider';
 import { RevealItem } from '#/components/Reveal';
 import { TerminalShell } from '#/components/terminal';
 import { sectionsById } from '#/data/sections';
-import { type PlaygroundItem, staticContent } from '#/lib/content';
 import { cn } from '#/lib/utils';
 
-const { playground } = staticContent;
+import type { PlaygroundItem } from '#/lib/content';
 
 const ALL = 'all';
-const FILTERS = [ALL, ...playground.groups.map((group) => group.label)];
 
 function ExperimentRow({ item }: { item: PlaygroundItem }) {
   const demoUrl = item.demoHref ?? (item.hrefKind === 'demo' ? item.href : undefined);
@@ -81,6 +80,8 @@ function ExperimentRow({ item }: { item: PlaygroundItem }) {
 }
 
 export default function PlaygroundTeaser() {
+  const { playground } = useContent();
+  const filters = [ALL, ...playground.groups.map((group) => group.label)];
   const [filter, setFilter] = useState<string>(ALL);
   const groups =
     filter === ALL
@@ -108,7 +109,7 @@ export default function PlaygroundTeaser() {
             <fieldset className="min-w-0">
               <legend className="sr-only">{'Filter experiments'}</legend>
               <div className="flex flex-wrap gap-1.5">
-                {FILTERS.map((label) => (
+                {filters.map((label) => (
                   <button
                     key={label}
                     type="button"

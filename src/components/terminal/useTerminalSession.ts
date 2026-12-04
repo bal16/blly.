@@ -1,7 +1,13 @@
 import { useCallback, useMemo, useState } from 'react';
 
+import { useContent } from '#/components/ContentProvider';
 import { useTheme } from '#/components/theme-provider';
-import { type CommandContext, createSession, submit } from '#/lib/terminal';
+import {
+  type CommandContext,
+  createSession,
+  createTerminalRegistry,
+  submit,
+} from '#/lib/terminal';
 
 export type UseTerminalSessionOptions = {
   script?: string[];
@@ -9,6 +15,9 @@ export type UseTerminalSessionOptions = {
 
 export function useTerminalSession({ script = [] }: UseTerminalSessionOptions = {}) {
   const { setTheme } = useTheme();
+  const content = useContent();
+
+  const registry = useMemo(() => createTerminalRegistry(content), [content]);
 
   const context = useMemo<CommandContext>(
     () => ({
@@ -21,18 +30,27 @@ export function useTerminalSession({ script = [] }: UseTerminalSessionOptions = 
     [setTheme],
   );
 
-  const [session, setSession] = useState(() => createSession({ script, ctx: context }));
+  const [session, setSession] = useState(() =>
+    createSession({
+      script,
+      ctx: context,
+      siteName: content.site.name,
+      find: registry.findCommand,
+      run: registry.runCommand,
+    }),
+  );
 
   const run = useCallback(
     (raw: string) => {
-      setSession((current) => submit(current, raw, context));
+      setSession((current) => submit(current, raw, context, registry.runCommand));
     },
-    [context],
+    [context, registry],
   );
 
   return {
     entries: session.entries,
     history: session.history,
     run,
+    suggest: registry.suggest,
   };
 }
