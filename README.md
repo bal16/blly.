@@ -1,8 +1,20 @@
 # Ahmad Hamid Balya — Portfolio
 
-Personal portfolio for Ahmad Hamid Balya, a software developer and Cloud & DevOps engineer. Built as a single scrolling page with an animated hero, a pinned work accordion, an about spread with a skills ledger, a playground with an interactive terminal shell, and a contact section.
+[![Live Site](https://shieldcn.dev/badge/live-ahmadhamidbalya.vercel.app-green.svg?variant=outline&size=sm)](https://ahmadhamidbalya.vercel.app)
+[![GitHub Stars](https://shieldcn.dev/github/stars/bal16/blly%2E.svg?variant=outline&size=sm)](https://github.com/bal16/blly.)
+![Stack](https://shieldcn.dev/badge/stack-TanStack_Start-default.svg?variant=outline&size=sm)
+[![License: MIT](https://shieldcn.dev/badge/license-MIT-default.svg?variant=outline&size=sm)](./LICENSE)
 
-Live at [ahmadhamidbalya.vercel.app](https://ahmadhamidbalya.vercel.app).
+Personal portfolio for Ahmad Hamid Balya, a software developer and Cloud & DevOps engineer. Built as a single scrolling page and live at [ahmadhamidbalya.vercel.app](https://ahmadhamidbalya.vercel.app).
+
+![Hero section](./.github/assets/hero.png)
+
+## Highlights
+
+- **Pinned Work Accordion**: Scroll-driven project showcase with a frame-collapse entry transition.
+- **Interactive Terminal**: In-browser shell (`help`, `about`, `projects`, `open`, `skills`, `contact`, `topology`, `theme`, `fastfetch`, `clear`) with fish-style autosuggestions and keyboard history.
+- **View-Transition Theme Toggle**: Light, dark, and system modes with a clip-path ripple transition where supported.
+- **CMS-Ready DAL**: `src/lib/content.ts` (`ContentSource` + `createContentRepository`) decouples static seed data from route loaders, UI sections, and terminal commands.
 
 ## Stack
 
@@ -26,9 +38,19 @@ bun run build      # production build (Nitro output)
 bun run preview    # serve the built output
 ```
 
+### Local Infra _(Planned for CMS)_
+
+`compose.yml` and `.env.example` are prepared for an upcoming self-hosted CMS backed by PostgreSQL (Drizzle ORM) and S3-compatible object storage (MinIO/Silo). They are **not required** to run the current static-backed site.
+
+```bash
+cp .env.example .env
+docker compose up -d                  # infra only (Postgres + MinIO)
+docker compose --profile apps up -d   # full stack including web container
+```
+
 ## Content & Data Access Layer
 
-Portfolio copy and structured data live in `src/data/` as pure, JSON-serializable seed modules, accessed through the Data Access Layer in `src/lib/content.ts` (`ContentSource` + `createContentRepository`):
+Portfolio copy and structured data live in `src/data/` as pure, JSON-serializable seed modules, loaded via `getPortfolioContent()` in `src/routes/__root.tsx` and provided to components through `ContentProvider`:
 
 | File                | What it holds                                                                      |
 | ------------------- | ---------------------------------------------------------------------------------- |
@@ -45,13 +67,15 @@ Project thumbnails go in `public/shots/`. A missing image falls back to a skelet
 
 ## Interactive Terminal
 
-The playground embeds an interactive shell backed by the same `src/lib/content.ts` data. It supports `help`, `about`, `projects`, `open <project>`, `skills`, `contact`, `topology`, `theme` (with a view-transition ripple toggle), `fastfetch`, `clear`, and a polite refusal for `sudo`. Command definitions live in `src/lib/terminal/commands/`.
+The playground embeds an interactive shell backed by `createTerminalRegistry(content)` in `src/lib/terminal/`, reading from the same DAL data as the rest of the page. Command definitions live in `src/lib/terminal/commands/`.
+
+![Playground terminal topology](./.github/assets/playground-topology.jpg)
 
 ## Project Layout
 
 ```text
 src/
-  routes/          root layout and index route
+  routes/          root layout (loader + ContentProvider) and index route
   components/      page sections, header, terminal UI, and primitives
   data/            pure types, selectors, and static seed data
   lib/             content DAL, contact/GitHub helpers, and terminal engine
@@ -59,6 +83,8 @@ src/
 scripts/           custom lint scripts
 _docs/             design notes and specs
 ```
+
+The original TanStack Start starter guide is kept in [tanstack-readme.md](./tanstack-readme.md).
 
 ## License
 
