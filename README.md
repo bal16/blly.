@@ -1,9 +1,8 @@
 # Ahmad Hamid Balya — Portfolio
 
-[![Live Site](https://shieldcn.dev/badge/live-ahmadhamidbalya.vercel.app-green.svg?variant=outline&size=sm&statusDot=true)](https://ahmadhamidbalya.vercel.app)
-[![GitHub Stars](https://shieldcn.dev/github/stars/bal16/blly%2E.svg?variant=outline&size=sm)](https://github.com/bal16/blly.)
-![Stack](https://shieldcn.dev/badge/stack-TanStack_Start-grey.svg?variant=outline&size=sm)
-[![License: MIT](https://shieldcn.dev/github/license/bal16/blly%2E.svg?variant=outline&size=sm)](./LICENSE)
+[![Live Site](https://shieldcn.dev/badge/live-ahmadhamidbalya.vercel.app-green.svg?variant=secondary&size=sm&logo=lu:Globe&statusDot=true&animate=pulse)](https://ahmadhamidbalya.vercel.app)
+[![GitHub Stars](https://shieldcn.dev/github/stars/bal16/blly%2E.svg?variant=secondary&size=sm)](https://github.com/bal16/blly.)
+[![License: MIT](https://shieldcn.dev/github/license/bal16/blly%2E.svg?variant=secondary&size=sm)](./LICENSE)
 
 Personal portfolio for Ahmad Hamid Balya, a software developer and Cloud & DevOps engineer. Built as a single scrolling page and live at [ahmadhamidbalya.vercel.app](https://ahmadhamidbalya.vercel.app).
 
@@ -18,8 +17,15 @@ Personal portfolio for Ahmad Hamid Balya, a software developer and Cloud & DevOp
 
 ## Stack
 
+![TanStack Start](https://shieldcn.dev/badge/framework-TanStack_Start-blue.svg?variant=secondary&size=sm&logo=tanstack)
+![React 19](https://shieldcn.dev/badge/ui-React_19-blue.svg?variant=secondary&size=sm&logo=react)
+![Tailwind CSS](https://shieldcn.dev/badge/styling-Tailwind_CSS-blue.svg?variant=secondary&size=sm&logo=tailwindcss)
+![Base UI](https://shieldcn.dev/badge/primitives-Base_UI-grey.svg?variant=secondary&size=sm&logo=lu:Component)
+![Motion](https://shieldcn.dev/badge/animation-Motion-yellow.svg?variant=secondary&size=sm&logo=framer)
+![Simple Icons](https://shieldcn.dev/badge/icons-Simple_Icons-grey.svg?variant=secondary&size=sm&logo=simpleicons)
+
 - **Framework**: TanStack Start + TanStack Router (Nitro SSR)
-- **UI & Motion**: React 19, Tailwind CSS v4, `@base-ui/react`, Motion
+- **UI & Motion**: React 19, Tailwind CSS v4, `@base-ui/react`, Motion, `simple-icons`
 - **Tooling**: Bun, Vite, TypeScript, `oxlint`, `oxfmt`
 
 ## Running locally
