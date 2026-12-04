@@ -1,9 +1,9 @@
 # Ahmad Hamid Balya — Portfolio
 
-[![Live Site](https://shieldcn.dev/badge/live-ahmadhamidbalya.vercel.app-green.svg?variant=outline&size=sm)](https://ahmadhamidbalya.vercel.app)
+[![Live Site](https://shieldcn.dev/badge/live-ahmadhamidbalya.vercel.app-green.svg?variant=outline&size=sm&statusDot=true)](https://ahmadhamidbalya.vercel.app)
 [![GitHub Stars](https://shieldcn.dev/github/stars/bal16/blly%2E.svg?variant=outline&size=sm)](https://github.com/bal16/blly.)
-![Stack](https://shieldcn.dev/badge/stack-TanStack_Start-default.svg?variant=outline&size=sm)
-[![License: MIT](https://shieldcn.dev/badge/license-MIT-default.svg?variant=outline&size=sm)](./LICENSE)
+![Stack](https://shieldcn.dev/badge/stack-TanStack_Start-grey.svg?variant=outline&size=sm)
+[![License: MIT](https://shieldcn.dev/github/license/bal16/blly%2E.svg?variant=outline&size=sm)](./LICENSE)
 
 Personal portfolio for Ahmad Hamid Balya, a software developer and Cloud & DevOps engineer. Built as a single scrolling page and live at [ahmadhamidbalya.vercel.app](https://ahmadhamidbalya.vercel.app).
 
