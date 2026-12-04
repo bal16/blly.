@@ -1,10 +1,16 @@
-# Ahmad Hamid Balya — portfolio
+# Ahmad Hamid Balya — Portfolio
 
-Personal site for Ahmad Hamid Balya, a software developer and Cloud & DevOps engineer. It is a single scrolling page: an animated hero, a pinned work accordion, an about spread with the skills ledger, a playground with an interactive shell, and a contact section.
+Personal portfolio for Ahmad Hamid Balya, a software developer and Cloud & DevOps engineer. Built as a single scrolling page with an animated hero, a pinned work accordion, an about spread with a skills ledger, a playground with an interactive terminal shell, and a contact section.
 
-Built with TanStack Start and Router, React 19, Vite, Tailwind CSS v4, and Motion. The theme toggle supports light, dark, and system, and switches with a view-transition ripple where the browser allows it.
+Live at [ahmadhamidbalya.vercel.app](https://ahmadhamidbalya.vercel.app).
 
-## Running it
+## Stack
+
+- **Framework**: TanStack Start + TanStack Router (Nitro SSR)
+- **UI & Motion**: React 19, Tailwind CSS v4, `@base-ui/react`, Motion
+- **Tooling**: Bun, Vite, TypeScript, `oxlint`, `oxfmt`
+
+## Running locally
 
 ```bash
 bun install
@@ -14,38 +20,46 @@ bun run dev        # http://localhost:3000
 Other scripts:
 
 ```bash
-bun run check      # oxlint + oxfmt check
+bun test           # run unit tests (bun:test)
+bun run check      # oxlint + oxfmt check + directive lint
 bun run build      # production build (Nitro output)
 bun run preview    # serve the built output
 ```
 
-## Where the content lives
+## Content & Data Access Layer
 
-All copy is in `src/data`, not in the components:
+Portfolio copy and structured data live in `src/data/` as pure, JSON-serializable seed modules, accessed through the Data Access Layer in `src/lib/content.ts` (`ContentSource` + `createContentRepository`):
 
-| File            | What it holds                                             |
-| --------------- | --------------------------------------------------------- |
-| `site.ts`       | Name, role, about copy, certifications, contact links     |
-| `projects.ts`   | Selected work cards: summary, role, tags, repo link, shot |
-| `skills.ts`     | Skill groups and the "currently learning" list            |
-| `playground.ts` | Experiment groups, intro, and the shell's preview lines   |
+| File                | What it holds                                                                      |
+| ------------------- | ---------------------------------------------------------------------------------- |
+| `types.ts`          | Shared TypeScript models (`Project`, `Site`, `Skills`, ...)                        |
+| `selectors.ts`      | Pure selectors (`getFeaturedProjects`, `getPlaygroundGroups`, `findProjectBySlug`) |
+| `site.ts`           | Name, role, about copy, and contact links                                          |
+| `certifications.ts` | Certification links and issuers                                                    |
+| `projects.ts`       | Featured works and playground items                                                |
+| `skills.ts`         | Skill groups and the "currently learning" list                                     |
+| `playground.ts`     | Playground intro and scripted terminal replay commands                             |
+| `sections.ts`       | Canonical section IDs and labels for nav and scroll-spy                            |
 
-Project shots go in `public/shots/`. A missing image falls back to a skeleton, so cards can ship before the screenshots do.
+Project thumbnails go in `public/shots/`. A missing image falls back to a skeleton, so cards can ship before the screenshots do.
 
-## The terminal
+## Interactive Terminal
 
-The playground embeds a small shell that reads the same data as the page. It answers `help`, `about`, `projects`, `open <project>`, `skills`, `contact`, `topology`, `theme`, `fastfetch`, `clear`, and a polite refusal for `sudo`. Adding a command means adding a definition in `src/components/terminal/commands`.
+The playground embeds an interactive shell backed by the same `src/lib/content.ts` data. It supports `help`, `about`, `projects`, `open <project>`, `skills`, `contact`, `topology`, `theme` (with a view-transition ripple toggle), `fastfetch`, `clear`, and a polite refusal for `sudo`. Command definitions live in `src/lib/terminal/commands/`.
 
-## Layout
+## Project Layout
 
-```
+```text
 src/
-  routes/          index page and root layout
-  components/      page sections, header, terminal, ui primitives
-  data/            site content (see above)
-  lib/             small shared helpers
+  routes/          root layout and index route
+  components/      page sections, header, terminal UI, and primitives
+  data/            pure types, selectors, and static seed data
+  lib/             content DAL, contact/GitHub helpers, and terminal engine
   styles.css       theme tokens, fonts, and utilities
-_docs/             design notes and specs (an Obsidian vault)
+scripts/           custom lint scripts
+_docs/             design notes and specs
 ```
 
-The original TanStack Start starter guide is kept in [tanstack-readme.md](./tanstack-readme.md).
+## License
+
+[MIT](./LICENSE)
