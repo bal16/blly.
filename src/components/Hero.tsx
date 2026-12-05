@@ -91,7 +91,7 @@ export default function Hero() {
                     target="_blank"
                     rel="noreferrer"
                   >
-                    Get resume
+                    View resume
                   </a>
                 }
                 className="backdrop-blur-2xl transition hover:backdrop-blur-none"

@@ -33,7 +33,7 @@ export default function Footer({ githubActivity }: { githubActivity: GithubActiv
       <div className="mx-auto w-full max-w-7xl">
         <div className="grid gap-8 pb-10 lg:grid-cols-[minmax(0,1.4fr)_minmax(18rem,1fr)] lg:items-end lg:gap-16">
           <div>
-            <p className="text-sm text-background/60">{'Latest public commit.'}</p>
+            <p className="text-sm text-background/60">{'Latest public commit'}</p>
             <div className="mt-4 flex items-start gap-3">
               <RiGitCommitLine aria-hidden="true" className="mt-1 size-5 shrink-0" />
               <div className="min-w-0">
@@ -54,11 +54,11 @@ export default function Footer({ githubActivity }: { githubActivity: GithubActiv
                       )}
                     </p>
                     <p className="mt-1 text-sm text-background/60">
-                      {commit.repository} · {commit.date.slice(0, 10)} · latest commit
+                      {commit.repository} · {commit.date.slice(0, 10)}
                     </p>
                   </>
                 ) : (
-                  <p className="text-lg font-medium">{'Public activity is resting.'}</p>
+                  <p className="text-lg font-medium">{'No recent public commits.'}</p>
                 )}
               </div>
             </div>

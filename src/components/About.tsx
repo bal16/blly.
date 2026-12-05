@@ -65,7 +65,7 @@ export default function About() {
         <div className="mb-8 flex items-end justify-between gap-6 sm:mb-12">
           <div>
             <h2 className="max-w-xl text-3xl font-semibold tracking-tight text-foreground sm:text-5xl">
-              {'Build software. Keep it running.'}
+              {'About'}
             </h2>
           </div>
         </div>
