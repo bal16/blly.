@@ -16,9 +16,9 @@ import { fetchGithubActivity } from '#/lib/github';
 import appCss from '#/styles.css?url';
 
 const SITE_URL = 'https://ahmadhamidbalya.vercel.app';
-const TITLE = 'Ahmad Hamid Balya — Software Developer';
+const TITLE = 'Ahmad Hamid Balya · Software Developer';
 const DESCRIPTION =
-  'Portfolio of Ahmad Hamid Balya — software developer and Cloud & DevOps engineer. ' +
+  'Portfolio of Ahmad Hamid Balya, software developer and Cloud & DevOps engineer. ' +
   'I build software, then figure out how to ship and run it reliably.';
 
 function buildJsonLd(site: Site) {
@@ -63,7 +63,7 @@ export const Route = createRootRoute({
       { property: 'og:image:type', content: 'image/png' },
       {
         property: 'og:image:alt',
-        content: 'Ahmad Hamid Balya — Software developer, Cloud & DevOps',
+        content: 'Ahmad Hamid Balya · Software developer, Cloud & DevOps',
       },
       { name: 'twitter:card', content: 'summary_large_image' },
       { name: 'theme-color', content: '#1e1e2e' },
