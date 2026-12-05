@@ -53,7 +53,7 @@ function openProjectLinks(ctx: CommandContext, project: Project): TerminalOutput
   const primaryHref = project.demoHref ?? project.href;
   return primaryHref
     ? [openLink(ctx, `Open ${project.title} →`, primaryHref)]
-    : [text(`${project.title} — repo not public yet.`, 'muted')];
+    : [text(`${project.title}: repo not public yet.`, 'muted')];
 }
 
 export function createPortfolioCommands(content: PortfolioContent): CommandDefinition[] {

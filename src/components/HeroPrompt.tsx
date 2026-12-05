@@ -32,7 +32,7 @@ function toLines(command: MiniCommand): string[] {
         break;
       case 'table':
         for (const [title, note] of output.rows) {
-          lines.push(`${title} — ${note}`);
+          lines.push(`${title}: ${note}`);
         }
         break;
       default:
