@@ -7,12 +7,11 @@ export const siteConfig: SiteConfig = {
   role: 'Software developer and Cloud & DevOps engineer',
   about: {
     lead:
-      "I'm a fresh IT graduate who builds across frontend, APIs, and cloud infrastructure, " +
-      "with a particular interest in what happens after the code is written: how it's deployed, " +
-      'monitored, and kept running.',
+      "I'm a fresh IT graduate who builds web apps, APIs, and cloud setups. " +
+      'What interests me most happens after the code is written: deploying it and keeping it running.',
     currently:
-      "Right now I'm deepening my cloud and DevOps fundamentals — containers, infrastructure as code, " +
-      "and CI/CD — and putting them to work on this site's own deployment.",
+      "Right now I'm focused on containers, infrastructure as code, and CI/CD, " +
+      "putting those fundamentals to work on this site's own deployment.",
     open_to: 'Open to junior software, cloud, and DevOps roles.',
   },
   contact: {

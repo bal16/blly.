@@ -15,9 +15,9 @@ export const projects: Project[] = [
     title: 'SPK GIS',
     summary:
       'Thesis project: building-maintenance DSS that ranks alternatives with SAW on an interactive GIS map.',
-    role: 'Thesis project — I built the Next.js + MapLibre frontend and the NestJS + Postgres backend',
+    role: 'Thesis project. I built the Next.js + MapLibre frontend and the NestJS + Postgres backend.',
     opsNote:
-      'Every verdict on the map is computed server-side: the NestJS API scores the alternatives, the frontend only renders them.',
+      'The NestJS API scores every alternative on the server; the frontend only renders the map.',
     tags: [
       'Next.js',
       'NestJS',
@@ -25,7 +25,7 @@ export const projects: Project[] = [
       'Docker',
       'React',
       'MapLibre',
-      'Typescript',
+      'TypeScript',
       'Prisma',
     ],
     thumbnail: '/shots/spk-gis.webp',
@@ -38,10 +38,10 @@ export const projects: Project[] = [
     slug: 'beatwell',
     title: 'BeatWell',
     summary:
-      'Bangkit capstone: Android app for early coronary-heart-disease risk prediction — split into API, app, and ML models.',
-    role: 'Bangkit capstone (Cloud Computing path) — my focus: the API service and its cloud infrastructure (bucket, VM, Cloud Run, budget, maintenance), including a cost-driven move from Cloud SQL to a VM.',
+      'Bangkit capstone: Android app for early coronary-heart-disease risk prediction, split into API, app, and ML models.',
+    role: 'Bangkit capstone (Cloud Computing path). I owned the API service and its cloud infrastructure (bucket, VM, Cloud Run, budget, and maintenance), including a cost-driven move from Cloud SQL to a VM.',
     opsNote:
-      'Cost call: the database moved from Cloud SQL to a Compute Engine VM — same data at a fraction of the cost, sized to a capstone budget.',
+      'I moved the database from Cloud SQL to a Compute Engine VM to keep the same data at a fraction of the cost for our capstone budget.',
     tags: [
       'Cloud Services',
       'API',
@@ -50,7 +50,7 @@ export const projects: Project[] = [
       'Docker',
       'GCP',
       'Python',
-      'Typescript',
+      'TypeScript',
       'Kotlin',
     ],
     thumbnail: '/shots/beatwell.webp',
@@ -63,17 +63,17 @@ export const projects: Project[] = [
     slug: 'nocap-ai',
     title: 'NoCap.AI',
     summary:
-      'Social-media post analytics for small businesses — a three-service system: Next.js frontend, Elysia + Bun API, FastAPI ML service.',
-    role: 'Team project — my focus: the backend API & cross-service design',
+      'Social-media post analytics for small businesses, built as three services: Next.js frontend, Elysia + Bun API, and FastAPI ML service.',
+    role: 'Team project. I focused on the backend API and cross-service design.',
     opsNote:
-      'Stateless by design: the API holds no data — scores come from the FastAPI ML service, state lives in Supabase.',
+      'The API is stateless and holds no data: scores come from the FastAPI ML service, and state lives in Supabase.',
     tags: [
       'Bun',
       'Elysia',
       'FastAPI',
       'Supabase',
       'Next.js',
-      'Typescript',
+      'TypeScript',
       'Python',
       'Docker',
       'Postgres',
@@ -89,8 +89,8 @@ export const projects: Project[] = [
     slug: 'declic',
     title: 'declic',
     summary:
-      'A photo-exhibition and gallery platform for photography communities — ' +
-      'TanStack Start frontend, NestJS API, an image-processing worker, and S3 storage.',
+      'A photo-exhibition and gallery platform for photography communities, ' +
+      'built with a TanStack Start frontend, NestJS API, an image-processing worker, and S3 storage.',
     tags: ['TanStack Start', 'NestJS', 'S3'],
     href: 'https://github.com/bal16/declic-web',
     hrefKind: 'source',
@@ -101,7 +101,7 @@ export const projects: Project[] = [
     slug: 'mysc',
     title: 'mysc',
     summary:
-      'A fast, responsive score counter for badminton and other short games, built with React, Vite, and Tailwind CSS.',
+      'A score counter for badminton and other short games, built with React, Vite, and Tailwind CSS.',
     tags: ['React', 'Vite', 'Tailwind CSS'],
     href: 'https://github.com/bal16/mysc',
     hrefKind: 'source',
@@ -113,8 +113,8 @@ export const projects: Project[] = [
     slug: 'satpol',
     title: 'Satpol PP',
     summary:
-      'A public-profile and information portal for Satpol PP Kota Semarang — news, galleries, ' +
-      'services, and public documents, all editable from an admin panel.',
+      'A public-profile and information portal for Satpol PP Kota Semarang with news, galleries, ' +
+      'services, and public documents editable from an admin panel.',
     tags: ['Laravel', 'PHP', 'Blade', 'Tailwind CSS', 'Vite', 'Postgres', 'Docker', 'S3'],
     href: 'https://github.com/bal16/satpol',
     hrefKind: 'source',
@@ -127,7 +127,7 @@ export const projects: Project[] = [
     slug: 'markcache',
     title: 'markcache',
     summary:
-      'Learning Vue templating through Nuxt — a small content-driven site built with Nuxt Content, deployed on Vercel.',
+      'Learning Vue templating through Nuxt: a small content-driven site built with Nuxt Content and deployed on Vercel.',
     tags: ['Nuxt', 'Vue', 'markdown'],
     href: 'https://github.com/bal16/markcache',
     hrefKind: 'source',
@@ -138,9 +138,8 @@ export const projects: Project[] = [
   {
     slug: 'ariadm',
     title: 'ariadm',
-    summary:
-      'Learning Go and desktop apps with Wails — a Go core wired to a web-technology UI.',
-    tags: ['Go', 'Wails', 'SQLite', 'SolidJS', 'TailwindCSS'],
+    summary: 'Learning Go and desktop apps with Wails, pairing a Go core with a web UI.',
+    tags: ['Go', 'Wails', 'SQLite', 'SolidJS', 'Tailwind CSS'],
     href: 'https://github.com/bal16/ariadm',
     hrefKind: 'source',
     tier: 'playground',
@@ -151,7 +150,7 @@ export const projects: Project[] = [
     title: 'malash',
     summary:
       'A tiny web extension that auto-scrolls any page, built with TypeScript and Vite.',
-    tags: ['SolidJS', 'TypeScript', 'Web extension', 'Vite', 'TailwindCSS'],
+    tags: ['SolidJS', 'TypeScript', 'Web extension', 'Vite', 'Tailwind CSS'],
     href: 'https://github.com/bal16/malash',
     hrefKind: 'source',
     tier: 'playground',
@@ -161,7 +160,7 @@ export const projects: Project[] = [
     slug: 'statibin',
     title: 'Statibin',
     summary:
-      'A serverless pastebin where the link is the database — Markdown is compressed and ' +
+      'A serverless pastebin where the link is the database: Markdown is compressed and ' +
       'encrypted in the browser, so no server ever stores the paste.',
     tags: ['React', 'Vite', 'TypeScript', 'Tailwind CSS', 'Web Crypto', 'Argon2id'],
     href: 'https://github.com/bal16/statibin',
@@ -174,9 +173,9 @@ export const projects: Project[] = [
     slug: 'memos',
     title: 'Memos',
     summary:
-      'Self-hosted Memos with a local-first Markdown mirror — CasaOS personal server ' +
-      '(Docker) + Neon Postgres/S3, plus a Linux CLI for two-way sync and quick capture.',
-    role: 'Self-hosting project — deployment, local CLI, and two-way sync are mine; the Memos app itself is upstream.',
+      'Self-hosted Memos with a local-first Markdown mirror on a CasaOS personal server ' +
+      '(Docker), Neon Postgres/S3, and a Linux CLI for two-way sync and quick capture.',
+    role: 'Self-hosting project. The deployment, local CLI, and two-way sync are mine; the Memos app itself is upstream.',
     tags: ['Memos', 'Docker', 'CasaOS', 'Neon', 'Postgres', 'S3', 'Bash', 'systemd'],
     href: 'https://github.com/bal16/memos',
     hrefKind: 'source',
@@ -189,7 +188,7 @@ export const projects: Project[] = [
     slug: 'wave-musicplayer',
     title: 'Wave MusicPlayer',
     summary:
-      'A ground-up rebuild of my OOP course music player — local library for your own files',
+      'A ground-up rebuild of my OOP course music player with a local library for your own files.',
     tags: [
       'Python',
       'Tkinter',
@@ -208,10 +207,10 @@ export const projects: Project[] = [
     slug: 'manganda',
     title: 'manganDa',
     summary:
-      'A social app where students swap affordable meal recommendations — ' +
-      'Laravel + React + Inertia monolith, with a separate frontend/backend rebuild (CodeIgniter 4 API) in progress.',
-    role: 'Group course project — my focus: the React (Inertia) frontend and its Laravel integration',
-    tags: ['Laravel', 'React', 'Inertia', 'JavaScript', 'PHP', 'MySQL', 'TailwindCSS'],
+      'A social app where students swap affordable meal recommendations. ' +
+      'Built as a Laravel + React + Inertia monolith, with a separate CodeIgniter 4 API rebuild in progress.',
+    role: 'Group course project. I built the React (Inertia) frontend and its Laravel integration.',
+    tags: ['Laravel', 'React', 'Inertia', 'JavaScript', 'PHP', 'MySQL', 'Tailwind CSS'],
     href: 'https://github.com/bal16/manganDa',
     hrefKind: 'source',
     tier: 'playground',
