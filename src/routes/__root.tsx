@@ -26,14 +26,27 @@ function buildJsonLd(site: Site) {
   const emailChannel = channels.find((c) => c.id === 'email');
   return {
     '@context': 'https://schema.org',
-    '@type': 'Person',
-    name: site.name,
-    url: SITE_URL,
-    image: `${SITE_URL}/og.png`,
-    description: DESCRIPTION,
-    jobTitle: site.role,
-    email: emailChannel?.display,
-    sameAs: channels.filter((c) => c.external).map((c) => c.href),
+    '@graph': [
+      {
+        '@type': 'WebSite',
+        '@id': `${SITE_URL}/#website`,
+        name: site.name,
+        url: SITE_URL,
+        description: DESCRIPTION,
+        publisher: { '@id': `${SITE_URL}/#person` },
+      },
+      {
+        '@type': 'Person',
+        '@id': `${SITE_URL}/#person`,
+        name: site.name,
+        url: SITE_URL,
+        image: `${SITE_URL}/og.png`,
+        description: DESCRIPTION,
+        jobTitle: site.role,
+        email: emailChannel?.display,
+        sameAs: channels.filter((c) => c.external).map((c) => c.href),
+      },
+    ],
   };
 }
 
@@ -80,6 +93,8 @@ export const Route = createRootRoute({
         type: 'image/svg+xml',
         href: '/favicon.svg',
       },
+      { rel: 'icon', type: 'image/png', sizes: '192x192', href: '/favicon-192x192.png' },
+      { rel: 'icon', type: 'image/png', sizes: '48x48', href: '/favicon-48x48.png' },
       { rel: 'icon', type: 'image/png', sizes: '32x32', href: '/favicon-32x32.png' },
       { rel: 'icon', type: 'image/png', sizes: '16x16', href: '/favicon-16x16.png' },
       { rel: 'apple-touch-icon', sizes: '180x180', href: '/apple-touch-icon.png' },
