@@ -14,9 +14,9 @@ const playgroundGroups = getPlaygroundGroups(projects);
 
 describe('unified project model', () => {
   test('contains all projects in one master collection', () => {
-    expect(projects.length).toBe(13);
+    expect(projects.length).toBe(14);
     expect(featuredProjects.length).toBe(3);
-    expect(playgroundProjects.length).toBe(10);
+    expect(playgroundProjects.length).toBe(11);
   });
 
   test('ensures every project has a unique slug', () => {
@@ -80,6 +80,13 @@ describe('unified project model', () => {
     expect(memos?.tier).toBe('playground');
     expect(memos?.demoHref).toBe('https://memos.blly.my.id/memos/LoruvoBxU5wutP3rR7wrEp');
     expect(memos?.href).toBe('https://github.com/bal16/memos');
+
+    const cuecubes = findProjectBySlug(projects, 'cuecubes');
+    expect(cuecubes?.title).toBe('CueCubes');
+    expect(cuecubes?.tier).toBe('playground');
+    expect(cuecubes?.group).toBe('Learning');
+    expect(cuecubes?.demoHref).toBe('https://cube.blly.my.id');
+    expect(cuecubes?.href).toBe('https://github.com/bal16/cuecubes');
 
     const nonExistent = findProjectBySlug(projects, 'unknown-project');
     expect(nonExistent).toBeUndefined();

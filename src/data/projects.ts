@@ -183,6 +183,30 @@ export const projects: Project[] = [
     tier: 'playground',
     group: 'Learning',
   },
+  {
+    slug: 'cuecubes',
+    title: 'CueCubes',
+    summary:
+      'A speedcubing trainer with interactive 3D playback across five puzzles: ' +
+      'algorithm catalogs, notation reference, and a scramble timer.',
+    role: 'Solo project built while learning agentic development: planning, implementation, and Cloudflare Workers deployment.',
+    tags: [
+      'TanStack Start',
+      'React',
+      'TypeScript',
+      'Cloudflare Workers',
+      'cubing.js',
+      'WebGL',
+      'Zustand',
+      'Tailwind CSS',
+      'Bun',
+    ],
+    href: 'https://github.com/bal16/cuecubes',
+    hrefKind: 'source',
+    demoHref: 'https://cube.blly.my.id',
+    tier: 'playground',
+    group: 'Learning',
+  },
 
   {
     slug: 'wave-musicplayer',
