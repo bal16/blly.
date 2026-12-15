@@ -291,6 +291,7 @@ describe('submit', () => {
       'satpol',
       'memos',
       'cuecubes',
+      'thumbwave',
     ]) {
       const session = submit(createSession(), `topology ${target}`, ctx);
       const [output] = commandOutputs(session.entries);
@@ -365,6 +366,7 @@ describe('suggest', () => {
       'topology satpol',
       'topology memos',
       'topology cuecubes',
+      'topology thumbwave',
     ]);
   });
 

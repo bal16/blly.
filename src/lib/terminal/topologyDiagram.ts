@@ -283,6 +283,56 @@ export const CUECUBES_TOPOLOGY_MOBILE_DIAGRAM = [
   'CueCubes — TanStack Start on Workers.',
 ];
 
+export const THUMBWAVE_TOPOLOGY_DIAGRAM = [
+  '┌──────────────────────┐                ┌──────────────────────────────┐',
+  '│ Android phone        │ TCP Noise_IK   │ thumbwaved (Go)              │',
+  '│ Kotlin + Compose     │◀──────────────▶│ user service, no root        │',
+  '│ haptics, gyro        │ UDP ChaCha20   │ Unix socket API              │',
+  '└──────────────────────┘                └───────────────┬──────────────┘',
+  '                                                        │ uinput / uhid',
+  '                                                        ▼',
+  '                                        ┌──────────────────────────────┐',
+  '                                        │ Linux kernel                 │',
+  '                                        │ Xbox 360 / DualSense         │',
+  '                                        └───────────────┬──────────────┘',
+  '                                                        │ evdev + FF',
+  '                                                        ▼',
+  '                                        ┌──────────────────────────────┐',
+  '                                        │ Steam / Proton / emu         │',
+  '                                        │ rumble back to phone         │',
+  '                                        └──────────────────────────────┘',
+  '',
+  'Thumbwave — phone as a wireless Linux gamepad.',
+];
+
+export const THUMBWAVE_TOPOLOGY_MOBILE_DIAGRAM = [
+  '┌────────────────────────────┐',
+  '│ Android phone              │',
+  '│ Kotlin + Compose           │',
+  '│ haptics, gyro              │',
+  '└─────────────┬──────────────┘',
+  '              │ TCP + UDP',
+  '              ▼',
+  '┌────────────────────────────┐',
+  '│ thumbwaved (Go)            │',
+  '│ user service, no root      │',
+  '│ Unix socket API            │',
+  '└─────────────┬──────────────┘',
+  '              │ uinput / uhid',
+  '              ▼',
+  '┌────────────────────────────┐',
+  '│ Linux kernel               │',
+  '│ Xbox 360 / DualSense       │',
+  '└─────────────┬──────────────┘',
+  '              │ evdev + FF',
+  '              ▼',
+  '┌────────────────────────────┐',
+  '│ Steam / Proton / emu       │',
+  '└────────────────────────────┘',
+  '',
+  'Thumbwave — phone as Linux gamepad.',
+];
+
 export const TOPOLOGY_DIAGRAMS: Record<string, TopologyDiagram> = {
   nocap: {
     desktop: NOCAP_TOPOLOGY_DIAGRAM,
@@ -311,6 +361,10 @@ export const TOPOLOGY_DIAGRAMS: Record<string, TopologyDiagram> = {
   cuecubes: {
     desktop: CUECUBES_TOPOLOGY_DIAGRAM,
     mobile: CUECUBES_TOPOLOGY_MOBILE_DIAGRAM,
+  },
+  thumbwave: {
+    desktop: THUMBWAVE_TOPOLOGY_DIAGRAM,
+    mobile: THUMBWAVE_TOPOLOGY_MOBILE_DIAGRAM,
   },
 };
 
