@@ -85,6 +85,21 @@ export const projects: Project[] = [
     tier: 'featured',
   },
 
+  // Playground order: impact, live demo, technical depth, then recency.
+  // New entries belong at the top of their group, not appended at the end.
+  {
+    slug: 'satpol',
+    title: 'Satpol PP',
+    summary:
+      'A public-profile and information portal for Satpol PP Kota Semarang with news, galleries, ' +
+      'services, and public documents editable from an admin panel.',
+    tags: ['Laravel', 'PHP', 'Blade', 'Tailwind CSS', 'Vite', 'Postgres', 'Docker', 'S3'],
+    href: 'https://github.com/bal16/satpol',
+    hrefKind: 'source',
+    demoHref: 'https://satpol.vercel.app',
+    tier: 'playground',
+    group: 'Work in progress',
+  },
   {
     slug: 'declic',
     title: 'declic',
@@ -109,20 +124,58 @@ export const projects: Project[] = [
     tier: 'playground',
     group: 'Work in progress',
   },
-  {
-    slug: 'satpol',
-    title: 'Satpol PP',
-    summary:
-      'A public-profile and information portal for Satpol PP Kota Semarang with news, galleries, ' +
-      'services, and public documents editable from an admin panel.',
-    tags: ['Laravel', 'PHP', 'Blade', 'Tailwind CSS', 'Vite', 'Postgres', 'Docker', 'S3'],
-    href: 'https://github.com/bal16/satpol',
-    hrefKind: 'source',
-    demoHref: 'https://satpol.vercel.app',
-    tier: 'playground',
-    group: 'Work in progress',
-  },
 
+  {
+    slug: 'cuecubes',
+    title: 'CueCubes',
+    summary:
+      'A speedcubing trainer with interactive 3D playback across five puzzles: ' +
+      'algorithm catalogs, notation reference, and a scramble timer.',
+    role: 'Solo project built while learning agentic development: planning, implementation, and Cloudflare Workers deployment.',
+    tags: [
+      'TanStack Start',
+      'React',
+      'TypeScript',
+      'Cloudflare Workers',
+      'cubing.js',
+      'WebGL',
+      'Zustand',
+      'Tailwind CSS',
+      'Bun',
+    ],
+    href: 'https://github.com/bal16/cuecubes',
+    hrefKind: 'source',
+    demoHref: 'https://cube.blly.my.id',
+    tier: 'playground',
+    group: 'Learning',
+  },
+  {
+    slug: 'memos',
+    title: 'Memos',
+    summary:
+      'Self-hosted Memos with a local-first Markdown mirror on a CasaOS personal server ' +
+      '(Docker), Neon Postgres/S3, and a Linux CLI for two-way sync and quick capture.',
+    role: 'Self-hosting project. The deployment, local CLI, and two-way sync are mine; the Memos app itself is upstream.',
+    tags: ['Memos', 'Docker', 'CasaOS', 'Neon', 'Postgres', 'S3', 'Bash', 'systemd'],
+    href: 'https://github.com/bal16/memos',
+    hrefKind: 'source',
+    demoHref: 'https://memos.blly.my.id/memos/LoruvoBxU5wutP3rR7wrEp',
+    tier: 'playground',
+    group: 'Learning',
+  },
+  {
+    slug: 'statibin',
+    title: 'Statibin',
+    summary:
+      'A serverless pastebin where the link is the database: Markdown is compressed and ' +
+      'encrypted in the browser, so no server ever stores the paste.',
+    tags: ['React', 'Vite', 'TypeScript', 'Tailwind CSS', 'Web Crypto', 'Argon2id'],
+    href: 'https://github.com/bal16/statibin',
+    hrefKind: 'source',
+    demoHref: 'https://statibin.vercel.app',
+    tier: 'playground',
+    group: 'Learning',
+  },
   {
     slug: 'markcache',
     title: 'markcache',
@@ -153,57 +206,6 @@ export const projects: Project[] = [
     tags: ['SolidJS', 'TypeScript', 'Web extension', 'Vite', 'Tailwind CSS'],
     href: 'https://github.com/bal16/malash',
     hrefKind: 'source',
-    tier: 'playground',
-    group: 'Learning',
-  },
-  {
-    slug: 'statibin',
-    title: 'Statibin',
-    summary:
-      'A serverless pastebin where the link is the database: Markdown is compressed and ' +
-      'encrypted in the browser, so no server ever stores the paste.',
-    tags: ['React', 'Vite', 'TypeScript', 'Tailwind CSS', 'Web Crypto', 'Argon2id'],
-    href: 'https://github.com/bal16/statibin',
-    hrefKind: 'source',
-    demoHref: 'https://statibin.vercel.app',
-    tier: 'playground',
-    group: 'Learning',
-  },
-  {
-    slug: 'memos',
-    title: 'Memos',
-    summary:
-      'Self-hosted Memos with a local-first Markdown mirror on a CasaOS personal server ' +
-      '(Docker), Neon Postgres/S3, and a Linux CLI for two-way sync and quick capture.',
-    role: 'Self-hosting project. The deployment, local CLI, and two-way sync are mine; the Memos app itself is upstream.',
-    tags: ['Memos', 'Docker', 'CasaOS', 'Neon', 'Postgres', 'S3', 'Bash', 'systemd'],
-    href: 'https://github.com/bal16/memos',
-    hrefKind: 'source',
-    demoHref: 'https://memos.blly.my.id/memos/LoruvoBxU5wutP3rR7wrEp',
-    tier: 'playground',
-    group: 'Learning',
-  },
-  {
-    slug: 'cuecubes',
-    title: 'CueCubes',
-    summary:
-      'A speedcubing trainer with interactive 3D playback across five puzzles: ' +
-      'algorithm catalogs, notation reference, and a scramble timer.',
-    role: 'Solo project built while learning agentic development: planning, implementation, and Cloudflare Workers deployment.',
-    tags: [
-      'TanStack Start',
-      'React',
-      'TypeScript',
-      'Cloudflare Workers',
-      'cubing.js',
-      'WebGL',
-      'Zustand',
-      'Tailwind CSS',
-      'Bun',
-    ],
-    href: 'https://github.com/bal16/cuecubes',
-    hrefKind: 'source',
-    demoHref: 'https://cube.blly.my.id',
     tier: 'playground',
     group: 'Learning',
   },
