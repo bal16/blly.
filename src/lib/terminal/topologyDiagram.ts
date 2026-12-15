@@ -236,6 +236,53 @@ export const MEMOS_TOPOLOGY_MOBILE_DIAGRAM = [
   'Memos — self-hosted on CasaOS + Linux sync.',
 ];
 
+export const CUECUBES_TOPOLOGY_DIAGRAM = [
+  '                                              bun run deploy',
+  '                                                     │',
+  '                                                     ▼',
+  '                                          ┌─────────────────────┐',
+  '                                          │ Bun + Vite build    │',
+  '                                          │ TanStack Start      │',
+  '                                          └──────────┬──────────┘',
+  '                                                     │ cf deploy',
+  '                                                     ▼',
+  '┌──────────────────┐                 ┌──────────────────────────────┐',
+  '│ Browser          │◀───────────────▶│ Cloudflare Workers           │',
+  '│ React 19 UI      │   HTTPS / SSR   │ static assets + SSR          │',
+  '│ cubing.js 3D     │                 │ no server database           │',
+  '│ localStorage     │                 │ cube.blly.my.id              │',
+  '└──────────────────┘                 └──────────────────────────────┘',
+  '',
+  'CueCubes — TanStack Start on Cloudflare Workers.',
+];
+
+export const CUECUBES_TOPOLOGY_MOBILE_DIAGRAM = [
+  '       bun run deploy',
+  '              │',
+  '              ▼',
+  '┌───────────────────────────┐',
+  '│ Bun + Vite build          │',
+  '│ TanStack Start            │',
+  '└─────────────┬─────────────┘',
+  '              │ cf deploy',
+  '              ▼',
+  '┌───────────────────────────┐',
+  '│ Cloudflare Workers        │',
+  '│ SSR + static assets       │',
+  '│ no server database        │',
+  '│ cube.blly.my.id           │',
+  '└─────────────┬─────────────┘',
+  '              │ HTTPS',
+  '              ▼',
+  '┌───────────────────────────┐',
+  '│ Browser (React 19)        │',
+  '│ cubing.js 3D + Worker     │',
+  '│ localStorage state        │',
+  '└───────────────────────────┘',
+  '',
+  'CueCubes — TanStack Start on Workers.',
+];
+
 export const TOPOLOGY_DIAGRAMS: Record<string, TopologyDiagram> = {
   nocap: {
     desktop: NOCAP_TOPOLOGY_DIAGRAM,
@@ -260,6 +307,10 @@ export const TOPOLOGY_DIAGRAMS: Record<string, TopologyDiagram> = {
   memos: {
     desktop: MEMOS_TOPOLOGY_DIAGRAM,
     mobile: MEMOS_TOPOLOGY_MOBILE_DIAGRAM,
+  },
+  cuecubes: {
+    desktop: CUECUBES_TOPOLOGY_DIAGRAM,
+    mobile: CUECUBES_TOPOLOGY_MOBILE_DIAGRAM,
   },
 };
 

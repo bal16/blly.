@@ -283,7 +283,15 @@ describe('submit', () => {
   });
 
   test('topology outputs desktop and mobile-responsive diagram lines', () => {
-    for (const target of ['beatwell', 'nocap', 'spk', 'declic', 'satpol', 'memos']) {
+    for (const target of [
+      'beatwell',
+      'nocap',
+      'spk',
+      'declic',
+      'satpol',
+      'memos',
+      'cuecubes',
+    ]) {
       const session = submit(createSession(), `topology ${target}`, ctx);
       const [output] = commandOutputs(session.entries);
 
@@ -356,6 +364,7 @@ describe('suggest', () => {
       'topology declic',
       'topology satpol',
       'topology memos',
+      'topology cuecubes',
     ]);
   });
 
