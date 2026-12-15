@@ -14,9 +14,9 @@ describe('content DAL', () => {
 
     expect(content.site.name).toBe(staticContent.site.name);
     expect(content.site.certifications).toEqual(content.certifications);
-    expect(content.projects.length).toBe(14);
+    expect(content.projects.length).toBe(15);
     expect(content.featuredProjects.length).toBe(3);
-    expect(content.playgroundProjects.length).toBe(11);
+    expect(content.playgroundProjects.length).toBe(12);
     expect(content.playground.groups.map((g) => g.label)).toEqual([
       'Shipped',
       'Work in progress',

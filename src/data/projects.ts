@@ -114,6 +114,29 @@ export const projects: Project[] = [
   },
 
   {
+    slug: 'thumbwave',
+    title: 'Thumbwave',
+    summary:
+      'Turns an Android phone into a wireless Linux gamepad: a Go host daemon exposes ' +
+      'Xbox 360 and DualSense devices, streams game rumble back to the phone, and encrypts ' +
+      'control and input traffic with Noise_IK and ChaCha20-Poly1305.',
+    role: 'Work in progress, built through agentic development: roadmap task IDs, AGENTS.md conventions, and an AI agent doing the implementation, with v0.1.0 releases. Hardware sign-off is still pending.',
+    tags: [
+      'Go',
+      'Kotlin',
+      'Jetpack Compose',
+      'Linux uinput',
+      'Noise Protocol',
+      'ChaCha20-Poly1305',
+      'UDP',
+      'mDNS',
+    ],
+    href: 'https://github.com/bal16/thumbwave',
+    hrefKind: 'source',
+    tier: 'playground',
+    group: 'Work in progress',
+  },
+  {
     slug: 'declic',
     title: 'declic',
     summary:

@@ -14,9 +14,9 @@ const playgroundGroups = getPlaygroundGroups(projects);
 
 describe('unified project model', () => {
   test('contains all projects in one master collection', () => {
-    expect(projects.length).toBe(14);
+    expect(projects.length).toBe(15);
     expect(featuredProjects.length).toBe(3);
-    expect(playgroundProjects.length).toBe(11);
+    expect(playgroundProjects.length).toBe(12);
   });
 
   test('ensures every project has a unique slug', () => {
@@ -42,7 +42,7 @@ describe('unified project model', () => {
     expect(shipped?.items.map((item) => item.slug)).toEqual(['satpol', 'mysc']);
 
     const inProgress = playgroundGroups.find((g) => g.label === 'Work in progress');
-    expect(inProgress?.items.map((item) => item.slug)).toEqual(['declic']);
+    expect(inProgress?.items.map((item) => item.slug)).toEqual(['thumbwave', 'declic']);
 
     const totalItemsInGroups = playgroundGroups.reduce(
       (sum, g) => sum + g.items.length,
@@ -86,6 +86,13 @@ describe('unified project model', () => {
     expect(memos?.tier).toBe('playground');
     expect(memos?.demoHref).toBe('https://memos.blly.my.id/memos/LoruvoBxU5wutP3rR7wrEp');
     expect(memos?.href).toBe('https://github.com/bal16/memos');
+
+    const thumbwave = findProjectBySlug(projects, 'thumbwave');
+    expect(thumbwave?.title).toBe('Thumbwave');
+    expect(thumbwave?.tier).toBe('playground');
+    expect(thumbwave?.group).toBe('Work in progress');
+    expect(thumbwave?.href).toBe('https://github.com/bal16/thumbwave');
+    expect(thumbwave?.demoHref).toBeUndefined();
 
     const cuecubes = findProjectBySlug(projects, 'cuecubes');
     expect(cuecubes?.title).toBe('CueCubes');
