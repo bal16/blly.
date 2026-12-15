@@ -8,6 +8,7 @@ export type ProjectTier = 'featured' | 'playground';
 export type ProjectLinkKind = 'demo' | 'source';
 
 export const PLAYGROUND_GROUP_LABELS = [
+  'Shipped',
   'Work in progress',
   'Learning',
   'Coursework',

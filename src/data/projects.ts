@@ -98,19 +98,7 @@ export const projects: Project[] = [
     hrefKind: 'source',
     demoHref: 'https://satpol.vercel.app',
     tier: 'playground',
-    group: 'Work in progress',
-  },
-  {
-    slug: 'declic',
-    title: 'declic',
-    summary:
-      'A photo-exhibition and gallery platform for photography communities, ' +
-      'built with a TanStack Start frontend, NestJS API, an image-processing worker, and S3 storage.',
-    tags: ['TanStack Start', 'NestJS', 'S3'],
-    href: 'https://github.com/bal16/declic-web',
-    hrefKind: 'source',
-    tier: 'playground',
-    group: 'Work in progress',
+    group: 'Shipped',
   },
   {
     slug: 'mysc',
@@ -121,6 +109,19 @@ export const projects: Project[] = [
     href: 'https://github.com/bal16/mysc',
     hrefKind: 'source',
     demoHref: 'https://mysc.vercel.app',
+    tier: 'playground',
+    group: 'Shipped',
+  },
+
+  {
+    slug: 'declic',
+    title: 'declic',
+    summary:
+      'A photo-exhibition and gallery platform for photography communities, ' +
+      'built with a TanStack Start frontend, NestJS API, an image-processing worker, and S3 storage.',
+    tags: ['TanStack Start', 'NestJS', 'S3'],
+    href: 'https://github.com/bal16/declic-web',
+    hrefKind: 'source',
     tier: 'playground',
     group: 'Work in progress',
   },

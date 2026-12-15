@@ -36,7 +36,13 @@ describe('unified project model', () => {
 
   test('playground items derive canonical groups preserving order', () => {
     const labels = playgroundGroups.map((g) => g.label);
-    expect(labels).toEqual(['Work in progress', 'Learning', 'Coursework']);
+    expect(labels).toEqual(['Shipped', 'Work in progress', 'Learning', 'Coursework']);
+
+    const shipped = playgroundGroups.find((g) => g.label === 'Shipped');
+    expect(shipped?.items.map((item) => item.slug)).toEqual(['satpol', 'mysc']);
+
+    const inProgress = playgroundGroups.find((g) => g.label === 'Work in progress');
+    expect(inProgress?.items.map((item) => item.slug)).toEqual(['declic']);
 
     const totalItemsInGroups = playgroundGroups.reduce(
       (sum, g) => sum + g.items.length,
