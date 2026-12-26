@@ -18,8 +18,7 @@ describe('content DAL', () => {
     expect(content.featuredProjects.length).toBe(3);
     expect(content.playgroundProjects.length).toBe(12);
     expect(content.playground.groups.map((g) => g.label)).toEqual([
-      'Shipped',
-      'Work in progress',
+      'Client work',
       'Learning',
       'Coursework',
     ]);

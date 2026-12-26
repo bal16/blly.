@@ -28,6 +28,7 @@ export type {
   PlaygroundGroup,
   PlaygroundGroupLabel,
   PlaygroundItem,
+  PlaygroundStatus,
   PortfolioContent,
   Project,
   ProjectLinkKind,

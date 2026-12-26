@@ -9,7 +9,7 @@ export type {
 
 export const playgroundConfig: PlaygroundConfig = {
   intro:
-    "Shipped side projects, coursework rebuilds, and tech I'm learning, all drawn from " +
+    'Client work, coursework rebuilds, and tech I am learning, all drawn from ' +
     'the same data as the rest of the site through one small shell. Try it: nothing here is a screenshot.',
   terminalScript: ['help', 'about', 'topology nocap'],
 };

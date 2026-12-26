@@ -36,19 +36,64 @@ describe('unified project model', () => {
 
   test('playground items derive canonical groups preserving order', () => {
     const labels = playgroundGroups.map((g) => g.label);
-    expect(labels).toEqual(['Shipped', 'Work in progress', 'Learning', 'Coursework']);
+    expect(labels).toEqual(['Client work', 'Learning', 'Coursework']);
 
-    const shipped = playgroundGroups.find((g) => g.label === 'Shipped');
-    expect(shipped?.items.map((item) => item.slug)).toEqual(['satpol', 'mysc']);
-
-    const inProgress = playgroundGroups.find((g) => g.label === 'Work in progress');
-    expect(inProgress?.items.map((item) => item.slug)).toEqual(['thumbwave', 'declic']);
+    const byGroup = Object.fromEntries(
+      playgroundGroups.map((g) => [g.label, g.items.map((item) => item.slug)]),
+    );
+    expect(byGroup).toEqual({
+      'Client work': ['satpol', 'mysc'],
+      Learning: [
+        'cuecubes',
+        'memos',
+        'statibin',
+        'markcache',
+        'thumbwave',
+        'ariadm',
+        'malash',
+        'declic',
+      ],
+      Coursework: ['wave-musicplayer', 'manganda'],
+    });
 
     const totalItemsInGroups = playgroundGroups.reduce(
       (sum, g) => sum + g.items.length,
       0,
     );
     expect(totalItemsInGroups).toBe(playgroundProjects.length);
+  });
+
+  test('playground status separates shipped (live or released) from wip', () => {
+    const shipped = playgroundProjects.filter((p) => p.status === 'shipped');
+    const wip = playgroundProjects.filter((p) => p.status === 'wip');
+
+    expect(shipped.map((p) => p.slug)).toEqual([
+      'satpol',
+      'mysc',
+      'cuecubes',
+      'memos',
+      'statibin',
+      'markcache',
+      'ariadm',
+      'malash',
+      'wave-musicplayer',
+    ]);
+    expect(wip.map((p) => p.slug)).toEqual(['thumbwave', 'declic', 'manganda']);
+
+    // Shipped means usable today: a live demo or a published release.
+    for (const project of shipped) {
+      expect(Boolean(project.demoHref || project.releaseUrl)).toBe(true);
+    }
+    // WIP may still have a release (Thumbwave), but is not considered done.
+    for (const project of wip) {
+      expect(project.status).toBe('wip');
+    }
+
+    const thumbwave = findProjectBySlug(projects, 'thumbwave');
+    expect(thumbwave?.status).toBe('wip');
+    expect(thumbwave?.releaseUrl).toBe(
+      'https://github.com/bal16/thumbwave/releases/tag/host-v0.1.2',
+    );
   });
 
   test('findProjectBySlug resolves both featured and playground projects', () => {
@@ -60,6 +105,8 @@ describe('unified project model', () => {
     const declic = findProjectBySlug(projects, 'declic');
     expect(declic?.title).toBe('declic');
     expect(declic?.tier).toBe('playground');
+    expect(declic?.group).toBe('Learning');
+    expect(declic?.status).toBe('wip');
 
     const mysc = findProjectBySlug(projects, 'mysc');
     expect(mysc?.demoHref).toBe('https://mysc.vercel.app');
@@ -90,7 +137,8 @@ describe('unified project model', () => {
     const thumbwave = findProjectBySlug(projects, 'thumbwave');
     expect(thumbwave?.title).toBe('Thumbwave');
     expect(thumbwave?.tier).toBe('playground');
-    expect(thumbwave?.group).toBe('Work in progress');
+    expect(thumbwave?.group).toBe('Learning');
+    expect(thumbwave?.status).toBe('wip');
     expect(thumbwave?.href).toBe('https://github.com/bal16/thumbwave');
     expect(thumbwave?.demoHref).toBeUndefined();
 

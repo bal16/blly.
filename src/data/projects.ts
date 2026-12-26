@@ -86,7 +86,11 @@ export const projects: Project[] = [
   },
 
   // Playground order: impact, live demo, technical depth, then recency.
+  // Group answers how the project came about (Client work / Learning /
+  // Coursework); status answers whether it is usable yet (shipped / wip).
   // New entries belong at the top of their group, not appended at the end.
+
+  // Client work — built for real users
   {
     slug: 'satpol',
     title: 'Satpol PP',
@@ -98,7 +102,8 @@ export const projects: Project[] = [
     hrefKind: 'source',
     demoHref: 'https://satpol.vercel.app',
     tier: 'playground',
-    group: 'Shipped',
+    group: 'Client work',
+    status: 'shipped',
   },
   {
     slug: 'mysc',
@@ -110,45 +115,11 @@ export const projects: Project[] = [
     hrefKind: 'source',
     demoHref: 'https://mysc.vercel.app',
     tier: 'playground',
-    group: 'Shipped',
+    group: 'Client work',
+    status: 'shipped',
   },
 
-  {
-    slug: 'thumbwave',
-    title: 'Thumbwave',
-    summary:
-      'Turns an Android phone into a wireless Linux gamepad: a Go host daemon exposes ' +
-      'Xbox 360 and DualSense devices, streams game rumble back to the phone, and encrypts ' +
-      'control and input traffic with Noise_IK and ChaCha20-Poly1305.',
-    role: 'Work in progress, built through agentic development: roadmap task IDs, AGENTS.md conventions, and an AI agent doing the implementation, with v0.1.0 releases. Hardware sign-off is still pending.',
-    tags: [
-      'Go',
-      'Kotlin',
-      'Jetpack Compose',
-      'Linux uinput',
-      'Noise Protocol',
-      'ChaCha20-Poly1305',
-      'UDP',
-      'mDNS',
-    ],
-    href: 'https://github.com/bal16/thumbwave',
-    hrefKind: 'source',
-    tier: 'playground',
-    group: 'Work in progress',
-  },
-  {
-    slug: 'declic',
-    title: 'declic',
-    summary:
-      'A photo-exhibition and gallery platform for photography communities, ' +
-      'built with a TanStack Start frontend, NestJS API, an image-processing worker, and S3 storage.',
-    tags: ['TanStack Start', 'NestJS', 'S3'],
-    href: 'https://github.com/bal16/declic-web',
-    hrefKind: 'source',
-    tier: 'playground',
-    group: 'Work in progress',
-  },
-
+  // Learning — experiments and things learned by building
   {
     slug: 'cuecubes',
     title: 'CueCubes',
@@ -172,6 +143,7 @@ export const projects: Project[] = [
     demoHref: 'https://cube.blly.my.id',
     tier: 'playground',
     group: 'Learning',
+    status: 'shipped',
   },
   {
     slug: 'memos',
@@ -186,6 +158,7 @@ export const projects: Project[] = [
     demoHref: 'https://memos.blly.my.id/memos/LoruvoBxU5wutP3rR7wrEp',
     tier: 'playground',
     group: 'Learning',
+    status: 'shipped',
   },
   {
     slug: 'statibin',
@@ -199,6 +172,7 @@ export const projects: Project[] = [
     demoHref: 'https://statibin.vercel.app',
     tier: 'playground',
     group: 'Learning',
+    status: 'shipped',
   },
   {
     slug: 'markcache',
@@ -211,6 +185,32 @@ export const projects: Project[] = [
     demoHref: 'https://markcache.vercel.app',
     tier: 'playground',
     group: 'Learning',
+    status: 'shipped',
+  },
+  {
+    slug: 'thumbwave',
+    title: 'Thumbwave',
+    summary:
+      'Turns an Android phone into a wireless Linux gamepad: a Go host daemon exposes ' +
+      'Xbox 360 and DualSense devices, streams game rumble back to the phone, and encrypts ' +
+      'control and input traffic with Noise_IK and ChaCha20-Poly1305.',
+    role: 'Work in progress, built through agentic development: roadmap task IDs, AGENTS.md conventions, and an AI agent doing the implementation. Host and Android v0.1.2 are published, but hardware sign-off is still pending.',
+    tags: [
+      'Go',
+      'Kotlin',
+      'Jetpack Compose',
+      'Linux uinput',
+      'Noise Protocol',
+      'ChaCha20-Poly1305',
+      'UDP',
+      'mDNS',
+    ],
+    href: 'https://github.com/bal16/thumbwave',
+    hrefKind: 'source',
+    releaseUrl: 'https://github.com/bal16/thumbwave/releases/tag/host-v0.1.2',
+    tier: 'playground',
+    group: 'Learning',
+    status: 'wip',
   },
   {
     slug: 'ariadm',
@@ -219,8 +219,10 @@ export const projects: Project[] = [
     tags: ['Go', 'Wails', 'SQLite', 'SolidJS', 'Tailwind CSS'],
     href: 'https://github.com/bal16/ariadm',
     hrefKind: 'source',
+    releaseUrl: 'https://github.com/bal16/ariadm/releases/tag/v0.2.1',
     tier: 'playground',
     group: 'Learning',
+    status: 'shipped',
   },
   {
     slug: 'malash',
@@ -230,10 +232,26 @@ export const projects: Project[] = [
     tags: ['SolidJS', 'TypeScript', 'Web extension', 'Vite', 'Tailwind CSS'],
     href: 'https://github.com/bal16/malash',
     hrefKind: 'source',
+    releaseUrl: 'https://github.com/bal16/malash/releases/tag/v1.1.1',
     tier: 'playground',
     group: 'Learning',
+    status: 'shipped',
+  },
+  {
+    slug: 'declic',
+    title: 'declic',
+    summary:
+      'A photo-exhibition and gallery platform for photography communities, ' +
+      'built with a TanStack Start frontend, NestJS API, an image-processing worker, and S3 storage.',
+    tags: ['TanStack Start', 'NestJS', 'S3'],
+    href: 'https://github.com/bal16/declic-web',
+    hrefKind: 'source',
+    tier: 'playground',
+    group: 'Learning',
+    status: 'wip',
   },
 
+  // Coursework — university assignments
   {
     slug: 'wave-musicplayer',
     title: 'Wave MusicPlayer',
@@ -250,8 +268,10 @@ export const projects: Project[] = [
     ],
     href: 'https://github.com/bal16/Wave-MusicPlayer',
     hrefKind: 'source',
+    releaseUrl: 'https://github.com/bal16/Wave-MusicPlayer/releases/tag/v0.2.0',
     tier: 'playground',
     group: 'Coursework',
+    status: 'shipped',
   },
   {
     slug: 'manganda',
@@ -265,5 +285,6 @@ export const projects: Project[] = [
     hrefKind: 'source',
     tier: 'playground',
     group: 'Coursework',
+    status: 'wip',
   },
 ];
