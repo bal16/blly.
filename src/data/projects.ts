@@ -213,6 +213,29 @@ export const projects: Project[] = [
     status: 'wip',
   },
   {
+    slug: 'rim',
+    title: 'Rim',
+    summary:
+      'A pure-Kotlin Android edge-volume gesture and floating slider for Pixel devices, ' +
+      'with 100% offline operation and no AccessibilityService or INTERNET permission.',
+    role: 'Work in progress, built through agentic development: Pixel-first beta across devices before a 1.0 release. v0.1.2 APK is published.',
+    tags: [
+      'Kotlin',
+      'Android',
+      'Jetpack Compose',
+      'Material You',
+      'Overlay',
+      'Foreground Service',
+      'DataStore',
+    ],
+    href: 'https://github.com/bal16/rim',
+    hrefKind: 'source',
+    releaseUrl: 'https://github.com/bal16/rim/releases/tag/v0.1.2',
+    tier: 'playground',
+    group: 'Learning',
+    status: 'wip',
+  },
+  {
     slug: 'ariadm',
     title: 'ariadm',
     summary: 'Learning Go and desktop apps with Wails, pairing a Go core with a web UI.',

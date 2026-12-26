@@ -14,9 +14,9 @@ const playgroundGroups = getPlaygroundGroups(projects);
 
 describe('unified project model', () => {
   test('contains all projects in one master collection', () => {
-    expect(projects.length).toBe(15);
+    expect(projects.length).toBe(16);
     expect(featuredProjects.length).toBe(3);
-    expect(playgroundProjects.length).toBe(12);
+    expect(playgroundProjects.length).toBe(13);
   });
 
   test('ensures every project has a unique slug', () => {
@@ -49,6 +49,7 @@ describe('unified project model', () => {
         'statibin',
         'markcache',
         'thumbwave',
+        'rim',
         'ariadm',
         'malash',
         'declic',
@@ -78,7 +79,7 @@ describe('unified project model', () => {
       'malash',
       'wave-musicplayer',
     ]);
-    expect(wip.map((p) => p.slug)).toEqual(['thumbwave', 'declic', 'manganda']);
+    expect(wip.map((p) => p.slug)).toEqual(['thumbwave', 'rim', 'declic', 'manganda']);
 
     // Shipped means usable today: a live demo or a published release.
     for (const project of shipped) {
@@ -94,6 +95,10 @@ describe('unified project model', () => {
     expect(thumbwave?.releaseUrl).toBe(
       'https://github.com/bal16/thumbwave/releases/tag/host-v0.1.2',
     );
+
+    const rim = findProjectBySlug(projects, 'rim');
+    expect(rim?.status).toBe('wip');
+    expect(rim?.releaseUrl).toBe('https://github.com/bal16/rim/releases/tag/v0.1.2');
   });
 
   test('findProjectBySlug resolves both featured and playground projects', () => {
@@ -141,6 +146,14 @@ describe('unified project model', () => {
     expect(thumbwave?.status).toBe('wip');
     expect(thumbwave?.href).toBe('https://github.com/bal16/thumbwave');
     expect(thumbwave?.demoHref).toBeUndefined();
+
+    const rim = findProjectBySlug(projects, 'rim');
+    expect(rim?.title).toBe('Rim');
+    expect(rim?.tier).toBe('playground');
+    expect(rim?.group).toBe('Learning');
+    expect(rim?.status).toBe('wip');
+    expect(rim?.href).toBe('https://github.com/bal16/rim');
+    expect(rim?.demoHref).toBeUndefined();
 
     const cuecubes = findProjectBySlug(projects, 'cuecubes');
     expect(cuecubes?.title).toBe('CueCubes');
