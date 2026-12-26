@@ -1,4 +1,4 @@
-import { RiExternalLinkLine, RiGithubFill } from '@remixicon/react';
+import { RiDownloadLine, RiExternalLinkLine, RiGithubFill } from '@remixicon/react';
 import { useMemo, useState } from 'react';
 
 import { useContent } from '#/components/ContentProvider';
@@ -24,7 +24,8 @@ function ExperimentRow({ item }: { item: PlaygroundItem }) {
   const demoUrl = item.demoHref ?? (item.hrefKind === 'demo' ? item.href : undefined);
   const sourceUrl =
     item.href && (item.hrefKind !== 'demo' || item.demoHref) ? item.href : undefined;
-  const isClickable = Boolean(demoUrl || sourceUrl);
+  const releaseUrl = item.releaseUrl;
+  const isClickable = Boolean(demoUrl || sourceUrl || releaseUrl);
 
   return (
     <div
@@ -45,11 +46,27 @@ function ExperimentRow({ item }: { item: PlaygroundItem }) {
               className={cn(
                 'inline-flex items-center gap-1.5 text-xs font-medium text-muted-foreground transition-colors group-hover:text-foreground',
                 'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground',
-                'after:absolute after:inset-0 after:rounded-xl after:content-[""]',
+                'relative z-10 hover:underline',
               )}
             >
               {'Live demo'}
               <RiExternalLinkLine aria-hidden="true" className="size-4" />
+            </a>
+          ) : null}
+          {releaseUrl ? (
+            <a
+              href={releaseUrl}
+              target="_blank"
+              rel="noreferrer"
+              aria-label={`${item.title} release`}
+              className={cn(
+                'inline-flex items-center gap-1.5 text-xs font-medium text-muted-foreground transition-colors group-hover:text-foreground',
+                'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground',
+                'relative z-10 hover:underline',
+              )}
+            >
+              {'Release'}
+              <RiDownloadLine aria-hidden="true" className="size-4" />
             </a>
           ) : null}
           {sourceUrl ? (
@@ -61,7 +78,7 @@ function ExperimentRow({ item }: { item: PlaygroundItem }) {
               className={cn(
                 'inline-flex items-center gap-1.5 text-xs font-medium text-muted-foreground transition-colors group-hover:text-foreground',
                 'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground',
-                demoUrl
+                demoUrl || releaseUrl
                   ? 'relative z-10 hover:underline'
                   : 'after:absolute after:inset-0 after:rounded-xl after:content-[""]',
               )}
