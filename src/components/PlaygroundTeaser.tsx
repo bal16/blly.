@@ -1,5 +1,5 @@
 import { RiExternalLinkLine, RiGithubFill } from '@remixicon/react';
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 
 import { useContent } from '#/components/ContentProvider';
 import { RevealItem } from '#/components/Reveal';
@@ -7,9 +7,18 @@ import { TerminalShell } from '#/components/terminal';
 import { sectionsById } from '#/data/sections';
 import { cn } from '#/lib/utils';
 
-import type { PlaygroundItem } from '#/lib/content';
+import type { PlaygroundItem, PlaygroundStatus } from '#/lib/content';
 
 const ALL = 'all';
+
+const STATUS_FILTERS: ReadonlyArray<{
+  value: typeof ALL | PlaygroundStatus;
+  label: string;
+}> = [
+  { value: ALL, label: 'All' },
+  { value: 'shipped', label: 'Shipped' },
+  { value: 'wip', label: 'WIP' },
+];
 
 function ExperimentRow({ item }: { item: PlaygroundItem }) {
   const demoUrl = item.demoHref ?? (item.hrefKind === 'demo' ? item.href : undefined);
@@ -81,12 +90,21 @@ function ExperimentRow({ item }: { item: PlaygroundItem }) {
 
 export default function PlaygroundTeaser() {
   const { playground } = useContent();
-  const filters = [ALL, ...playground.groups.map((group) => group.label)];
-  const [filter, setFilter] = useState<string>(ALL);
-  const groups =
-    filter === ALL
-      ? playground.groups
-      : playground.groups.filter((group) => group.label === filter);
+  const [statusFilter, setStatusFilter] = useState<typeof ALL | PlaygroundStatus>(ALL);
+
+  // Filter by readiness only; groups stay the origin headings.
+  const groups = useMemo(
+    () =>
+      playground.groups
+        .map((group) => ({
+          ...group,
+          items: group.items.filter(
+            (item) => statusFilter === ALL || item.status === statusFilter,
+          ),
+        }))
+        .filter((group) => group.items.length > 0),
+    [playground.groups, statusFilter],
+  );
 
   const bases = groups.map((_, index) =>
     groups.slice(0, index).reduce((sum, group) => sum + group.items.length, 0),
@@ -107,22 +125,22 @@ export default function PlaygroundTeaser() {
 
           <div className="min-w-0">
             <fieldset className="min-w-0">
-              <legend className="sr-only">{'Filter experiments'}</legend>
+              <legend className="sr-only">{'Filter by status'}</legend>
               <div className="flex flex-wrap gap-1.5">
-                {filters.map((label) => (
+                {STATUS_FILTERS.map(({ value, label }) => (
                   <button
-                    key={label}
+                    key={value}
                     type="button"
-                    aria-pressed={filter === label}
-                    onClick={() => setFilter(label)}
+                    aria-pressed={statusFilter === value}
+                    onClick={() => setStatusFilter(value)}
                     className={cn(
                       'cursor-pointer rounded-full border px-3 py-1 text-sm transition-colors',
-                      filter === label
+                      statusFilter === value
                         ? 'border-foreground bg-foreground text-background'
                         : 'text-muted-foreground hover:border-foreground/40 hover:text-foreground',
                     )}
                   >
-                    {label === ALL ? 'All' : label}
+                    {label}
                   </button>
                 ))}
               </div>
