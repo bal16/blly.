@@ -14,9 +14,9 @@ const playgroundGroups = getPlaygroundGroups(projects);
 
 describe('unified project model', () => {
   test('contains all projects in one master collection', () => {
-    expect(projects.length).toBe(16);
+    expect(projects.length).toBe(17);
     expect(featuredProjects.length).toBe(3);
-    expect(playgroundProjects.length).toBe(13);
+    expect(playgroundProjects.length).toBe(14);
   });
 
   test('ensures every project has a unique slug', () => {
@@ -49,6 +49,7 @@ describe('unified project model', () => {
         'statibin',
         'markcache',
         'thumbwave',
+        'verdant',
         'rim',
         'ariadm',
         'malash',
@@ -79,7 +80,13 @@ describe('unified project model', () => {
       'malash',
       'wave-musicplayer',
     ]);
-    expect(wip.map((p) => p.slug)).toEqual(['thumbwave', 'rim', 'declic', 'manganda']);
+    expect(wip.map((p) => p.slug)).toEqual([
+      'thumbwave',
+      'verdant',
+      'rim',
+      'declic',
+      'manganda',
+    ]);
 
     // Shipped means usable today: a live demo or a published release.
     for (const project of shipped) {
@@ -99,6 +106,12 @@ describe('unified project model', () => {
     const rim = findProjectBySlug(projects, 'rim');
     expect(rim?.status).toBe('wip');
     expect(rim?.releaseUrl).toBe('https://github.com/bal16/rim/releases/tag/v0.1.2');
+
+    const verdant = findProjectBySlug(projects, 'verdant');
+    expect(verdant?.status).toBe('wip');
+    expect(verdant?.releaseUrl).toBe(
+      'https://github.com/bal16/verdant/releases/tag/v0.1.0',
+    );
   });
 
   test('findProjectBySlug resolves both featured and playground projects', () => {

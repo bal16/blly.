@@ -213,6 +213,30 @@ export const projects: Project[] = [
     status: 'wip',
   },
   {
+    slug: 'verdant',
+    title: 'Verdant',
+    summary:
+      'An offline-first personal finance tracker for Android and iOS: wallets, budgets, and ' +
+      'transactions in local SQLite, with IDR-integer ledger math and no account required.',
+    role: 'Work in progress, built through agentic development: v0.1.0 is released while cloud sync stays on the v1.1 roadmap.',
+    tags: [
+      'Expo',
+      'React Native',
+      'TypeScript',
+      'Expo Router',
+      'SQLite',
+      'Drizzle ORM',
+      'Zustand',
+      'NativeWind',
+    ],
+    href: 'https://github.com/bal16/verdant',
+    hrefKind: 'source',
+    releaseUrl: 'https://github.com/bal16/verdant/releases/tag/v0.1.0',
+    tier: 'playground',
+    group: 'Learning',
+    status: 'wip',
+  },
+  {
     slug: 'rim',
     title: 'Rim',
     summary:
