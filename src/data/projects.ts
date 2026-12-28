@@ -218,7 +218,7 @@ export const projects: Project[] = [
     summary:
       'An offline-first personal finance tracker for Android and iOS: wallets, budgets, and ' +
       'transactions in local SQLite, with IDR-integer ledger math and no account required.',
-    role: 'Work in progress, built through agentic development: v0.1.0 is released while cloud sync stays on the v1.1 roadmap.',
+    role: 'An older hand-built project that was later refined with an AI agent. Work in progress: v0.1.0 is released while cloud sync stays on the v1.1 roadmap.',
     tags: [
       'Expo',
       'React Native',
@@ -242,7 +242,7 @@ export const projects: Project[] = [
     summary:
       'A pure-Kotlin Android edge-volume gesture and floating slider for Pixel devices, ' +
       'with 100% offline operation and no AccessibilityService or INTERNET permission.',
-    role: 'Work in progress, built through agentic development: Pixel-first beta across devices before a 1.0 release. v0.1.2 APK is published.',
+    role: 'Work in progress: Pixel-first beta gathering device feedback before a 1.0 release. v0.1.2 APK is published.',
     tags: [
       'Kotlin',
       'Android',
