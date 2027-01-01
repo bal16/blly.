@@ -105,7 +105,7 @@ describe('unified project model', () => {
 
     const rim = findProjectBySlug(projects, 'rim');
     expect(rim?.status).toBe('wip');
-    expect(rim?.releaseUrl).toBe('https://github.com/bal16/rim/releases/tag/v0.1.2');
+    expect(rim?.releaseUrl).toBe('https://github.com/bal16/rim/releases/tag/v0.2.1');
 
     const verdant = findProjectBySlug(projects, 'verdant');
     expect(verdant?.status).toBe('wip');

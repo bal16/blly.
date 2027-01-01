@@ -242,7 +242,7 @@ export const projects: Project[] = [
     summary:
       'A pure-Kotlin Android edge-volume gesture and floating slider for Pixel devices, ' +
       'with 100% offline operation and no AccessibilityService or INTERNET permission.',
-    role: 'Work in progress, built through agentic development: Pixel-first beta gathering device feedback before a 1.0 release. v0.1.2 APK is published.',
+    role: 'Work in progress, built through agentic development: Pixel-first beta gathering device feedback before a 1.0 release. v0.2.1 APK is published.',
     tags: [
       'Kotlin',
       'Android',
@@ -254,7 +254,7 @@ export const projects: Project[] = [
     ],
     href: 'https://github.com/bal16/rim',
     hrefKind: 'source',
-    releaseUrl: 'https://github.com/bal16/rim/releases/tag/v0.1.2',
+    releaseUrl: 'https://github.com/bal16/rim/releases/tag/v0.2.1',
     tier: 'playground',
     group: 'Learning',
     status: 'wip',
