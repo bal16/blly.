@@ -99,9 +99,7 @@ describe('unified project model', () => {
 
     const thumbwave = findProjectBySlug(projects, 'thumbwave');
     expect(thumbwave?.status).toBe('wip');
-    expect(thumbwave?.releaseUrl).toBe(
-      'https://github.com/bal16/thumbwave/releases/tag/host-v0.1.2',
-    );
+    expect(thumbwave?.releaseUrl).toBe('https://github.com/bal16/thumbwave/releases');
 
     const rim = findProjectBySlug(projects, 'rim');
     expect(rim?.status).toBe('wip');

@@ -207,7 +207,7 @@ export const projects: Project[] = [
     ],
     href: 'https://github.com/bal16/thumbwave',
     hrefKind: 'source',
-    releaseUrl: 'https://github.com/bal16/thumbwave/releases/tag/host-v0.1.2',
+    releaseUrl: 'https://github.com/bal16/thumbwave/releases',
     tier: 'playground',
     group: 'Learning',
     status: 'wip',
